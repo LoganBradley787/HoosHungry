@@ -1,6 +1,6 @@
 import json
 from unittest.mock import patch, MagicMock
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.contrib.auth.models import User
 from rest_framework.test import APIClient
 from rest_framework.authtoken.models import Token
@@ -56,6 +56,7 @@ class ChatMessageTest(TestCase):
         self.assertEqual(msgs[1].content, 'second')
 
 
+@override_settings(ANTHROPIC_API_KEY='test-key')
 class ChatViewTest(TestCase):
     def setUp(self):
         self.client = APIClient()
@@ -76,13 +77,40 @@ class ChatViewTest(TestCase):
         self.assertEqual(response.status_code, 402)
         self.assertEqual(response.data['error'], 'usage_limit_reached')
 
+    @override_settings(ANTHROPIC_API_KEY='')
+    def test_returns_503_when_api_key_missing(self):
+        with patch('prompt.views.anthropic.Anthropic') as mock_anthropic:
+            response = self.client.post(self.url, {'message': 'hello'}, format='json')
+        self.assertEqual(response.status_code, 503)
+        self.assertIn('ANTHROPIC_API_KEY', response.data['error'])
+        mock_anthropic.assert_not_called()
+        self.assertFalse(ChatMessage.objects.exists())
+
+    def test_reads_text_after_thinking_block_and_uses_configured_model(self):
+        mock_response = MagicMock()
+        mock_response.content = [
+            MagicMock(type='thinking', thinking=''),
+            MagicMock(type='text', text='{"message": "Try the soup!"}'),
+        ]
+
+        with patch('prompt.views.anthropic.Anthropic') as mock_anthropic, \
+                override_settings(CAVBOT_MODEL='test-model'):
+            mock_client = MagicMock()
+            mock_anthropic.return_value = mock_client
+            mock_client.messages.create.return_value = mock_response
+            response = self.client.post(self.url, {'message': 'hello'}, format='json')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data['message'], 'Try the soup!')
+        self.assertEqual(mock_client.messages.create.call_args.kwargs['model'], 'test-model')
+
     def test_premium_user_bypasses_usage_limit(self):
         self.user.profile.remaining_ai_usages = 0
         self.user.profile.premium_member = True
         self.user.profile.save()
 
         mock_response = MagicMock()
-        mock_response.content = [MagicMock(text='{"message": "Hi there!"}')]
+        mock_response.content = [MagicMock(type='text', text='{"message": "Hi there!"}')]
 
         with patch('prompt.views.anthropic.Anthropic') as mock_anthropic:
             mock_client = MagicMock()
@@ -94,7 +122,7 @@ class ChatViewTest(TestCase):
 
     def test_successful_chat_returns_message(self):
         mock_response = MagicMock()
-        mock_response.content = [MagicMock(text='{"message": "Try the grilled chicken!"}')]
+        mock_response.content = [MagicMock(type='text', text='{"message": "Try the grilled chicken!"}')]
 
         with patch('prompt.views.anthropic.Anthropic') as mock_anthropic:
             mock_client = MagicMock()
@@ -108,7 +136,7 @@ class ChatViewTest(TestCase):
 
     def test_successful_chat_saves_messages_to_db(self):
         mock_response = MagicMock()
-        mock_response.content = [MagicMock(text='{"message": "Hello!"}')]
+        mock_response.content = [MagicMock(type='text', text='{"message": "Hello!"}')]
 
         with patch('prompt.views.anthropic.Anthropic') as mock_anthropic:
             mock_client = MagicMock()
@@ -125,7 +153,7 @@ class ChatViewTest(TestCase):
     def test_successful_chat_decrements_usage(self):
         initial_usages = self.user.profile.remaining_ai_usages
         mock_response = MagicMock()
-        mock_response.content = [MagicMock(text='{"message": "Hello!"}')]
+        mock_response.content = [MagicMock(type='text', text='{"message": "Hello!"}')]
 
         with patch('prompt.views.anthropic.Anthropic') as mock_anthropic:
             mock_client = MagicMock()
@@ -146,7 +174,7 @@ class ChatViewTest(TestCase):
             ]
         })
         mock_response = MagicMock()
-        mock_response.content = [MagicMock(text=ai_json)]
+        mock_response.content = [MagicMock(type='text', text=ai_json)]
 
         with patch('prompt.views.anthropic.Anthropic') as mock_anthropic:
             mock_client = MagicMock()

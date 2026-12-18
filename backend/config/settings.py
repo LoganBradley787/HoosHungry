@@ -208,6 +208,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 ANTHROPIC_API_KEY = os.environ.get('ANTHROPIC_API_KEY', '')
 
+# Model used by the CavBot chat assistant.
+CAVBOT_MODEL = os.environ.get('CAVBOT_MODEL') or 'claude-haiku-5-5'
+
 # The daily menu scrape runs in production only, unless ENABLE_SCHEDULER says
 # otherwise. It never starts under `manage.py test`.
 ENABLE_SCHEDULER = (

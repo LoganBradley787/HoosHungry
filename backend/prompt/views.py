@@ -1,4 +1,5 @@
 import json
+import logging
 import re
 import zoneinfo
 from datetime import date as date_type, datetime, timedelta
@@ -14,6 +15,8 @@ from rest_framework import status
 from api.models import Day
 from plans.models import Plan, DailyMealPlan
 from .models import ChatSession, ChatMessage
+
+logger = logging.getLogger(__name__)
 
 
 SYSTEM_PROMPT_STATIC = """\
@@ -209,6 +212,13 @@ class ChatView(APIView):
         if not profile.premium_member and not profile.has_ai_usage_remaining():
             return Response({'error': 'usage_limit_reached'}, status=status.HTTP_402_PAYMENT_REQUIRED)
 
+        # No key configured: answer with a handled error instead of crashing.
+        if not settings.ANTHROPIC_API_KEY:
+            return Response(
+                {'error': 'CavBot is not configured on this server: ANTHROPIC_API_KEY is not set.'},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+
         today = date_type.today()
         system_prompt = _build_system_prompt(user, today)
 
@@ -221,24 +231,45 @@ class ChatView(APIView):
         ]
         history.append({'role': 'user', 'content': user_message})
 
-        # Call Claude Haiku
+        # Call Claude (model set by CAVBOT_MODEL, a Haiku-tier model by default)
         client = anthropic.Anthropic(api_key=settings.ANTHROPIC_API_KEY)
         try:
             ai_response = client.messages.create(
-                model='claude-haiku-4-5-20251001',
-                max_tokens=4096,
+                model=settings.CAVBOT_MODEL,
+                # Thinking is on by default on current models and counts
+                # toward this limit, so leave room for it plus the answer.
+                max_tokens=16000,
                 system=system_prompt,
                 messages=history,
             )
-            response_text = ai_response.content[0].text
-        except anthropic.APIError as e:
-            # TEMPORARY: expose error detail for debugging — remove before prod
-            import traceback
-            traceback.print_exc()
+        except anthropic.AuthenticationError:
+            logger.exception("CavBot: the Anthropic API rejected the configured key")
             return Response(
-                {'error': 'AI service temporarily unavailable. Please try again.',
-                 'debug_type': type(e).__name__,
-                 'debug_msg': str(e)},
+                {'error': 'CavBot is not configured correctly on this server: the AI service rejected its API key.'},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+        except anthropic.APIError as e:
+            logger.exception("CavBot: Anthropic API call failed")
+            error = {'error': 'AI service temporarily unavailable. Please try again.'}
+            if settings.DEBUG:
+                error['debug_type'] = type(e).__name__
+                error['debug_msg'] = str(e)
+            return Response(error, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+
+        if ai_response.stop_reason == 'refusal':
+            return Response(
+                {'error': 'CavBot could not answer that request. Try asking about today\'s menus or your nutrition goals.'},
+                status=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            )
+
+        # A response can start with thinking blocks, so read text blocks by type.
+        response_text = ''.join(
+            block.text for block in ai_response.content if block.type == 'text'
+        )
+        if not response_text.strip():
+            logger.error("CavBot: response had no text (stop_reason=%s)", ai_response.stop_reason)
+            return Response(
+                {'error': 'AI service returned an empty answer. Please try again.'},
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
 
