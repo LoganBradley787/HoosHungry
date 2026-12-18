@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { hasNutrition } from "../../api/endpoints";
 import type { MenuItem, Station } from "../../api/endpoints";
 import MenuItemCard from "./MenuItemCard";
 import type { RatingResult } from "../../api/ratingEndpoints";
@@ -16,15 +17,16 @@ interface StationSectionProps {
 export default function StationSection({ station, onDetails, onAddToPlan, onFavorite, isFavorite, getRating, onVote }: StationSectionProps) {
   const [isExpanded, setIsExpanded] = useState(true);
 
-  const mainItems = station.menu_items.filter((item) => {
-    const calories = item.nutrition_info?.calories ? Math.round(parseFloat(item.nutrition_info.calories)) : 0;
-    return calories > 0;
-  });
-
-  const sides = station.menu_items.filter((item) => {
+  // Items with nutrition data and zero calories are sides. Items from places
+  // that publish no nutrition data at all stay in the main list.
+  const isSide = (item: MenuItem) => {
+    if (!hasNutrition(item)) return false;
     const calories = item.nutrition_info?.calories ? Math.round(parseFloat(item.nutrition_info.calories)) : 0;
     return calories === 0;
-  });
+  };
+
+  const mainItems = station.menu_items.filter((item) => !isSide(item));
+  const sides = station.menu_items.filter(isSide);
 
   return (
     <div className="mb-10">

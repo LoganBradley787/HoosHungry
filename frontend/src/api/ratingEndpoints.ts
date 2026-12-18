@@ -22,7 +22,7 @@ export type RatingsMap = Record<string, RatingResult>;
 
 export const ratingsAPI = {
   /** Fetch all ratings for a dining hall in one request. Items with no votes are absent from the map. */
-  getRatings: async (dining_hall: "ohill" | "newcomb" | "runk"): Promise<RatingsMap> => {
+  getRatings: async (dining_hall: string): Promise<RatingsMap> => {
     const res = await fetch(
       `${ACCOUNTS_BASE}/ratings/?dining_hall=${encodeURIComponent(dining_hall)}`,
       { headers: authHeaders() }
@@ -34,7 +34,7 @@ export const ratingsAPI = {
   /** Upsert a vote. Handles vote changes (up → down) automatically via update_or_create. */
   submitVote: async (
     item_name: string,
-    dining_hall: "ohill" | "newcomb" | "runk",
+    dining_hall: string,
     is_upvote: boolean
   ): Promise<RatingResult> => {
     const res = await fetch(`${ACCOUNTS_BASE}/ratings/`, {
@@ -49,7 +49,7 @@ export const ratingsAPI = {
   /** Remove the current user's vote for an item at a hall. */
   removeVote: async (
     item_name: string,
-    dining_hall: "ohill" | "newcomb" | "runk"
+    dining_hall: string
   ): Promise<RatingResult> => {
     const res = await fetch(`${ACCOUNTS_BASE}/ratings/`, {
       method: "DELETE",

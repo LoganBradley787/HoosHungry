@@ -29,6 +29,7 @@ export default function SearchFilter({
   const commonAllergens = [
     "Milk", "Eggs", "Wheat", "Soy",
     "Peanuts", "Tree Nuts", "Fish", "Shellfish",
+    "Sesame",
   ];
 
   const handleSearchChange = (value: string) => {

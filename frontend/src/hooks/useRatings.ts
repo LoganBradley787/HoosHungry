@@ -11,7 +11,7 @@ const EMPTY_RATING: RatingResult = { upvotes: 0, downvotes: 0, user_vote: null }
  * Usage in Menu.tsx:
  *   const { getRating, submitVote, removeVote } = useRatings(hall);
  */
-export function useRatings(dining_hall: "ohill" | "newcomb" | "runk") {
+export function useRatings(dining_hall: string) {
   const { token } = useAuth();
   const [ratings, setRatings] = useState<RatingsMap>({});
 

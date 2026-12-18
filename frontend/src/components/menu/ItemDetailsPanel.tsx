@@ -1,4 +1,5 @@
 import { ThumbsUp, ThumbsDown } from "lucide-react";
+import { hasNutrition } from "../../api/endpoints";
 import type { MenuItem } from "../../api/endpoints";
 import type { RatingResult } from "../../api/ratingEndpoints";
 
@@ -22,6 +23,7 @@ export default function ItemDetailsPanel({
   onVote,
 }: ItemDetailsPanelProps) {
   const calories = toNumber(item.nutrition_info?.calories);
+  const nutritionListed = hasNutrition(item);
 
   const macros = [
     ["Protein", toNumber(item.nutrition_info?.protein), "g"] as const,
@@ -108,14 +110,23 @@ export default function ItemDetailsPanel({
         )}
 
         {/* Calories */}
-        <div className="mb-6">
-          <div className="font-mono-data text-2xl sm:text-3xl mb-1" style={{ color: "var(--orange)" }}>
-            {calories ?? "??"} cal
+        {nutritionListed ? (
+          <div className="mb-6">
+            <div className="font-mono-data text-2xl sm:text-3xl mb-1" style={{ color: "var(--orange)" }}>
+              {calories ?? "??"} cal
+            </div>
+            <div className="text-xs sm:text-sm" style={{ color: "var(--ink-muted)" }}>
+              {item.nutrition_info?.serving_size || "1 serving"}
+            </div>
           </div>
-          <div className="text-xs sm:text-sm" style={{ color: "var(--ink-muted)" }}>
-            {item.nutrition_info?.serving_size || "1 serving"}
+        ) : (
+          <div className="mb-6">
+            <h3 className="section-header-label mb-3">Nutrition</h3>
+            <p className="text-xs sm:text-sm" style={{ color: "var(--ink-muted)" }}>
+              Nutrition information is not available for this item.
+            </p>
           </div>
-        </div>
+        )}
 
         {/* Dietary flags */}
         {dietaryFlags.length > 0 && (
@@ -166,6 +177,7 @@ export default function ItemDetailsPanel({
         )}
 
         {/* Macros */}
+        {nutritionListed && (
         <div className="mb-8">
           <h3 className="section-header-label mb-3">
             Macronutrients
@@ -200,7 +212,10 @@ export default function ItemDetailsPanel({
           </div>
         </div>
 
+        )}
+
         {/* Micros */}
+        {nutritionListed && (
         <div className="mb-8">
           <h3 className="section-header-label mb-3">
             Micronutrients
@@ -216,6 +231,8 @@ export default function ItemDetailsPanel({
             ))}
           </div>
         </div>
+
+        )}
 
         {/* Community Rating */}
         <div className="mb-8">

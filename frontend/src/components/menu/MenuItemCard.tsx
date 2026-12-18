@@ -1,4 +1,5 @@
 import { ThumbsUp, ThumbsDown } from "lucide-react";
+import { hasNutrition } from "../../api/endpoints";
 import type { MenuItem } from "../../api/endpoints";
 import type { RatingResult } from "../../api/ratingEndpoints";
 
@@ -126,7 +127,9 @@ function SmallMenuItemCard({ item, onFavorite, isFavorited, ratingData, onVote }
 export default function MenuItemCard({ item, onDetails, onAddToPlan, onFavorite, isFavorited, ratingData, onVote }: MenuItemCardProps) {
   const calories = item.nutrition_info?.calories ? Math.round(parseFloat(item.nutrition_info.calories)) : 0;
 
-  if (calories === 0) return <SmallMenuItemCard item={item} onFavorite={onFavorite} isFavorited={isFavorited} ratingData={ratingData} onVote={onVote} />;
+  const nutritionListed = hasNutrition(item);
+
+  if (nutritionListed && calories === 0) return <SmallMenuItemCard item={item} onFavorite={onFavorite} isFavorited={isFavorited} ratingData={ratingData} onVote={onVote} />;
 
   const protein = item.nutrition_info?.protein ? Math.round(parseFloat(item.nutrition_info.protein)) : null;
   const carbs = item.nutrition_info?.total_carbohydrates ? Math.round(parseFloat(item.nutrition_info.total_carbohydrates)) : null;
@@ -143,12 +146,21 @@ export default function MenuItemCard({ item, onDetails, onAddToPlan, onFavorite,
           {item.item_name}
         </h3>
         <div className="flex items-center gap-2 flex-shrink-0">
-          <span
-            className="font-mono-data text-base whitespace-nowrap"
-            style={{ color: "var(--ink)" }}
-          >
-            {calories} cal
-          </span>
+          {nutritionListed ? (
+            <span
+              className="font-mono-data text-base whitespace-nowrap"
+              style={{ color: "var(--ink)" }}
+            >
+              {calories} cal
+            </span>
+          ) : (
+            <span
+              className="text-xs whitespace-nowrap"
+              style={{ color: "var(--ink-muted)", fontFamily: "'DM Sans', sans-serif" }}
+            >
+              Nutrition not listed
+            </span>
+          )}
           {onFavorite && (
             <button
               onClick={(e) => { e.stopPropagation(); onFavorite(item); }}
@@ -170,9 +182,11 @@ export default function MenuItemCard({ item, onDetails, onAddToPlan, onFavorite,
       <hr className="editorial-rule mb-3" />
 
       {/* Serving size */}
-      <p className="text-xs mb-2" style={{ color: "var(--ink-muted)" }}>
-        {item.nutrition_info?.serving_size || "1 serving"}
-      </p>
+      {nutritionListed && (
+        <p className="text-xs mb-2" style={{ color: "var(--ink-muted)" }}>
+          {item.nutrition_info?.serving_size || "1 serving"}
+        </p>
+      )}
 
       {/* Description */}
       {item.item_description && (
@@ -191,6 +205,7 @@ export default function MenuItemCard({ item, onDetails, onAddToPlan, onFavorite,
       )}
 
       {/* Nutrition inline */}
+      {nutritionListed && (
       <div className="flex flex-wrap gap-3 mb-4">
         {protein !== null && (
           <span className="font-mono-data text-xs" style={{ color: "var(--ink)" }}>
@@ -208,6 +223,7 @@ export default function MenuItemCard({ item, onDetails, onAddToPlan, onFavorite,
           </span>
         )}
       </div>
+      )}
 
       {/* Dietary tags */}
       {(item.is_vegan || item.is_vegetarian) && (
@@ -243,15 +259,17 @@ export default function MenuItemCard({ item, onDetails, onAddToPlan, onFavorite,
           >
             Details
           </button>
-          <button
-            className="text-xs flex items-center gap-1"
-            style={{ color: "var(--orange)", fontFamily: "'DM Sans', sans-serif", background: "none", border: "none", cursor: "pointer", padding: 0 }}
-            onClick={() => onAddToPlan?.(item)}
-            onMouseEnter={e => (e.currentTarget.style.opacity = "0.7")}
-            onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
-          >
-            Add to Plan →
-          </button>
+          {nutritionListed && (
+            <button
+              className="text-xs flex items-center gap-1"
+              style={{ color: "var(--orange)", fontFamily: "'DM Sans', sans-serif", background: "none", border: "none", cursor: "pointer", padding: 0 }}
+              onClick={() => onAddToPlan?.(item)}
+              onMouseEnter={e => (e.currentTarget.style.opacity = "0.7")}
+              onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
+            >
+              Add to Plan →
+            </button>
+          )}
         </div>
         <RatingBadge ratingData={ratingData} onVote={onVote} />
       </div>
