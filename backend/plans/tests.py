@@ -179,6 +179,7 @@ class AddMealItemNutritionTest(TestCase):
             start_time=datetime.time(11, 0), end_time=datetime.time(14, 0), day=day
         )
         station = Station.objects.create(name='Grill', number='1', period=period)
+        self.station = station
         self.menu_item = MenuItem.objects.create(
             station=station, item_name='Test Burger',
             is_vegan=False, is_vegetarian=False
@@ -226,3 +227,65 @@ class AddMealItemNutritionTest(TestCase):
             }, format='json')
             self.assertEqual(response.status_code, 201)
             self.assertEqual(response.data['calories_per_serving'], expected)
+
+    def _add(self, menu_item, servings=1):
+        return self.client.post('/api/plan/add-item/', {
+            'date': '2026-03-03',
+            'menu_item_id': menu_item.id,
+            'meal_type': 'lunch',
+            'servings': servings,
+        }, format='json')
+
+    def test_add_item_without_nutrition_row_is_rejected(self):
+        from api.models import MenuItem
+        bare = MenuItem.objects.create(station=self.station, item_name='Daily Special')
+        response = self._add(bare)
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('Nutrition information is not available', response.data['error'])
+        self.assertFalse(MealItem.objects.exists())
+        self.assertFalse(Plan.objects.exists())
+
+    def test_add_item_with_null_calories_is_rejected(self):
+        from api.models import MenuItem, NutritionInfo
+        item = MenuItem.objects.create(station=self.station, item_name='Mystery Soup')
+        NutritionInfo.objects.create(menu_item=item, calories=None)
+        response = self._add(item)
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(MealItem.objects.exists())
+
+    def test_add_item_with_zero_calories_is_accepted(self):
+        from api.models import MenuItem, NutritionInfo
+        item = MenuItem.objects.create(station=self.station, item_name='Water')
+        NutritionInfo.objects.create(menu_item=item, calories=Decimal('0'))
+        response = self._add(item)
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data['total_calories'], 0)
+
+    def test_add_item_keeps_a_long_location_key(self):
+        from api.models import DiningHall
+        key = 'the-castle-late-night-grill-and-market-at-bonnycastle-house'
+        DiningHall.objects.filter(name='ohill').update(name=key)
+        response = self._add(self.menu_item)
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data['dining_hall'], key)
+
+
+class MealItemTotalCaloriesTest(TestCase):
+    def setUp(self):
+        user = User.objects.create_user(username='rounduser', password='pass')
+        plan = Plan.get_or_create_for_week(user, datetime.date(2026, 3, 3))
+        self.daily = plan.get_or_create_daily_plan(datetime.date(2026, 3, 3))
+
+    def _total(self, calories, servings):
+        item = MealItem.objects.create(
+            daily_plan=self.daily, meal_type='lunch', menu_item_id=1,
+            menu_item_name='Test', servings=servings, calories_per_serving=calories,
+        )
+        return item.total_calories
+
+    def test_total_calories_round_to_nearest_whole_number(self):
+        # 245 x 1.5 = 367.5 and 333 x 0.5 = 166.5 round up; 101 x 0.25 = 25.25 rounds down.
+        self.assertEqual(self._total(245, Decimal('1.5')), 368)
+        self.assertEqual(self._total(333, Decimal('0.5')), 167)
+        self.assertEqual(self._total(101, Decimal('0.25')), 25)
+        self.assertEqual(self._total(250, Decimal('2')), 500)

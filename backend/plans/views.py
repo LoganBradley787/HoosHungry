@@ -154,26 +154,30 @@ def add_meal_item(request):
             status=status.HTTP_404_NOT_FOUND
         )
     
+    # A plan counts calories, so an item with no calorie data cannot be added:
+    # recording it as 0 calories would understate the day's total.
+    nutrition = getattr(api_menu_item, 'nutrition_info', None)
+    if nutrition is None or nutrition.calories is None:
+        return Response(
+            {"error": "Nutrition information is not available for this item, so it cannot be added to a plan."},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
     # Get or create plan and daily plan
     plan = Plan.get_or_create_for_week(request.user, date)
     daily_plan = plan.get_or_create_daily_plan(date)
-    
-    # Extract nutrition info
-    nutrition = getattr(api_menu_item, 'nutrition_info', None)
+
     # Round half up to the nearest whole calorie, as the menu displays it.
-    calories = (
-        int(Decimal(nutrition.calories).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
-        if nutrition and nutrition.calories else 0
-    )
-    protein = nutrition.protein if nutrition else None
-    carbs = nutrition.total_carbohydrates if nutrition else None
-    fat = nutrition.total_fat if nutrition else None
-    fiber = nutrition.dietary_fiber if nutrition else None
-    sodium = nutrition.sodium if nutrition else None
-    sugar = nutrition.total_sugars if nutrition else None
-    cholesterol = nutrition.cholesterol if nutrition else None
-    saturated_fat = nutrition.saturated_fat if nutrition else None
-    trans_fat = nutrition.trans_fat if nutrition else None
+    calories = int(Decimal(nutrition.calories).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+    protein = nutrition.protein
+    carbs = nutrition.total_carbohydrates
+    fat = nutrition.total_fat
+    fiber = nutrition.dietary_fiber
+    sodium = nutrition.sodium
+    sugar = nutrition.total_sugars
+    cholesterol = nutrition.cholesterol
+    saturated_fat = nutrition.saturated_fat
+    trans_fat = nutrition.trans_fat
 
     # Create meal item
     meal_item = MealItem.objects.create(

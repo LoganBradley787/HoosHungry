@@ -2,7 +2,7 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator
 from datetime import timedelta
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 
 class Plan(models.Model):
     """Weekly meal plan container"""
@@ -218,7 +218,7 @@ class MealItem(models.Model):
     total_trans_fat = models.DecimalField(max_digits=6, decimal_places=2, default=Decimal('0.00'))
     
     # Metadata
-    dining_hall = models.CharField(max_length=50, blank=True)  # ohill, newcomb, runk
+    dining_hall = models.CharField(max_length=100, blank=True)  # location short key, e.g. ohill
     station_name = models.CharField(max_length=200, blank=True)
     added_at = models.DateTimeField(auto_now_add=True)
     
@@ -227,7 +227,11 @@ class MealItem(models.Model):
     
     def save(self, *args, **kwargs):
         # Calculate totals before saving
-        self.total_calories = int(self.calories_per_serving * float(self.servings))
+        # Round half up to the nearest whole calorie rather than truncating.
+        self.total_calories = int(
+            (Decimal(self.calories_per_serving) * Decimal(str(self.servings)))
+            .quantize(Decimal('1'), rounding=ROUND_HALF_UP)
+        )
         self.total_protein = (self.protein_per_serving or Decimal('0')) * self.servings
         self.total_carbs = (self.carbs_per_serving or Decimal('0')) * self.servings
         self.total_fat = (self.fat_per_serving or Decimal('0')) * self.servings
