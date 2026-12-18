@@ -44,6 +44,9 @@ export function formatRange(
 ): string {
   const from = formatTime(start);
   const to = formatTime(end);
+  // The same start and end (the site sends 00:00 to 00:00 for some places)
+  // means the times are not set.
+  if (from && from === to) return "";
   if (from && to) return `${from} to ${to}`;
   if (from) return `From ${from}`;
   if (to) return `Until ${to}`;
@@ -56,7 +59,8 @@ export function hoursLine(location: DiningLocation): string {
   const { today } = location;
   if (!today.loaded) return "";
   if (today.is_closed) return "Closed today";
-  if (today.is_24_hours) return "Open 24 hours";
+  // The status label already says "Open 24 hours".
+  if (today.is_24_hours) return "";
   return formatRange(today.open_time, today.close_time) || "Hours not listed";
 }
 
