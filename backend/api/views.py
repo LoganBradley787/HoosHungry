@@ -4,7 +4,7 @@ from rest_framework.decorators import api_view
 from rest_framework import status
 from .models import DiningHall, Day, Period
 from .serializers import PeriodSerializer
-from datetime import date
+from django.utils import timezone
 
 PERIOD_NAME_MAP = {
     "breakfast": "Breakfast",
@@ -54,8 +54,8 @@ def menu_info(request):
     period_name = PERIOD_NAME_MAP[period_param]
     hall_name = HALL_NAME_MAP[hall_param]
     
-    # Get today's date
-    today = date.today()
+    # Today's date on campus (TIME_ZONE), which is how menus are stored
+    today = timezone.localdate()
     
     try:
         # Find the dining hall
@@ -123,7 +123,7 @@ def available_periods(request):
         )
 
     hall_name = HALL_NAME_MAP[hall_param]
-    today = date.today()
+    today = timezone.localdate()
 
     try:
         dining_hall = DiningHall.objects.get(name=hall_name)
