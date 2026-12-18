@@ -18,14 +18,23 @@ class NutritionInfoSerializer(serializers.ModelSerializer):
 class MenuItemSerializer(serializers.ModelSerializer):
     allergens = AllergenSerializer(many=True, read_only=True)
     nutrition_info = NutritionInfoSerializer(read_only=True)
-    
+    has_nutrition = serializers.SerializerMethodField()
+
     class Meta:
         model = MenuItem
         fields = [
             'id', 'item_name', 'item_description', 'ingredients',
             'item_category', 'is_gluten', 'is_vegan', 'is_vegetarian',
-            'allergens', 'nutrition_info'
+            'allergens', 'nutrition_info', 'has_nutrition'
         ]
+
+    def get_has_nutrition(self, obj):
+        """True only when the item has a nutrition row with calories filled in."""
+        try:
+            info = obj.nutrition_info
+        except NutritionInfo.DoesNotExist:
+            return False
+        return info.calories is not None
 
 class StationSerializer(serializers.ModelSerializer):
     menu_items = MenuItemSerializer(many=True, read_only=True)
