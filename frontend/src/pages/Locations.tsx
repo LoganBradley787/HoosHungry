@@ -25,10 +25,13 @@ export default function Locations() {
   );
 
   const visible = useMemo(() => {
-    const term = searchTerm.trim().toLowerCase();
+    // Lower case without accents, so "cafe" finds "Café".
+    const fold = (text: string) =>
+      text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const term = fold(searchTerm.trim());
     return locations.filter((location) => {
       if (openOnly && !isOpen(location)) return false;
-      if (term && !location.name.toLowerCase().includes(term)) return false;
+      if (term && !fold(location.name).includes(term)) return false;
       return true;
     });
   }, [locations, openOnly, searchTerm]);
