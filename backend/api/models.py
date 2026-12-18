@@ -2,11 +2,32 @@ from django.db import models
 
 # Create your models here.
 class DiningHall(models.Model):
+    KIND_CHOICES = [
+        ("dining_hall", "Dining hall"),
+        ("cafe", "Cafe"),
+        ("counter", "Counter"),
+        ("brand", "Brand"),
+        ("market", "Market"),
+        ("convenience", "Convenience store"),
+        ("food_truck", "Food truck"),
+        ("other", "Other"),
+    ]
+
+    # Short key: ohill, newcomb, runk for the halls, the site url key for every other location.
     name = models.CharField(max_length=200)
     scrape_url = models.URLField()
-    
+    display_name = models.CharField(max_length=200, default="")
+    url_key = models.CharField(max_length=200, default="")
+    kind = models.CharField(max_length=30, default="other", choices=KIND_CHOICES)
+    address = models.CharField(max_length=300, blank=True, default="")
+    description = models.TextField(blank=True, default="")
+    has_menu = models.BooleanField(default=False)
+    # Items are {"label": str, "url": str}, for places whose menu is only an external link or PDF.
+    menu_links = models.JSONField(default=list, blank=True)
+    sort_order = models.IntegerField(default=0)
+
     def __str__(self):
-        return self.name
+        return self.display_name or self.name
 
 class Day(models.Model):
     date = models.DateField()
@@ -14,6 +35,9 @@ class Day(models.Model):
     open_time = models.TimeField()
     close_time = models.TimeField()
     dining_hall = models.ForeignKey(DiningHall, on_delete=models.CASCADE, related_name="days")
+    # A closed day keeps open_time and close_time at 00:00 with is_closed set.
+    is_closed = models.BooleanField(default=False)
+    is_24_hours = models.BooleanField(default=False)
 
     def __str__(self):
         return f"{self.date} ({self.open_time.strftime('%H:%M')} - {self.close_time.strftime('%H:%M')})"
