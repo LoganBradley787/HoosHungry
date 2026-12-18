@@ -4,7 +4,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from datetime import datetime, timedelta
 from django.shortcuts import get_object_or_404
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 from .models import Plan, DailyMealPlan, MealItem
 from .serializers import (
@@ -160,7 +160,11 @@ def add_meal_item(request):
     
     # Extract nutrition info
     nutrition = getattr(api_menu_item, 'nutrition_info', None)
-    calories = int(nutrition.calories) if nutrition and nutrition.calories else 0
+    # Round half up to the nearest whole calorie, as the menu displays it.
+    calories = (
+        int(Decimal(nutrition.calories).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+        if nutrition and nutrition.calories else 0
+    )
     protein = nutrition.protein if nutrition else None
     carbs = nutrition.total_carbohydrates if nutrition else None
     fat = nutrition.total_fat if nutrition else None

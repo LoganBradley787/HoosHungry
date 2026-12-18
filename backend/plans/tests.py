@@ -211,3 +211,18 @@ class AddMealItemNutritionTest(TestCase):
         self.assertEqual(float(response.data['total_cholesterol']), 70.0)
         self.assertEqual(float(response.data['total_saturated_fat']), 8.0)
         self.assertEqual(float(response.data['total_trans_fat']), 0.0)
+
+    def test_add_item_rounds_calories_to_nearest_whole_number(self):
+        from api.models import NutritionInfo
+        for menu_calories, expected in (('245.71', 246), ('245.50', 246), ('245.49', 245)):
+            NutritionInfo.objects.filter(menu_item=self.menu_item).update(
+                calories=Decimal(menu_calories)
+            )
+            response = self.client.post('/api/plan/add-item/', {
+                'date': '2026-03-03',
+                'menu_item_id': self.menu_item.id,
+                'meal_type': 'lunch',
+                'servings': 1,
+            }, format='json')
+            self.assertEqual(response.status_code, 201)
+            self.assertEqual(response.data['calories_per_serving'], expected)
