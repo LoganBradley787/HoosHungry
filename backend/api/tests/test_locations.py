@@ -546,3 +546,11 @@ class MenuDetectionCommandTests(AllLocationsCommandTests.__base__):
         self.assertTrue(self.has_menu(COMMERCE))
         self.assertIn("Menu check: 0 location(s) checked", output)
 
+
+class SchedulerTests(SimpleTestCase):
+    def test_daily_job_loads_every_location(self):
+        from config import scheduler
+
+        with mock.patch.object(scheduler, "call_command") as command:
+            scheduler.scrape_menus_job()
+        command.assert_called_once_with("scrape_menus", all_locations=True)

@@ -15,8 +15,9 @@ _lock_file = None
 
 
 def scrape_menus_job():
-    logger.info("Scheduler triggered: running scrape_menus")
-    call_command('scrape_menus')
+    """The daily load: every location's hours, the menu check, and the menus."""
+    logger.info("Scheduler triggered: running scrape_menus --all-locations")
+    call_command('scrape_menus', all_locations=True)
 
 
 def _lock(handle):
@@ -55,4 +56,4 @@ def start():
         replace_existing=True,
     )
     scheduler.start()
-    logger.info("Scheduler started: scrape_menus scheduled daily at 12:00 AM ET")
+    logger.info("Scheduler started: scrape_menus --all-locations scheduled daily at 12:00 AM ET")
