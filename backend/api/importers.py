@@ -7,7 +7,7 @@ from django.db import transaction
 
 from .hours import CLOSED, hours_for_day
 from .models import Allergen, Day, DiningHall, MenuItem, NutritionInfo, Period, Station
-from .scrapers import HALLS, SITE_URL, meal_periods
+from .scrapers import SITE_URL, find_location, meal_periods
 
 # The site's allergen ids (from its store configuration).
 ALLERGEN_NAMES = {
@@ -96,6 +96,17 @@ def parse_product(product: dict) -> dict:
     if "information is not available" in statement.lower():
         allergens.append(UNKNOWN_ALLERGENS)
 
+    nutrition = {
+        field: _decimal(attributes.get(source))
+        for field, source in NUTRITION_FIELDS.items()
+    }
+    # Some locations publish names and descriptions only: no nutrition, and an
+    # allergen statement that is blank or a bare "Contains:". Their "0" is
+    # "nobody entered anything", not "no allergens".
+    blank_statement = statement.rstrip(":").strip().lower() in ("", "contains")
+    if not allergens and blank_statement and all(v is None for v in nutrition.values()):
+        allergens.append(UNKNOWN_ALLERGENS)
+
     try:
         position = float(attributes.get("position_in_menu"))
     except (TypeError, ValueError):
@@ -107,10 +118,7 @@ def parse_product(product: dict) -> dict:
         "description": _text(attributes.get("marketing_description")),
         "ingredients": _text(attributes.get("recipe_ingredients")),
         "serving_size": _text(attributes.get("serving_combined"))[:100] or None,
-        "nutrition": {
-            field: _decimal(attributes.get(source))
-            for field, source in NUTRITION_FIELDS.items()
-        },
+        "nutrition": nutrition,
         "allergens": allergens,
         "is_vegan": VEGAN in tags,
         "is_vegetarian": VEGETARIAN in tags or VEGAN in tags,
@@ -255,6 +263,79 @@ def _save_items(station: Station, items: list, allergen_cache: dict) -> None:
             menu_item.delete()
 
 
+def _summary(key: str, day: date, hours: dict) -> dict:
+    return {
+        "hall": key,
+        "date": day,
+        "schedule": hours["schedule"],
+        "open_time": hours["open_time"],
+        "close_time": hours["close_time"],
+        "is_closed": hours["is_closed"],
+        "is_24_hours": hours["is_24_hours"],
+        "periods": [],
+        "empty": [],
+    }
+
+
+def _save_day(entry: dict, day: date, hours: dict) -> Day:
+    """Store the location (from the registry) and its hours for one date.
+
+    Must run inside a transaction. Returns the Day row.
+    """
+    hall, _ = DiningHall.objects.update_or_create(
+        name=entry["key"],
+        defaults={
+            "scrape_url": f"{SITE_URL}/locations/{entry['url_key']}",
+            "display_name": entry["display_name"][:200],
+            "url_key": entry["url_key"],
+            "kind": entry["kind"],
+            "address": entry["address"][:300],
+            "description": entry["description"],
+            "has_menu": entry["has_menu"],
+            "menu_links": entry["menu_links"],
+            "sort_order": entry["sort_order"],
+        },
+    )
+    # Lock the row so two imports of the same location wait for each other.
+    DiningHall.objects.select_for_update().get(pk=hall.pk)
+
+    day_obj = Day.objects.filter(dining_hall=hall, date=day).order_by("id").first()
+    if day_obj is None:
+        day_obj = Day(dining_hall=hall, date=day)
+    else:
+        Day.objects.filter(dining_hall=hall, date=day).exclude(pk=day_obj.pk).delete()
+    day_obj.day_name = day.strftime("%A")
+    day_obj.open_time = hours["open_time"]
+    day_obj.close_time = hours["close_time"]
+    day_obj.is_closed = hours["is_closed"]
+    day_obj.is_24_hours = hours["is_24_hours"]
+    day_obj.save()
+    return day_obj
+
+
+def load_location_hours(name: str, day: date, location: dict) -> dict:
+    """Store only the hours of one location for one date.
+
+    ``location`` is the location's entry of the site's getLocations (or
+    getLocation) answer. The Day row is created or updated; menus already
+    stored for that day are left alone, and the hours of their Period rows
+    are refreshed where the schedule names them.
+
+    Returns the same summary as ``load_hall_day``, with no periods.
+    """
+    entry = find_location(name)
+    hours = hours_for_day(location, day, entry["open_24_hours"])
+    summary = _summary(entry["key"], day, hours)
+    with transaction.atomic():
+        day_obj = _save_day(entry, day, hours)
+        for period_obj in day_obj.periods.all():
+            span = hours["periods"].get(period_obj.name)
+            if span and (period_obj.start_time, period_obj.end_time) != span:
+                period_obj.start_time, period_obj.end_time = span
+                period_obj.save(update_fields=["start_time", "end_time"])
+    return summary
+
+
 def load_hall_day(hall_name: str, day: date, location: dict, menus: dict) -> dict:
     """Store one hall's menus for one date.
 
@@ -268,40 +349,20 @@ def load_hall_day(hall_name: str, day: date, location: dict, menus: dict) -> dic
     "schedule", "periods": [{"name", "vendor_id", "start_time", "end_time",
     "stations", "items", "missing", "hours_known"}], "empty": [names]}``.
     """
-    if hall_name not in HALLS:
-        raise ValueError("Invalid dining hall name")
+    try:
+        entry = find_location(hall_name)
+    except ValueError:
+        raise ValueError("Invalid dining hall name") from None
+    hall_name = entry["key"]
 
     commerce = location.get("commerceAttributes") or {}
     station_names = {str(c.get("id")): c.get("name") for c in commerce.get("children") or []}
     station_order = {str(c.get("id")): c.get("position") or 0 for c in commerce.get("children") or []}
-    hours = hours_for_day(location, day)
-    summary = {
-        "hall": hall_name,
-        "date": day,
-        "schedule": hours["schedule"],
-        "open_time": hours["open_time"],
-        "close_time": hours["close_time"],
-        "periods": [],
-        "empty": [],
-    }
+    hours = hours_for_day(location, day, entry["open_24_hours"])
+    summary = _summary(hall_name, day, hours)
 
     with transaction.atomic():
-        hall, _ = DiningHall.objects.update_or_create(
-            name=hall_name,
-            defaults={"scrape_url": f"{SITE_URL}/locations/{HALLS[hall_name]}"},
-        )
-        # Lock the hall row so two imports of the same hall wait for each other.
-        DiningHall.objects.select_for_update().get(pk=hall.pk)
-
-        day_obj = Day.objects.filter(dining_hall=hall, date=day).order_by("id").first()
-        if day_obj is None:
-            day_obj = Day(dining_hall=hall, date=day)
-        else:
-            Day.objects.filter(dining_hall=hall, date=day).exclude(pk=day_obj.pk).delete()
-        day_obj.day_name = day.strftime("%A")
-        day_obj.open_time = hours["open_time"]
-        day_obj.close_time = hours["close_time"]
-        day_obj.save()
+        day_obj = _save_day(entry, day, hours)
 
         allergen_cache = {}
         kept_periods = []

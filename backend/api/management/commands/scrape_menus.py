@@ -4,8 +4,8 @@ from zoneinfo import ZoneInfo
 
 from django.core.management.base import BaseCommand, CommandError
 
-from api.importers import load_hall_day
-from api.scrapers import HALLS, DiningHubClient, fetch_menus, location_url_key
+from api.importers import load_hall_day, load_location_hours
+from api.scrapers import HALLS, LOCATIONS, DiningHubClient, fetch_menus, find_location, location_url_key
 
 logger = logging.getLogger(__name__)
 
@@ -17,13 +17,29 @@ def _hhmm(value) -> str:
 
 
 class Command(BaseCommand):
-    help = "Load dining hall menus from the UVA dining site (all halls, today, by default)"
+    help = "Load menus and hours from the UVA dining site (the three halls, today, by default)"
 
     def add_arguments(self, parser):
         parser.add_argument(
             "--hall",
-            choices=sorted(HALLS),
-            help="Load a single hall instead of all of them",
+            help="Load a single location instead of the three halls: a hall name "
+                 "(ohill, newcomb, runk) or the site url key of any location",
+        )
+        parser.add_argument(
+            "--all-locations",
+            action="store_true",
+            help="Load the hours of every location on the site (one request for all "
+                 "of them) and the menus of every location that publishes one",
+        )
+        parser.add_argument(
+            "--hours-only",
+            action="store_true",
+            help="Load hours only; menus already stored are left alone",
+        )
+        parser.add_argument(
+            "--max-requests",
+            type=int,
+            help="Stop sending requests to the dining site after this many",
         )
         parser.add_argument(
             "--date",
@@ -44,41 +60,105 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, **options):
-        halls = [options["hall"]] if options.get("hall") else list(HALLS)
+        if options.get("hall") and options.get("all_locations"):
+            raise CommandError("--hall and --all-locations cannot be used together")
+        if options.get("all_locations"):
+            keys = [entry["key"] for entry in LOCATIONS]
+        elif options.get("hall"):
+            try:
+                keys = [find_location(options["hall"])["key"]]
+            except ValueError:
+                raise CommandError(
+                    f"Unknown location '{options['hall']}'. Options: "
+                    + ", ".join(entry["key"] for entry in LOCATIONS)
+                ) from None
+        else:
+            keys = list(HALLS)
         first_day = options.get("date") or datetime.now(CAMPUS_TZ).date()
         if options["days"] < 1:
             raise CommandError("--days must be at least 1")
         days = [first_day + timedelta(days=n) for n in range(options["days"])]
+        hours_only = bool(options.get("hours_only"))
 
-        client = DiningHubClient(pause=options["pause"])
+        client_options = {"pause": options["pause"]}
+        if options.get("max_requests") is not None:
+            client_options["max_requests"] = options["max_requests"]
+        client = DiningHubClient(**client_options)
         failures = []
 
-        for hall in halls:
+        # The hours of every location come in one answer. It is only asked for
+        # when it saves requests: for all locations, or for hours alone.
+        listing = None
+        if options.get("all_locations") or hours_only:
             try:
-                location = client.get_location(location_url_key(hall))
+                listing = client.get_locations()
             except Exception as exc:
-                failures.append(f"{hall}: {exc}")
-                self.stderr.write(self.style.ERROR(f"{hall}: could not load hall details: {exc}"))
-                continue
+                if options.get("all_locations"):
+                    self.stdout.write(f"Requests made: {client.request_count}")
+                    raise CommandError(f"could not load the list of locations: {exc}") from exc
+                listing = None  # fall back to one request per location
+
+        for key in keys:
+            entry = find_location(key)
+            with_menu = not hours_only and entry["has_menu"]
+
+            location = None
+            if with_menu or listing is None:
+                try:
+                    location = client.get_location(location_url_key(key))
+                except Exception as exc:
+                    if not with_menu or listing is None or entry["url_key"] not in listing:
+                        failures.append(f"{key}: {exc}")
+                        self.stderr.write(self.style.ERROR(f"{key}: could not load hall details: {exc}"))
+                        continue
+                    # The menu cannot be loaded, the hours still can.
+                    failures.append(f"{key}: {exc}")
+                    self.stderr.write(self.style.ERROR(f"{key}: could not load menu details: {exc}"))
+                    with_menu = False
+            if location is None:
+                location = listing.get(entry["url_key"])
+                if location is None:
+                    failures.append(f"{key}: not in the site's list of locations")
+                    self.stderr.write(self.style.ERROR(f"{key}: not in the site's list of locations"))
+                    continue
 
             for day in days:
                 try:
-                    # Fetch everything first, so a failed request never leaves
-                    # a half-updated day in the database.
-                    menus = fetch_menus(client, hall, day, location)
-                    summary = load_hall_day(hall, day, location, menus)
+                    if with_menu:
+                        # Fetch everything first, so a failed request never
+                        # leaves a half-updated day in the database.
+                        menus = fetch_menus(client, key, day, location)
+                        summary = load_hall_day(key, day, location, menus)
+                    else:
+                        summary = load_location_hours(key, day, location)
                 except Exception as exc:
-                    failures.append(f"{hall} {day}: {exc}")
-                    self.stderr.write(self.style.ERROR(f"{hall} {day}: {exc}"))
+                    failures.append(f"{key} {day}: {exc}")
+                    self.stderr.write(self.style.ERROR(f"{key} {day}: {exc}"))
+                    if with_menu and listing and entry["url_key"] in listing:
+                        try:  # keep the hours even when the menu failed
+                            self._print_summary(load_location_hours(key, day, listing[entry["url_key"]]), False)
+                        except Exception as hours_exc:
+                            self.stderr.write(self.style.ERROR(f"{key} {day}: hours: {hours_exc}"))
                     continue
-                self._print_summary(summary)
+                self._print_summary(summary, with_menu)
 
         self.stdout.write(f"Requests made: {client.request_count}")
         logger.info("Menu load finished: %d failure(s)", len(failures))
         if failures:
+            for failure in failures:
+                self.stderr.write(self.style.ERROR(f"failed: {failure}"))
             raise CommandError(f"{len(failures)} hall/date load(s) failed")
 
-    def _print_summary(self, summary):
+    def _print_summary(self, summary, with_menu=True):
+        if not with_menu:
+            if summary["is_24_hours"]:
+                hours = "open 24 hours"
+            elif summary["is_closed"]:
+                hours = "closed"
+            else:
+                hours = f"open {_hhmm(summary['open_time'])}-{_hhmm(summary['close_time'])}"
+            self.stdout.write(self.style.SUCCESS(f"{summary['hall']} {summary['date']}: {hours} (hours only)"))
+            return
         if summary["periods"]:
             hours = f"open {_hhmm(summary['open_time'])}-{_hhmm(summary['close_time'])}"
         else:

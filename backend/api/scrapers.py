@@ -9,6 +9,7 @@ import json
 import ssl
 import time
 from datetime import date
+from pathlib import Path
 
 import requests
 import truststore
@@ -27,6 +28,23 @@ HALLS = {
     "newcomb": "fresh-food-company",
     "runk": "runk",
 }
+
+# Every food location on the site (the three halls included), in the site's
+# order: key, url_key, display_name, kind, address, description, has_menu,
+# open_24_hours, menu_links, sort_order. The key is the short hall name for
+# the halls and the site's url key for everything else.
+LOCATIONS = json.loads((Path(__file__).parent / "locations.json").read_text(encoding="utf-8"))
+LOCATIONS_BY_KEY = {entry["key"]: entry for entry in LOCATIONS}
+_LOCATIONS_BY_URL_KEY = {entry["url_key"]: entry for entry in LOCATIONS}
+
+
+def find_location(name: str) -> dict:
+    """The registry entry for a key or a site url key."""
+    entry = LOCATIONS_BY_KEY.get(name) or _LOCATIONS_BY_URL_KEY.get(name)
+    if entry is None:
+        raise ValueError(f"Unknown location: {name}")
+    return entry
+
 
 # Public values the site sends for every anonymous visitor. Without them the
 # endpoint answers HTTP 450 "Missing required input params".
@@ -70,6 +88,18 @@ GET_LOCATION_QUERY = (
     "AEM_DocumentRef{_id _path title __typename}__typename}hoursOfOperation{_path "
     "schedule __typename}mealPricing{schoolType description mealPeriodFees "
     "__typename}_path __typename}__typename}}"
+)
+
+GET_LOCATIONS_QUERY = (
+    "query "
+    "getLocations($campus_url_key:String!$location_category:[String]$limit:Int$isFeatured:Boolean$includeHiddenLocations:Boolean){getLocations(campusUrlKey:$campus_url_key "
+    "locationCategory:$location_category limit:$limit isFeatured:$isFeatured "
+    "includeHiddenLocations:$includeHiddenLocations){commerceAttributes{uid url_key "
+    "address_line_1 address_line_2 city_locality state_province postal_code timezone "
+    "longitude latitude location_category_ids building_name __typename}aemAttributes{name "
+    "wayfindingInstructions featuredLocation hideOnMap teaserAssetRef{...on "
+    "AEM_ImageRef{_dynamicUrl width height __typename}__typename}hoursOfOperation{_path "
+    "schedule __typename}_path __typename}__typename}}"
 )
 
 GET_LOCATION_RECIPES_QUERY = (
@@ -121,11 +151,16 @@ def make_session() -> requests.Session:
 
 
 class DiningHubClient:
-    def __init__(self, session=None, timeout=30, pause=1.0):
-        """``pause`` is the number of seconds to wait between two requests."""
+    def __init__(self, session=None, timeout=30, pause=1.0, max_requests=None):
+        """``pause`` is the number of seconds to wait between two requests.
+
+        ``max_requests``, when given, is a hard limit: a request past it
+        raises instead of being sent.
+        """
         self.session = session or make_session()
         self.timeout = timeout
         self.pause = pause
+        self.max_requests = max_requests
         self.request_count = 0
         self._last_request = None
 
@@ -136,6 +171,8 @@ class DiningHubClient:
                 time.sleep(remaining)
 
     def query(self, query: str, operation_name: str, variables: dict) -> dict:
+        if self.max_requests is not None and self.request_count >= self.max_requests:
+            raise DiningHubError(f"{operation_name}: request limit of {self.max_requests} reached")
         """Run one GraphQL query and return the content of its ``data`` key."""
         self._wait()
         params = {
@@ -174,6 +211,24 @@ class DiningHubClient:
         if not isinstance(data, dict):
             raise DiningHubError(f"{operation_name}: response has no data")
         return data
+
+    def get_locations(self) -> dict:
+        """Every location of the campus with its hours, in one request.
+
+        Returns ``{url key: location}``. These answers carry the hours of
+        operation but not the meal periods or stations; those need
+        ``get_location``.
+        """
+        data = self.query(GET_LOCATIONS_QUERY, "getLocations", {"campus_url_key": CAMPUS_URL_KEY})
+        locations = data.get("getLocations")
+        if not isinstance(locations, list) or not locations:
+            raise DiningHubError("getLocations: no locations in the response")
+        found = {}
+        for location in locations:
+            key = ((location or {}).get("commerceAttributes") or {}).get("url_key")
+            if key:
+                found[key] = location
+        return found
 
     def get_location(self, location_url_key: str) -> dict:
         """Stations, meal periods and hours of one dining hall."""
@@ -218,11 +273,12 @@ class DiningHubClient:
 
 
 def location_url_key(hall_name: str) -> str:
+    """The site's url key for one of our keys (or for a url key itself)."""
     try:
-        return HALLS[hall_name]
-    except KeyError:
+        return find_location(hall_name)["url_key"]
+    except ValueError:
         raise ValueError(
-            f"Unknown hall name: {hall_name}. Options: {', '.join(HALLS)}"
+            f"Unknown hall name: {hall_name}. Options: {', '.join(LOCATIONS_BY_KEY)}"
         ) from None
 
 

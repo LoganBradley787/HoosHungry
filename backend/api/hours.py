@@ -11,6 +11,7 @@ from datetime import date, time
 WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]  # index = date.weekday()
 ALL_DAY = "All Day"
 CLOSED = time(0, 0)
+END_OF_DAY = time(23, 59)
 
 _RULE = re.compile(r"^\s*([A-Za-z]{2})(?:\s*-\s*([A-Za-z]{2}))?\s+(.*)$")
 _RANGE = re.compile(r"(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})")
@@ -82,25 +83,50 @@ def pick_schedule(schedules: list, day: date):
     return None
 
 
-def hours_for_day(location: dict, day: date) -> dict:
-    """Hours of a hall on one date.
+def hours_for_day(location: dict, day: date, open_24_hours: bool = False) -> dict:
+    """Hours of a location on one date.
 
     Returns ``{"schedule": name or None, "open_time", "close_time",
-    "periods": {meal period name: (start, end)}}``. A hall that is closed
-    all day has both times at 00:00 and no periods, as before.
+    "is_closed", "is_24_hours", "periods": {meal period name: (start, end)}}``.
+    A location that is closed all day has both times at 00:00, no periods and
+    ``is_closed`` set.
+
+    The site writes round-the-clock hours as ``00:00-00:00``, which is also
+    how a few schedules write "closed". ``open_24_hours`` says the location
+    is known to be a 24-hour one; only then is such a day read as open all
+    day (``is_24_hours``, 00:00 to 23:59). Otherwise it is a closed day.
+
+    A schedule that cannot be read never raises: the day comes out closed.
     """
-    hours_of_operation = (location.get("aemAttributes") or {}).get("hoursOfOperation") or {}
-    schedule = pick_schedule(hours_of_operation.get("schedule"), day)
-    result = {"schedule": None, "open_time": CLOSED, "close_time": CLOSED, "periods": {}}
+    result = {
+        "schedule": None, "open_time": CLOSED, "close_time": CLOSED,
+        "is_closed": True, "is_24_hours": False, "periods": {},
+    }
+    try:
+        aem = (location or {}).get("aemAttributes") or {}
+        hours_of_operation = aem.get("hoursOfOperation") or {}
+        schedule = pick_schedule(hours_of_operation.get("schedule"), day)
+    except (AttributeError, TypeError):
+        return result
     if not schedule:
         return result
     result["schedule"] = schedule.get("name")
 
     all_day = None
-    for entry in schedule.get("meal_periods") or []:
-        name = (entry.get("meal_period") or "").strip()
-        span = parse_opening_hours(entry.get("opening_hours")).get(day.weekday())
+    round_the_clock = False
+    entries = schedule.get("meal_periods")
+    for entry in entries if isinstance(entries, list) else []:
+        if not isinstance(entry, dict):
+            continue
+        name = entry.get("meal_period")
+        name = name.strip() if isinstance(name, str) else ""
+        text = entry.get("opening_hours")
+        span = parse_opening_hours(text if isinstance(text, str) else "").get(day.weekday())
         if not name or not span:
+            continue
+        if span == (CLOSED, CLOSED):
+            # "00:00-00:00": all day for a 24-hour location, closed otherwise.
+            round_the_clock = round_the_clock or open_24_hours
             continue
         if name == ALL_DAY:
             all_day = span
@@ -110,4 +136,10 @@ def hours_for_day(location: dict, day: date) -> dict:
     if spans:
         result["open_time"] = min(s[0] for s in spans)
         result["close_time"] = max(s[1] for s in spans)
+        result["is_closed"] = False
+    elif round_the_clock:
+        result["close_time"] = END_OF_DAY
+        result["is_closed"] = False
+        result["is_24_hours"] = True
     return result
+

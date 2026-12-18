@@ -1,0 +1,550 @@
+[
+ {
+  "key": "ohill",
+  "url_key": "observatory-hill-dining-room",
+  "display_name": "Observatory Hill Dining Room",
+  "kind": "dining_hall",
+  "address": "525 McCormick Road, Charlottesville, VA 22903",
+  "description": "Observatory Hill is located on the southwestern corner of Alderman and McCormick Roads near the first-year residence halls. Often referred to on Grounds as \"O'Hill,\" this dining room has a large seating area with two levels and eight delicious stations to choose from!\nFrom Under the Hood, serving up juicy smashburgers daily, to Mezz Halal, featuring a variety of flavorful halal dishes, O'Hill offers something for every student's taste. With so many delicious options, there's always a new favorite to discover!",
+  "has_menu": true,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 0
+ },
+ {
+  "key": "newcomb",
+  "url_key": "fresh-food-company",
+  "display_name": "Fresh Food Company",
+  "kind": "dining_hall",
+  "address": "180 Mccormick Road, #2865, Charlottesville, VA 22903",
+  "description": "This 35,000-square-foot dining facility in Newcomb Hall features eight stations! From Full Court Press, serving signature and made-to-order paninis, to Halal Street Eats, serving street-inspired halal dishes, there’s something for everyone at the Fresh Food Company. UVA students love the wide variety of menu options, along with the welcoming, fun, and comfortable dining atmosphere.",
+  "has_menu": true,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 1
+ },
+ {
+  "key": "runk",
+  "url_key": "runk",
+  "display_name": "Runk",
+  "kind": "dining_hall",
+  "address": "265 Hereford Drive, Charlottesville, VA 22903",
+  "description": "Runk Dining Hall has an 1819 Supply Store with convenient grab-and-go options!\nOpen daily from 8:00am – 9:00pm\nSelf-checkout only from 8:00am – 5:00pm\nCashier checkout available from 5:00pm – 9:00pm (while the dining hall is open)\nGrab-and-go options include a variety of beverages, tasty snacks, and freshly prepared daily sandwiches, wraps, and salads!\nRunk Dining Hall Normal Hours\nMonday - Sunday Dinner: 5:00pm to 9:00pm & Saturday - Sunday Brunch: 10:00am to 2:00pm",
+  "has_menu": true,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 2
+ },
+ {
+  "key": "greenberry-s-at-wilsdorf",
+  "url_key": "greenberry-s-at-wilsdorf",
+  "display_name": "Greenberry's at Wilsdorf",
+  "kind": "brand",
+  "address": "395 McCormick Road, Charlottesville, VA 22903",
+  "description": "Greenberry’s Coffee at Wilsdorf Hall serves freshly roasted coffee and espresso, with a dark roast expertly crafted for a bold, smooth flavor. Beyond coffee, enjoy a variety of teas, smoothies, and freshly baked pastries and bagels!\nOpen Monday through Friday from 7:30 AM to 2:00 PM, it’s the perfect spot for a pre-class pick-me-up!\nView their website here. For full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "Greenberry's at Wilsdorf website",
+    "url": "https://greenberrys.com/"
+   }
+  ],
+  "sort_order": 3
+ },
+ {
+  "key": "cafe-mcleod-daily-dose",
+  "url_key": "cafe-mcleod-daily-dose",
+  "display_name": "Daily Dose",
+  "kind": "cafe",
+  "address": "202 Jeanette Lancaster Way, Charlottesville, VA 22903",
+  "description": "Located in McLeod Hall, Daily Dose offers a variety of beverages and convenient grab-and-go options made fresh daily, including wraps, salads, and snacks through our Wahoo Fresh Program. They also serve delicious bagel melts and made-to-order bagels, supplied by our local partner, The Bagel & I.\nFor full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": true,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 4
+ },
+ {
+  "key": "rookie-s-cafe",
+  "url_key": "rookie-s-cafe",
+  "display_name": "Rookie's Cafe",
+  "kind": "brand",
+  "address": "291 McCormick Road, Charlottesville, VA 22904",
+  "description": "Rookie’s at Clark Hall is your go-to spot for sweet treats and cozy beverages. Treat yourself to freshly baked cookies, homemade ice cream, ice cream sandwiches, and gooey cookie skillets, paired perfectly with a variety of hot and cold coffee drinks.\nView their menu here. For full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "Menu",
+    "url": "https://www.eatatrookies.co/menu"
+   }
+  ],
+  "sort_order": 5
+ },
+ {
+  "key": "saxbys-at-shannon-library",
+  "url_key": "saxbys-at-shannon-library",
+  "display_name": "Saxbys @ Shannon Library",
+  "kind": "brand",
+  "address": "160 McCormick Road, Second Floor, Charlottesville, VA 22903",
+  "description": "Saxby’s at Shannon Library serves all-day breakfast favorites, including bagels and breakfast sandwiches. Beyond that, try delicious grilled cheeses, baked goods, and grab-and-go options. Pair your meal with cold brew, hot coffee, or a specialty café-crafted energy drink, and take your favorite coffee home with you!\nFor full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "Saxbys Nutrition & Allergen Information",
+    "url": "https://virginia.mydininghub.com/content/dam/assets/local/ch/virginia/content-images/Website-Images/Nutritional%20Info/Saxbys%20Nutritional%20%26%20Allergen%20Information%20-%20FALL%202026.pdf"
+   }
+  ],
+  "sort_order": 6
+ },
+ {
+  "key": "1819-supply-at-crossroads",
+  "url_key": "1819-supply-at-crossroads",
+  "display_name": "1819 Supply at Crossroads",
+  "kind": "convenience",
+  "address": "525 McCormick Road, Charlottesville, VA 22904",
+  "description": "1819 Supply at Crossroads Food Court is your one-stop shop for college essentials, grab-and-go meals, snacks, personal care items, and more. Whether you’re fueling up for the day or stocking up between classes, we’ve got you covered.\nOpen from 8 a.m. to 11 p.m., 1819 Supply is ready to satisfy your early-morning, mid-day, and late-night cravings!",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 7
+ },
+ {
+  "key": "einstein-bros-bagels-at-rice-hall",
+  "url_key": "einstein-bros-bagels-at-rice-hall",
+  "display_name": "Einstein Bros. Bagels at Rice Hall",
+  "kind": "brand",
+  "address": "85 Engineer's Way, Charlottesville, VA 22903",
+  "description": "Einstein Bros. Bagels at Rice Hall features a wide selection of freshly baked bagels and muffins, gourmet breakfast and lunch sandwiches, and a full lineup of hot and cold coffee beverages. It’s your go-to spot for a satisfying meal!\nView the full menu here. View the nutritional and allergen info here. For full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "Menu",
+    "url": "https://www.einsteinbros.com/menu/"
+   },
+   {
+    "label": "Nutrition and allergen information",
+    "url": "https://www.einsteinbros.com/wp-content/uploads/2019/06/EinsteinBros_NutritionInfo.pdf"
+   }
+  ],
+  "sort_order": 8
+ },
+ {
+  "key": "bento-sushi-at-the-pavilion-xi",
+  "url_key": "bento-sushi-at-the-pavilion-xi",
+  "display_name": "Bento Sushi @ The Pavilion XI",
+  "kind": "brand",
+  "address": "180 McCormick Road, Charlottesville, VA 22903",
+  "description": "Looking for a quick, fresh, and flavorful meal on Grounds? Bento offers chef-crafted sushi and poke bowls made daily with premium ingredients. Enjoy a high-quality dining experience that is fast, fresh, and ready when you are.\nView the full menu and nutritional info here. For full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "Nutrition and allergen information",
+    "url": "https://www.bentosushi.com/wp-content/uploads/2026/07/Bento_Nutrition_Facts_2026_USA.pdf"
+   }
+  ],
+  "sort_order": 9
+ },
+ {
+  "key": "chick-fil-a-at-the-pavilion-xi",
+  "url_key": "chick-fil-a-at-the-pavilion-xi",
+  "display_name": "Chick-fil-A @ The Pavilion XI",
+  "kind": "brand",
+  "address": "180 McCormick Road, Charlottesville, VA 22903",
+  "description": "Hoo doesn’t love Chick-fil-A? Chick-fil-A at Pavilion XI offers fan-favorite classics, including signature sandwiches, fresh salads, tasty sides, and baked treats. To use your meal exchange, simply stop by and place your order in person with the cashier any day of the week.\nView the full menu here. View nutritional and allergen information here. For full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "Menu",
+    "url": "https://www.chick-fil-a.com/menu"
+   },
+   {
+    "label": "Nutrition and allergen information",
+    "url": "https://www.chick-fil-a.com/nutrition-allergens"
+   }
+  ],
+  "sort_order": 10
+ },
+ {
+  "key": "subway-at-the-pavilion-xi",
+  "url_key": "subway-at-the-pavilion-xi",
+  "display_name": "Subway @ The Pavilion XI",
+  "kind": "brand",
+  "address": "180 McCormick Road, Charlottesville, VA 22903",
+  "description": "Subway at Pavilion XI, famous for being Fast, Fresh, and Healthy, is your go-to destination for choice and convenience. Enjoy 6-inch and footlong sandwiches, no-bread bowls, fresh salads, Sidekicks, and a wide selection of drinks and beverages!\nView the full menu. View the nutritional and allergen info here. For full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 11
+ },
+ {
+  "key": "rising-roll",
+  "url_key": "rising-roll",
+  "display_name": "Rising Roll",
+  "kind": "brand",
+  "address": "1605 Jefferson Park Avenue, Charlottesville, VA 22903",
+  "description": "At Rising Roll Gourmet in New Cabell Hall, enjoy fresh sandwiches, wraps, and salads, along with Caribou Coffee, pastries, and soups. Conveniently located in Central Grounds, it is a great spot to stop by in between classes.\nView the nutritional information for sandwiches, salads, bakery, and breakfast items here. View their website here.\nFor full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "Nutrition and allergen information",
+    "url": "https://www.risingroll.com/files/nutritional-info-pdf.pdf"
+   },
+   {
+    "label": "Rising Roll website",
+    "url": "https://www.risingroll.com/"
+   }
+  ],
+  "sort_order": 12
+ },
+ {
+  "key": "sidley-austin-cafe",
+  "url_key": "sidley-austin-cafe",
+  "display_name": "Sidley Austin Café",
+  "kind": "cafe",
+  "address": "580 Massie Road, Charlottesville, VA 22903",
+  "description": "Sidley Austin Café at the UVA School of Law offers a variety of grab-and-go sandwiches and salads made fresh daily! You'll also find sushi from Bento, coffee and pastries from Greenberry’s, and Made-to-Order favorites like pizza and burgers.\nOutside of regular hours, students can still enjoy convenient access to a 24-hour micro-market! This market includes an assortment of grab-and-go meals, snacks, and beverages.\nFor full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": true,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 13
+ },
+ {
+  "key": "grit-coffee-roasting-co-at-nau-gibson-hall",
+  "url_key": "grit-coffee-roasting-co-at-nau-gibson-hall",
+  "display_name": "Grit Coffee Roasting Co. at Nau/Gibson Hall",
+  "kind": "brand",
+  "address": "1540 Jefferson Park Avenue, Charlottesville, VA 22903",
+  "description": "Grit Coffee is a favorite for a reason. Located in Nau Hall, Grit offers a wide range of hot and iced coffees, teas, espressos, and specialty drinks. You can also enjoy breakfast sandwiches, grab-and-go meals, bottled beverages, and coffee to brew at home.\nView the nutritional and allergen info here. For full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "Nutrition and allergen information",
+    "url": "https://gritcoffee.com/pages/nutritional-facts"
+   }
+  ],
+  "sort_order": 14
+ },
+ {
+  "key": "starbucks-at-newcomb-hall",
+  "url_key": "starbucks-at-newcomb-hall",
+  "display_name": "Starbucks at Newcomb Hall",
+  "kind": "brand",
+  "address": "180 McCormick Road, Charlottesville, VA 22903",
+  "description": "From hot and iced coffee to specialty drinks, teas, and espresso, Starbucks has a wide variety of options. Don’t forget to grab a breakfast sandwich, pastry, or one of their seasonal treats!\nView the full menu and nutritional info here. For full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "Menu",
+    "url": "https://www.starbucks.com/menu"
+   }
+  ],
+  "sort_order": 15
+ },
+ {
+  "key": "street-eats",
+  "url_key": "street-eats",
+  "display_name": "Street Eats",
+  "kind": "food_truck",
+  "address": "180 McCormick Road, Charlottesville, VA 22903",
+  "description": "The Food Trucks are a student favorite, and it’s easy to see why! Located in the Amphitheatre, they feature Got Dumplings, Sombrero’s, OTTO Mediterranean Kitchen & Catering, and Halal Kitchen, making it the perfect spot to satisfy cravings and explore many delicious flavors.\nNutrition and allergen information is provided by the individual food truck operators and is based on information supplied by their vendors and ingredient manufacturers. While we strive to provide accurate and up-to-date information, menu items, recipes, ingredients, and preparation methods may change without notice.\nDue to shared preparation and cooking environments in a mobile kitchen, we cannot guarantee that any item is completely free of allergens or cross-contact. Guests with food allergies, celiac disease, or other dietary restrictions are encouraged to speak directly with the food truck staff and the on-site manager before ordering.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "Halal Kitchen Allergen/Nutritional Information",
+    "url": "https://virginia.mydininghub.com/content/dam/assets/local/ch/virginia/content-images/Website-Images/Nutritional%20Info/Halal%20Kitchen%20Allergen%20%26%20Nutrition%20Info.pdf"
+   },
+   {
+    "label": "Otto Nutritional/Allergen Information",
+    "url": "https://virginia.mydininghub.com/content/dam/assets/local/ch/virginia/content-images/Website-Images/Nutritional%20Info/OTTO%20Food%20Truck%20Nutritional%20%26%20Allergen%20Information.pdf"
+   },
+   {
+    "label": "Got Dumplings Nutritional & Allergen Information",
+    "url": "https://virginia.mydininghub.com/content/dam/assets/local/ch/virginia/content-images/Website-Images/Nutritional%20Info/Got%20Dumplings%20Nutritional%20%26%20Allergen%20Information.pdf"
+   }
+  ],
+  "sort_order": 16
+ },
+ {
+  "key": "west-range-cafe",
+  "url_key": "west-range-cafe",
+  "display_name": "West Range Café",
+  "kind": "cafe",
+  "address": "211 McCormick Road, Charlottesville, VA 22903",
+  "description": "West Range Café at Hotel E near the Amphitheater serves a variety of options, including hot coffee, salads, sandwiches, wraps, and a lunchtime grill menu with burgers and tenders. In addition, it has all-day breakfast along with bottled beverages.\nFor full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": true,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 17
+ },
+ {
+  "key": "1819-supply-newcomb-convenience-store",
+  "url_key": "1819-supply-newcomb-convenience-store",
+  "display_name": "1819 Supply Newcomb Convenience Store",
+  "kind": "convenience",
+  "address": "180 McCormick Road, Charlottesville, VA 22903",
+  "description": "1819 Supply at Newcomb Hall is your go-to for all college essentials, offering grab-and-go dining, snacks, personal care items, drinks, and more to keep you fueled throughout the day.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 18
+ },
+ {
+  "key": "the-den",
+  "url_key": "the-den",
+  "display_name": "The Den",
+  "kind": "brand",
+  "address": "551 Brandon Avenue, Charlottesville, VA 22903",
+  "description": "The Den by Denny’s serves all-day breakfast, including the Original Grand Slam and breakfast platters. It also includes melts, sandwiches, wraps, salads, burgers, chicken strips, burritos, and classic milkshakes.\nView the nutritional information here. View the allergen information here. For full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "Nutrition and allergen information",
+    "url": "https://www.dennys.com/sites/default/files/2024-11/262604_Jul24_DEN_NutritionalGuide_V6_R2R.pdf"
+   },
+   {
+    "label": "Allergen information",
+    "url": "https://www.dennys.com/sites/default/files/2024-11/262604_Jul24_DEN_AllergenGuide_V6_R2R.pdf"
+   }
+  ],
+  "sort_order": 19
+ },
+ {
+  "key": "gaston-s-market",
+  "url_key": "gaston-s-market",
+  "display_name": "Gaston's Market",
+  "kind": "market",
+  "address": "551 Brandon Avenue, Charlottesville, VA 22903",
+  "description": "Gaston's Market at Gaston's Food Hub is powered by Just Walk Out technology, providing an AI-driven, no-wait shopping experience. Open 24/7, it offers a wide variety of high-quality foods, beverages, and essentials. To enter, use a credit card or Apple Pay.",
+  "has_menu": false,
+  "open_24_hours": true,
+  "menu_links": [],
+  "sort_order": 20
+ },
+ {
+  "key": "whisk-by-peet-s-coffee",
+  "url_key": "whisk-by-peet-s-coffee",
+  "display_name": "Whisk Coffee and Pastry Shop at Gaston's Hub",
+  "kind": "brand",
+  "address": "551 Brandon Avenue, Charlottesville, VA 22903",
+  "description": "Located in Gaston Hall, Whisk is a go-to café where students can enjoy a wide variety of drinks and food options. Sip on favorites like a chai latte, caramel macchiato, or a refreshing iced tea lemonade, perfect for any time of day. Be sure to try their freshly made, in-house bagels in flavors like plain, poppyseed, or cinnamon raisin, or treat yourself to one of their delicious pastries!\nFor full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "Whisk Nutritional Information",
+    "url": "https://virginia.mydininghub.com/content/dam/assets/local/ch/virginia/content-images/Website-Images/Nutritional%20Info/Whisk%20Nutritional%20Information.pdf"
+   },
+   {
+    "label": "2026-2027 Cavalier Bakery Nutrition & Allergen Info",
+    "url": "https://virginia.mydininghub.com/content/dam/assets/local/ch/virginia/content-images/Website-Images/Nutritional%20Info/2026-2027%20Cavalier%20Bakery%20Nutrition%20%26%20Allergen%20Info%20.pdf"
+   }
+  ],
+  "sort_order": 21
+ },
+ {
+  "key": "bodega",
+  "url_key": "bodega",
+  "display_name": "Bodega",
+  "kind": "counter",
+  "address": "551 Brandon Avenue, Charlottesville, VA 22903",
+  "description": "In nearly every northern American neighborhood, there is a quintessential bodega. At UVA, the Bodega is no exception! Bodega brings fresh, authentic, Italian flavors that keep you fueled and allow you to focus on what matters most.\nBlending local sourcing with the rich heritage of Italian culinary traditions, Bodega exclusively slices products from San Giuseppe Salami Co., a deli company based in North Carolina, where each item is made by hand.\nWhether you're in a hurry or looking to enjoy a leisurely meal, Bodega delivers a taste of Italy conveniently located on Brandon Ave.\nFor full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": true,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 22
+ },
+ {
+  "key": "launch-kitchen",
+  "url_key": "launch-kitchen",
+  "display_name": "Launch Kitchen",
+  "kind": "counter",
+  "address": "551 Brandon Avenue, Charlottesville, VA 22903",
+  "description": "Launch doesn’t just change menus, it changes concepts. With a new concept each week, Launch serves a wide variety of foods, ranging from Chopsticks Express and Backyard BBQ to Burrito Bowls! There is always something for everyone here at Launch.\nFor full nutritional and allergen information, please contact the on-site manager.\nUpcoming Fall Semester Rotation Dates\n12/07: Chopsticks Express\n12/14-15: Chopsticks Express",
+  "has_menu": true,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 23
+ },
+ {
+  "key": "supply-1819-at-runk",
+  "url_key": "supply-1819-at-runk",
+  "display_name": "1819 Supply at Runk",
+  "kind": "convenience",
+  "address": "265 Hereford Drive, Charlottesville, VA 22903",
+  "description": "1819 Supply has another location at Runk! Enjoy a variety of convenient options such as frozen items, snacks, and more, all included in our Wahoo Fresh Program! You can use self checkout Monday-Friday from 8:00 am-5 pm and Saturday-Sunday from 10:00 am-9 pm. You can use either use self checkout or cashier service Monday-Sunday from 5-9!",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 24
+ },
+ {
+  "key": "commerce-cafe",
+  "url_key": "commerce-cafe",
+  "display_name": "Commerce Cafe",
+  "kind": "cafe",
+  "address": "111 Breeden Way, Charlottesville, VA 22903",
+  "description": "Commerce Café is open Monday-Friday 8am-2pm for anyone to visit and grab a bite to eat. The café features a variety of delicious breakfast sandwiches and bagel melts supplied with bagels from our local partner, The Bagel and I! It also features grab-and-go items including wraps, salads, and sandwiches, all prepared in-house daily as a part of our Wahoo Fresh Program!\nOutside of regular hours, Commerce Café operates as a 24-hour self-checkout location accessible via ID card for Commerce School faculty, staff, and students. This allows authorized individuals to scan their ID to enter and select from a range of grab-and-go meals, snacks, and beverages at their convenience.\nFor full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": true,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 25
+ },
+ {
+  "key": "blenz-bowls",
+  "url_key": "blenz-bowls",
+  "display_name": "Blenz Bowls",
+  "kind": "brand",
+  "address": "680 Alderman Rd, Charlottesville, VA 22904",
+  "description": "We’re thrilled to welcome a new dining location, Blenz Bowls! Located in the AFC, Blenz serves up a fresh lineup of refreshing favorites, from fruity smoothies and smoothie bowls to cold brew. With plenty of delicious, energizing options to choose from, Blenz Bowls is the perfect spot! View nutritional info here.\nIf you have any food allergies or dietary restrictions, please speak with the on-site manager. We are happy to assist.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "Nutrition and allergen information",
+    "url": "https://blenzbowls.com/pages/nutrition-information"
+   }
+  ],
+  "sort_order": 26
+ },
+ {
+  "key": "sidley-austin-cafe-self-service-market",
+  "url_key": "sidley-austin-cafe-self-service-market",
+  "display_name": "Sidley Austin Café Self-Service Market",
+  "kind": "market",
+  "address": "580 Massie Road, Charlottesville, VA 22903",
+  "description": "The Sidley Austin Café Self-Service Market at the Law School is open 24 hours, offering convenient grab-and-go snacks whenever you need them. Be sure to check out a selection of freshly made items from the Just Baked vending machine as well!",
+  "has_menu": false,
+  "open_24_hours": true,
+  "menu_links": [],
+  "sort_order": 27
+ },
+ {
+  "key": "commerce-cafe-self-service-market",
+  "url_key": "commerce-cafe-self-service-market",
+  "display_name": "Commerce Café Self-Service Market",
+  "kind": "market",
+  "address": "111 Breeden Way, Charlottesville, VA 22903",
+  "description": "The Commerce Café Self-Service Market, located in Shumway Hall, is open 24/7 for School of Commerce students. Simply swipe your card for access to a variety of cold beverages, snacks, fresh wraps, and salads prepared daily through our commissary program!",
+  "has_menu": false,
+  "open_24_hours": true,
+  "menu_links": [],
+  "sort_order": 28
+ },
+ {
+  "key": "twisted-tortilla-at-the-castle",
+  "url_key": "twisted-tortilla-at-the-castle",
+  "display_name": "Twisted Tortilla at the Castle",
+  "kind": "counter",
+  "address": "10 Bonnycastle Drive, Lower Level, Charlottesville, VA 22903",
+  "description": "Twisted Tortilla is now at The Castle! This fully halal menu features favorites you know and love, such as flavorful tacos, quesadillas, burrito bowls, and more.\nFor full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": true,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 29
+ },
+ {
+  "key": "d-amor-chai-cafe",
+  "url_key": "d-amor-chai-cafe",
+  "display_name": "Damor Chai Café",
+  "kind": "brand",
+  "address": "525 McCormick Road, Charlottesville, VA 22904",
+  "description": "Scratch-made chai, real matcha, artisan sandwiches, and the best egg and cheese on campus. Damor Chai Café is open all day in Crossroads. For full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "Damor Chai Cafe Nutritional/Allergen Info",
+    "url": "https://virginia.mydininghub.com/content/dam/assets/local/ch/virginia/content-images/Website-Images/Nutritional%20Info/DC_AllergenChart.pdf"
+   }
+  ],
+  "sort_order": 30
+ },
+ {
+  "key": "jamal-s-chicken",
+  "url_key": "jamal-s-chicken",
+  "display_name": "Jamal's Chicken",
+  "kind": "brand",
+  "address": "525 McCormick Road, Charlottesville, VA 22904",
+  "description": "Jumbo tenders, hand-breaded and fried to order, Hot or Not. Cluck It Bowls loaded. Jamal’s Chicken is now open in Crossroads. If you have any food allergies or dietary restrictions, please speak with the on-site manager. We are happy to assist.\nView their website here. For full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "Jamal's Chicken website",
+    "url": "https://www.jamalschicken.com/"
+   },
+   {
+    "label": "Jamal's Chicken Nutritional/Allergen Info",
+    "url": "https://virginia.mydininghub.com/content/dam/assets/local/ch/virginia/content-images/Website-Images/Nutritional%20Info/JC_Allergen%26NutritionChart_F26-S27.pdf"
+   }
+  ],
+  "sort_order": 31
+ },
+ {
+  "key": "the-halal-shack",
+  "url_key": "the-halal-shack",
+  "display_name": "The Halal Shack",
+  "kind": "brand",
+  "address": "525 McCormick Road, Charlottesville, VA 22904",
+  "description": "A simple scratch Middle Eastern kitchen. Afghan-inspired basmati, halal grilled chicken, falafel, crispy cauliflower, sauces made in house. Signature Bowls and handhelds. The Halal Shack is now open in Crossroads.\nView their website here. For full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [
+   {
+    "label": "The Halal Shack website",
+    "url": "https://www.thehalalshack.com/"
+   },
+   {
+    "label": "The Halal Shack Nutritional/Allergen Info",
+    "url": "https://virginia.mydininghub.com/content/dam/assets/local/ch/virginia/content-images/Website-Images/Nutritional%20Info/THS_Allergen%26NutritionChart_F26-S27.pdf"
+   }
+  ],
+  "sort_order": 32
+ },
+ {
+  "key": "beacon-s-outpost",
+  "url_key": "beacon-s-outpost",
+  "display_name": "BEACON Outpost",
+  "kind": "counter",
+  "address": "180 McCormick Road, Charlottesville, VA 22903",
+  "description": "Enjoy Southern favorites, globally inspired dishes, and seasonal specials with a menu that evolves throughout the year. Every purchase fuels BEACON's mission to launch and grow local culinary entrepreneurs—creating pathways to business ownership, generating jobs, and building lasting wealth in our community! You’ll also find an assortment of goodies from local entrepreneurs, including fresh-pressed juices, frozen pizzas, fresh pastries, sauces and more!\nFor full nutritional info, please contact the on-site manager.",
+  "has_menu": false,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 33
+ },
+ {
+  "key": "sombrero-s-at-fine-arts-cafe",
+  "url_key": "sombrero-s-at-fine-arts-cafe",
+  "display_name": "Sombrero's at Fine Arts Café",
+  "kind": "counter",
+  "address": "110 Bayly Drive, Charlottesville, VA 22903",
+  "description": "Sombrero’s is moving to Fine Arts Cafe! Serving up flavorful burrito bowls, tacos, and nachos, it’s the perfect spot to grab a delicious lunch between classes.\nFor full nutritional and allergen information, please contact the on-site manager.",
+  "has_menu": true,
+  "open_24_hours": false,
+  "menu_links": [],
+  "sort_order": 34
+ },
+ {
+  "key": "daily-dose-self-service-market",
+  "url_key": "daily-dose-self-service-market",
+  "display_name": "Daily Dose Self Service Market",
+  "kind": "market",
+  "address": "202 Jeanette Lancaster Way, Charlottesville, VA 22903",
+  "description": "The Daily Dose Self-Service Market is open 24 hours, 7 days a week. Stop by to enjoy a wide variety of drinks, snacks, and fresh wraps and salads made fresh daily as a part of our Good Day commissary program!",
+  "has_menu": false,
+  "open_24_hours": true,
+  "menu_links": [],
+  "sort_order": 35
+ }
+]
