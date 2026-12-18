@@ -1,166 +1,227 @@
-import requests, re, json, os
-from datetime import datetime, timezone
-from zoneinfo import ZoneInfo
+"""Fetch menus from UVA's dining site (virginia.mydininghub.com).
 
+The site reads its data from a GraphQL endpoint with plain GET requests.
+This module is a small client for that endpoint: it only fetches and
+returns the JSON the site returns. Turning that JSON into database rows is
+the job of ``importers.py``.
+"""
+import json
+import ssl
+import time
+from datetime import date
 
-URL_MAP = {
-    "ohill":   "https://virginia.campusdish.com/en/locationsandmenus/observatoryhilldiningroom/",
-    "newcomb": "https://virginia.campusdish.com/en/locationsandmenus/freshfoodcompany/",
-    "runk":    "https://virginia.campusdish.com/en/locationsandmenus/runk/",
+import requests
+import truststore
+from requests.adapters import HTTPAdapter
+
+ENDPOINT = (
+    "https://api.elevate-dxp.com/api/mesh/"
+    "c087f756-cc72-4649-a36f-3a41b700c519/graphql"
+)
+SITE_URL = "https://virginia.mydininghub.com"
+CAMPUS_URL_KEY = "campus"
+
+# Our hall names (used by the API and the frontend) -> the site's location keys.
+HALLS = {
+    "ohill": "observatory-hill-dining-room",
+    "newcomb": "fresh-food-company",
+    "runk": "runk",
 }
 
-NY_TZ = ZoneInfo("America/New_York")
+# Public values the site sends for every anonymous visitor. Without them the
+# endpoint answers HTTP 450 "Missing required input params".
+HEADERS = {
+    "x-api-key": "ElevateAPIProd",
+    "magento-website-code": "ch_virginia",
+    "magento-store-code": "ch_virginia",
+    "magento-store-view-code": "ch_virginia_en",
+    "store": "ch_virginia_en",
+    "magento-customer-group": "b6589fc6ab0dc82cf12099d1c2d40ab994e8410c",
+    "aem-elevate-clientpath": "ch/virginia/en",
+    "content-type": "application/json",
+    "accept": "application/graphql-response+json,application/json;q=0.9",
+    "origin": SITE_URL,
+    "referer": SITE_URL + "/",
+}
 
-def get_model_from_html(url: str):
-    """Fetch the page and extract the JSON object assigned to model:"""
-    r = requests.get(url, timeout=30)
-    r.raise_for_status()
-    html = r.text
+# Query texts exactly as the site sends them.
+GET_LOCATION_QUERY = (
+    "query "
+    "getLocation($campus_url_key:String!$location_url_key:String!){getLocation(campusUrlKey:$campus_url_key "
+    "locationUrlKey:$location_url_key){commerceAttributes{uid url_key address_line_1 "
+    "address_line_2 city_locality state_province postal_code timezone display_menu_type "
+    "display_in_menu_highlights display_favorite_recipes display_meal_calculator "
+    "display_nutrition_information display_nml_oml display_minimized_recipes "
+    "display_ingredients stations longitude latitude menu_preferences maxMenusDate "
+    "is_display_price_on_the_menu is_display_price_zero "
+    "is_display_product_images_on_the_menu hasActiveMenus children{id name description "
+    "image position meal_period_overrides{meal_period_id name description "
+    "__typename}__typename}allergens_intolerances menu_preferences meal_periods{id name "
+    "position __typename}__typename}aemAttributes{name featuredLocation "
+    "teaserAssetRef{...on AEM_ImageRef{_dynamicUrl width height "
+    "__typename}__typename}mainAssetRef{...on AEM_ImageRef{_dynamicUrl width height "
+    "__typename}__typename}logoAssetRef{...on AEM_ImageRef{_dynamicUrl width height "
+    "__typename}__typename}globalPaymentMethods globalMobileOrderingMethods "
+    "additionalMobileOrderingMethods additionalPaymentMethods mobileOrderingLink "
+    "additionalInfo{html __typename}goodToKnow{name description{html __typename}_path "
+    "__typename}wayfindingInstructions voc contacts{firstName lastName email jobTitle "
+    "phone __typename}description{html plaintext __typename}announcement{html "
+    "__typename}downloadHeading downloadDescription downloadAssets{...on "
+    "AEM_DocumentRef{_id _path title __typename}__typename}hoursOfOperation{_path "
+    "schedule __typename}mealPricing{schoolType description mealPeriodFees "
+    "__typename}_path __typename}__typename}}"
+)
 
-    # non-greedy match for 'model: { ... }' block
-    m = re.search(r'model\s*:\s*({.*})', html, re.DOTALL)
-    if not m:
-        raise RuntimeError("Could not find 'model:' in page")
-    obj_text = m.group(1)
+GET_LOCATION_RECIPES_QUERY = (
+    "query "
+    "getLocationRecipes($campusUrlKey:String!$locationUrlKey:String!$date:String!$mealPeriod:Int$viewType:Commerce_MenuViewType!){getLocationRecipes(campusUrlKey:$campusUrlKey "
+    "locationUrlKey:$locationUrlKey date:$date mealPeriod:$mealPeriod "
+    "viewType:$viewType){locationRecipesMap{skus stationSkuMap{id skus "
+    "__typename}dateSkuMap{date stations{id skus{simple configurable{sku variants "
+    "__typename}__typename}__typename}__typename}__typename}products{items{id name sku "
+    "images{label roles url __typename}attributes{name value __typename}...on "
+    "Catalog_SimpleProductView{price{final{amount{currency value "
+    "__typename}__typename}__typename}__typename}...on "
+    "Catalog_ComplexProductView{options{title values{id title ...on "
+    "Catalog_ProductViewOptionValueProduct{product{name sku attributes{name value "
+    "__typename}price{final{amount{value currency "
+    "__typename}__typename}__typename}__typename}__typename}__typename}__typename}__typename}__typename}__typename}__typename}}"
+)
 
-    # trim up to the matching closing brace by counting
-    depth = 0
-    for i, c in enumerate(obj_text):
-        if c == '{':
-            depth += 1
-        elif c == '}':
-            depth -= 1
-            if depth == 0:
-                obj_text = obj_text[:i+1]
-                break
 
-    return json.loads(obj_text)
+class DiningHubError(Exception):
+    """The dining site could not be reached or answered with an error."""
 
-def get_menu_data(hall_name: str):
- 
-    url = URL_MAP.get(hall_name)
-    if not url:
-        raise ValueError(f"Unknown hall name: {hall_name}")
-    # base model straight from page
-    base_model = get_model_from_html(url)
-    date_str = base_model.get("Date", "")
-    location_id = str(base_model.get("LocationId", ""))
-    periods = [(str(p["PeriodId"]), p.get("Name")) for p in base_model.get("Menu", {}).get("MenuPeriods", [])]
 
-    period_payloads = {}
-    for pid, pname in periods:
+class _SystemTrustAdapter(HTTPAdapter):
+    """Verify HTTPS with the operating system's certificate store.
+
+    Python's bundled certificate list does not know about certificates that a
+    machine's administrator or security software has installed, so requests
+    can fail on such machines. The system store is correct everywhere.
+    """
+
+    def init_poolmanager(self, *args, **kwargs):
+        kwargs["ssl_context"] = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        return super().init_poolmanager(*args, **kwargs)
+
+
+def make_session() -> requests.Session:
+    session = requests.Session()
+    session.mount("https://", _SystemTrustAdapter())
+    return session
+
+
+class DiningHubClient:
+    def __init__(self, session=None, timeout=30, pause=1.0):
+        """``pause`` is the number of seconds to wait between two requests."""
+        self.session = session or make_session()
+        self.timeout = timeout
+        self.pause = pause
+        self.request_count = 0
+        self._last_request = None
+
+    def _wait(self):
+        if self._last_request is not None and self.pause > 0:
+            remaining = self.pause - (time.monotonic() - self._last_request)
+            if remaining > 0:
+                time.sleep(remaining)
+
+    def query(self, query: str, operation_name: str, variables: dict) -> dict:
+        """Run one GraphQL query and return the content of its ``data`` key."""
+        self._wait()
+        params = {
+            "query": query,
+            "operationName": operation_name,
+            "variables": json.dumps(variables, separators=(",", ":")),
+        }
         try:
-            payload = get_model_from_html(f"{url}?periodId={pid}")
-        except Exception:
-            payload = None
-        period_payloads[pid] = {"name": pname, "raw": payload}
+            response = self.session.get(
+                ENDPOINT, params=params, headers=HEADERS, timeout=self.timeout
+            )
+        except requests.RequestException as exc:
+            raise DiningHubError(f"{operation_name}: request failed: {exc}") from exc
+        finally:
+            self._last_request = time.monotonic()
+            self.request_count += 1
 
-    combined = {
-        "fetched_at": datetime.now(NY_TZ).replace(microsecond=0).isoformat(),
-        "base_url": url,
-        "date": date_str,
-        "location_id": location_id,
-        "base_model_raw": base_model,
-        "periods": period_payloads,
-    }
-    return combined
+        if response.status_code != 200:
+            raise DiningHubError(
+                f"{operation_name}: HTTP {response.status_code}: "
+                f"{response.text[:200].strip()}"
+            )
+        try:
+            body = response.json()
+        except ValueError as exc:
+            raise DiningHubError(f"{operation_name}: response is not JSON") from exc
+        if not isinstance(body, dict):
+            raise DiningHubError(f"{operation_name}: unexpected response shape")
+        if body.get("errors"):
+            messages = "; ".join(
+                str(e.get("message", e)) if isinstance(e, dict) else str(e)
+                for e in body["errors"]
+            )
+            raise DiningHubError(f"{operation_name}: GraphQL error: {messages[:300]}")
+        data = body.get("data")
+        if not isinstance(data, dict):
+            raise DiningHubError(f"{operation_name}: response has no data")
+        return data
 
-# TIME SCRAPER:
+    def get_location(self, location_url_key: str) -> dict:
+        """Stations, meal periods and hours of one dining hall."""
+        data = self.query(
+            GET_LOCATION_QUERY,
+            "getLocation",
+            {"campus_url_key": CAMPUS_URL_KEY, "location_url_key": location_url_key},
+        )
+        location = data.get("getLocation")
+        if not location or not location.get("commerceAttributes"):
+            raise DiningHubError(f"getLocation: no location '{location_url_key}'")
+        return location
+
+    def get_location_recipes(self, location_url_key: str, day: date, meal_period_id: int) -> dict:
+        """The menu of one hall, date and meal period.
+
+        When the hall serves nothing then, ``locationRecipesMap`` and
+        ``products`` are both null. That is a normal answer, not an error.
+        """
+        data = self.query(
+            GET_LOCATION_RECIPES_QUERY,
+            "getLocationRecipes",
+            {
+                "campusUrlKey": CAMPUS_URL_KEY,
+                "locationUrlKey": location_url_key,
+                "date": day.isoformat(),
+                "mealPeriod": int(meal_period_id),
+                "viewType": "DAILY",
+            },
+        )
+        return data.get("getLocationRecipes") or {}
 
 
-def _extract_hours_blob(html: str) -> list[dict]:
+def location_url_key(hall_name: str) -> str:
+    try:
+        return HALLS[hall_name]
+    except KeyError:
+        raise ValueError(
+            f"Unknown hall name: {hall_name}. Options: {', '.join(HALLS)}"
+        ) from None
+
+
+def meal_periods(location: dict) -> list[dict]:
+    """The hall's own meal periods (id and name), in the site's order."""
+    periods = (location.get("commerceAttributes") or {}).get("meal_periods") or []
+    return sorted(periods, key=lambda p: p.get("position") or 0)
+
+
+def fetch_menus(client: DiningHubClient, hall_name: str, day: date, location: dict) -> dict:
+    """Fetch the menu of every meal period of a hall for one date.
+
+    Returns ``{meal period id: getLocationRecipes answer}``. Each period has to
+    be asked for by its own id; there is no "all periods" request.
     """
-    Finds: currentHoursOfOperations = JSON.parse('[...]');
-    Returns a Python list of dicts.
-    """
-    m = re.search(
-        r"currentHoursOfOperations\s*=\s*JSON\.parse\('(?P<blob>\[.*?\])'\)",
-        html, re.DOTALL
-    )
-    if not m:
-        raise RuntimeError("Hours JSON not found on page")
-    blob = m.group("blob")
-    return json.loads(blob)
-
-
-def _js_dow_for(date_obj: datetime) -> int:
-    """
-    CampusDish WeekDay: 0=Sun..6=Sat.
-    Python weekday(): 0=Mon..6=Sun.
-    """
-    py = date_obj.weekday()        # Mon=0
-    return (py + 1) % 7            # Sun=0
-
-
-def _parse_local(ts: str) -> datetime:
-    # Example: "2025-09-17T08:00:00" (no TZ)
-    return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=NY_TZ)
-
-
-def _fmt_hhmm(dt: datetime) -> str:
-    return dt.strftime("%H:%M")
-
-
-def get_hours(hall_name: str) -> dict:
-    """
-    Returns:
-    {
-      "open_time": "HH:MM",
-      "close_time": "HH:MM",
-      "periods": {
-         "1421": {"start_time": "HH:MM", "end_time": "HH:MM"},
-         ...
-      }
-    }
-    (If closed today: open/close both "00:00" and periods empty.)
-    """
-    url = URL_MAP.get(hall_name.lower())
-    if not url:
-        raise ValueError(f"Unknown hall: {hall_name}. Options: {', '.join(URL_MAP)}")
-
-    r = requests.get(url, timeout=30)
-    r.raise_for_status()
-    blob = _extract_hours_blob(r.text)
-
-    today_local = datetime.now(NY_TZ)
-    js_dow = _js_dow_for(today_local)
-
-    # Filter to today's, skip closed blocks
-    todays = [h for h in blob if h.get("WeekDay") == js_dow and not h.get("IsClosed")]
-
-    if not todays:
-        return {"open_time": "00:00", "close_time": "00:00", "periods": {}}
-
-    # Day bounds
-    starts = [_parse_local(h["LocalStartTime"]) for h in todays]
-    ends   = [_parse_local(h["LocalEndTime"])   for h in todays]
-    day_open  = min(starts)
-    day_close = max(ends)
-
-    # Aggregate by MealPeriodId (some periods appear multiple slices)
-    by_meal: dict[str, tuple[datetime, datetime]] = {}
-    for h in todays:
-        pid = str(h.get("MealPeriodId"))
-        s = _parse_local(h["LocalStartTime"])
-        e = _parse_local(h["LocalEndTime"])
-        if pid in by_meal:
-            cur_s, cur_e = by_meal[pid]
-            by_meal[pid] = (min(cur_s, s), max(cur_e, e))
-        else:
-            by_meal[pid] = (s, e)
-
-    periods_out = {
-        pid: {"start_time": _fmt_hhmm(s), "end_time": _fmt_hhmm(e)}
-        for pid, (s, e) in by_meal.items()
-    }
-
+    key = location_url_key(hall_name)
     return {
-        "open_time": _fmt_hhmm(day_open),
-        "close_time": _fmt_hhmm(day_close),
-        "periods": periods_out,
+        period["id"]: client.get_location_recipes(key, day, period["id"])
+        for period in meal_periods(location)
     }
-
-
-if __name__ == "__main__":
-    print(str(get_menu_data("ohill"))[0:500])
-    print(json.dumps(get_hours("ohill"), indent=4))

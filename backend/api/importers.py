@@ -1,161 +1,294 @@
-from django.db import transaction
-from django.utils.dateparse import parse_date
-from django.utils.dateparse import parse_time
-from datetime import datetime
-from .models import DiningHall, Day, Period, Station, Allergen, MenuItem, NutritionInfo
+"""Store menus fetched by ``scrapers.py`` in the database."""
+from collections import defaultdict
+from datetime import date
 from decimal import Decimal, InvalidOperation
 
-def load_menu_data(hall_name: str, data: dict, hours: dict):
-    if hall_name not in ["ohill", "newcomb", "runk"]:
-        raise ValueError("Invalid dining hall name")
+from django.db import transaction
 
-    if hall_name == "ohill":
-        hall, _ = DiningHall.objects.update_or_create(
-            name="ohill",
-            defaults={"scrape_url": "https://virginia.campusdish.com/en/locationsandmenus/observatoryhilldiningroom/"}
-        )
-    elif hall_name == "newcomb":
-        hall, _ = DiningHall.objects.update_or_create(
-            name="newcomb",
-            defaults={"scrape_url": "https://virginia.campusdish.com/en/locationsandmenus/freshfoodcompany/"}
-        )
-    elif hall_name == "runk":
-        hall, _ = DiningHall.objects.update_or_create(
-            name="runk",
-            defaults={"scrape_url": "https://virginia.campusdish.com/en/locationsandmenus/runk/"}
-        )
-    
-    update_dining_hall(hall, data, hours)
+from .hours import CLOSED, hours_for_day
+from .models import Allergen, Day, DiningHall, MenuItem, NutritionInfo, Period, Station
+from .scrapers import HALLS, SITE_URL, meal_periods
 
-def update_dining_hall(hall: DiningHall, data: dict, hours: dict):
-    # Parse the date
-    date_str = data["date"]  # e.g., "09/16/2024"
-    date_obj = datetime.strptime(date_str, "%m/%d/%Y").date()
-    day_name = date_obj.strftime("%A")
+# The site's allergen ids (from its store configuration).
+ALLERGEN_NAMES = {
+    "39": "Eggs",
+    "42": "Fish",
+    "45": "Milk",
+    "48": "Peanuts",
+    "51": "Sesame",
+    "54": "Shellfish",
+    "57": "Soy",
+    "60": "Tree Nuts",
+    "63": "Wheat",
+}
+UNKNOWN_ALLERGENS = "Information Not Available"
 
-    with transaction.atomic():
-        # Lock the hall row so concurrent scrapers wait instead of colliding
-        DiningHall.objects.select_for_update().get(pk=hall.pk)
+# The site's diet tag ids.
+VEGAN = "96"
+VEGETARIAN = "99"
+MADE_WITHOUT_GLUTEN = "78"
 
-        # Delete existing day data for this date and hall to avoid duplicates
-        Day.objects.filter(dining_hall=hall, date=date_obj).delete()
+# NutritionInfo field -> the site's attribute name.
+NUTRITION_FIELDS = {
+    "calories": "calories",
+    "protein": "protein",
+    "total_carbohydrates": "total_carbohydrates",
+    "cholesterol": "cholesterol",
+    "total_fat": "total_fat",
+    "trans_fat": "trans_fat",
+    "saturated_fat": "saturated_fat",
+    "total_sugars": "sugars",
+    "dietary_fiber": "dietary_fiber",
+    "sodium": "sodium",
+}
 
-        # Create a new day entry
-        day_obj = Day.objects.create(
-            date=date_obj,
-            day_name=day_name,
-            open_time=hours["open_time"],
-            close_time=hours["close_time"],
-            dining_hall=hall
-        )
 
-        # Loop through periods and add them to Day
-        for period_id, period_data in data["periods"].items():
-            add_period_to_day(period_id, period_data, hours, day_obj)
+def id_list(value) -> list[str]:
+    """Normalise a list of ids from the site.
 
-def add_period_to_day(period_id, period_data: dict, hours: dict, day: Day):
-    period_name = period_data["name"]
-    vendor_id = period_id
-    start_time = hours["periods"][period_id]["start_time"]
-    end_time = hours["periods"][period_id]["end_time"]
+    The site sends a plain string when there is one id, a list when there are
+    several, and "0" (or nothing) when there are none.
+    """
+    if value is None:
+        return []
+    values = value if isinstance(value, list) else [value]
+    return [str(v).strip() for v in values if str(v).strip() not in ("", "0")]
 
-    period_obj = Period.objects.create(
-        name=period_name,
-        vendor_id=vendor_id,
-        start_time=parse_time(start_time),
-        end_time=parse_time(end_time),
-        day=day
-    )
 
-    station_data = period_data["raw"]["Menu"]["MenuStations"]
-    product_data = period_data["raw"]["Menu"]["MenuProducts"]
-    
-    add_stations_to_period(station_data, product_data, period_id, period_data, period_obj)
-    
-def add_stations_to_period(station_data: list, product_data: list, period_id: str, data: dict, period_obj: Period):
-    # Create all stations for this period
-    station_objs = {}
-    for station in station_data:
-        if station["PeriodId"] == period_id:
-            station_obj = Station.objects.create(
-                name=station["Name"],
-                number=station["StationId"],
-                period=period_obj
-            )
-            station_objs[station["StationId"]] = station_obj
-            
-    add_menu_items_to_station(station_objs, product_data)
+def _decimal(value):
+    if value is None or isinstance(value, (list, dict)) or str(value).strip() == "":
+        return None
+    try:
+        number = Decimal(str(value).strip()).quantize(Decimal("0.01"))
+    except (InvalidOperation, ValueError):
+        return None
+    if not number.is_finite() or abs(number) >= Decimal("1000000"):
+        return None
+    return number
 
-def add_menu_items_to_station(station_objs: dict, product_data: list):
-    for product in product_data:
-        station_id = product["StationId"]
-        station_obj = station_objs.get(station_id)
-        if not station_obj:
-            continue  # Station not found, skip this product
-        prod_info = product.get("Product")
-        if not prod_info:
-            continue  # No product info available, skip
-        item_name = prod_info.get("MarketingName") or "Unnamed Item"
-        item_description = prod_info.get("ShortDescription") or ""
 
-        # Create MenuItem and link to Station
-        menu_item = MenuItem.objects.create(
-            item_name=item_name,
-            item_description=item_description,
-            station=station_obj
-        )
+def _text(value) -> str:
+    return value.strip() if isinstance(value, str) else ""
 
-        # Allergens from AvailableFilters (e.g., ContainsEggs)
-        available_filters = prod_info.get("AvailableFilters", {})
-        for filter_key, value in available_filters.items():
-            if value is True and filter_key.startswith("Contains"):
-                allergen_name = filter_key.replace("Contains", "")
-                if allergen_name:
-                    allergen_obj, _ = Allergen.objects.get_or_create(name=allergen_name)
-                    menu_item.allergens.add(allergen_obj)
-        
-        allergen_statement = prod_info.get("AllergenStatement", "")
-        if allergen_statement and "information is not available" in allergen_statement.lower():
-            allergen_obj, _ = Allergen.objects.get_or_create(name="Information Not Available")
-            menu_item.allergens.add(allergen_obj)
 
-        # Ingredients from IngredientStatement
-        menu_item.ingredients = prod_info.get("IngredientStatement", "")
+def parse_product(product: dict) -> dict:
+    """Pick the fields we store out of one product of the site."""
+    attributes = {
+        a.get("name"): a.get("value") for a in product.get("attributes") or [] if a
+    }
+    tags = id_list(attributes.get("recipe_attributes"))
+    statement = _text(attributes.get("allergen_statement"))
 
-        # Dietary flags from AvailableFilters
-        menu_item.is_vegan = bool(available_filters.get("IsVegan", False))
-        menu_item.is_vegetarian = bool(available_filters.get("IsVegetarian", False))
-        # is_gluten means "contains gluten" — opposite of IsGlutenFree
-        menu_item.is_gluten = not bool(available_filters.get("IsGlutenFree", True))
+    allergens = [
+        ALLERGEN_NAMES[i]
+        for i in id_list(attributes.get("allergens_intolerances"))
+        if i in ALLERGEN_NAMES
+    ]
+    if "allergens_intolerances" not in attributes and statement.lower().startswith("contains:"):
+        # Some products only carry the text, e.g. "Contains: Wheat, Soy".
+        known = {name.lower(): name for name in ALLERGEN_NAMES.values()}
+        for word in statement.split(":", 1)[1].split(","):
+            name = known.get(word.strip().lower())
+            if name and name not in allergens:
+                allergens.append(name)
+    if "information is not available" in statement.lower():
+        allergens.append(UNKNOWN_ALLERGENS)
 
+    try:
+        position = float(attributes.get("position_in_menu"))
+    except (TypeError, ValueError):
+        position = float("inf")
+
+    return {
+        "sku": product.get("sku"),
+        "name": (_text(attributes.get("marketing_name")) or _text(product.get("name")) or "Unnamed Item")[:200],
+        "description": _text(attributes.get("marketing_description")),
+        "ingredients": _text(attributes.get("recipe_ingredients")),
+        "serving_size": _text(attributes.get("serving_combined"))[:100] or None,
+        "nutrition": {
+            field: _decimal(attributes.get(source))
+            for field, source in NUTRITION_FIELDS.items()
+        },
+        "allergens": allergens,
+        "is_vegan": VEGAN in tags,
+        "is_vegetarian": VEGETARIAN in tags or VEGAN in tags,
+        # is_gluten means "may contain gluten": true unless the site tags the
+        # item "Made Without Gluten".
+        "is_gluten": MADE_WITHOUT_GLUTEN not in tags,
+        "hidden": _text(attributes.get("is_hide_from_web_menu")).lower() == "yes",
+        "position": position,
+    }
+
+
+def parse_menu(recipes: dict, day: date) -> dict:
+    """Turn one getLocationRecipes answer into ``{"stations", "missing"}``.
+
+    ``stations`` is a list of ``(station id, [parsed product, ...])`` for the
+    given date. ``missing`` counts SKUs listed for a station that have no
+    product in the answer. A null menu gives no stations.
+    """
+    recipes = recipes or {}
+    recipes_map = recipes.get("locationRecipesMap") or {}
+    products = {
+        p["sku"]: p
+        for p in (recipes.get("products") or {}).get("items") or []
+        if p and p.get("sku")
+    }
+    entries = recipes_map.get("dateSkuMap") or []
+    entry = next((e for e in entries if e.get("date") == day.isoformat()), None)
+
+    stations, missing = [], 0
+    for station in (entry or {}).get("stations") or []:
+        skus = station.get("skus") or {}
+        # Simple products, then "configurable" ones (build-your-own items and
+        # items offered in several serving sizes), listed under a parent SKU.
+        wanted = list(skus.get("simple") or [])
+        wanted += [c.get("sku") for c in skus.get("configurable") or [] if c]
+        items, seen = [], set()
+        for sku in wanted:
+            if not sku or sku in seen:
+                continue
+            seen.add(sku)
+            product = products.get(sku)
+            if product is None:
+                missing += 1
+                continue
+            parsed = parse_product(product)
+            if not parsed["hidden"]:
+                items.append(parsed)
+        items.sort(key=lambda item: item["position"])
+        if items:
+            stations.append((str(station.get("id")), items))
+    return {"stations": stations, "missing": missing}
+
+
+def _save_items(station: Station, items: list, allergen_cache: dict) -> None:
+    """Make the station's menu items match ``items``, reusing existing rows."""
+    existing = defaultdict(list)
+    for menu_item in station.menu_items.order_by("id"):
+        existing[menu_item.item_name].append(menu_item)
+
+    for item in items:
+        same_name = existing.get(item["name"])
+        menu_item = same_name.pop(0) if same_name else MenuItem(station=station)
+        menu_item.item_name = item["name"]
+        menu_item.item_description = item["description"]
+        menu_item.ingredients = item["ingredients"]
+        menu_item.is_vegan = item["is_vegan"]
+        menu_item.is_vegetarian = item["is_vegetarian"]
+        menu_item.is_gluten = item["is_gluten"]
         menu_item.save()
 
-        # NutritionInfo from NutritionalTree
-        nutritional_tree = prod_info.get("NutritionalTree", [])
-        nutrition_info = NutritionInfo.objects.create(menu_item=menu_item)
+        allergens = []
+        for name in item["allergens"]:
+            if name not in allergen_cache:
+                allergen_cache[name], _ = Allergen.objects.get_or_create(name=name)
+            allergens.append(allergen_cache[name])
+        menu_item.allergens.set(allergens)
 
-        serv_size = prod_info.get("ServingSize")
-        serv_unit = prod_info.get("ServingUnit")
+        NutritionInfo.objects.update_or_create(
+            menu_item=menu_item,
+            defaults={**item["nutrition"], "serving_size": item["serving_size"]},
+        )
 
-        # Only set if one or both exist
-        if serv_size and serv_unit:
-            combined = f"{serv_size or ''} {serv_unit or ''}".strip()
-            nutrition_info.serving_size = combined
-        
-        def parse_nutrition(tree):
-            for entry in tree:
-                name = entry.get("Name")
-                value = entry.get("Value")
-                # Set as attribute if matches NutritionInfo fields
-                if name and hasattr(nutrition_info, name.lower().replace(" ", "_")):
-                    try:
-                        setattr(nutrition_info, name.lower().replace(" ", "_"), Decimal(value))
-                    except (InvalidOperation, ValueError, TypeError):
-                        pass
-                # Recursively parse sublists
-                sublist = entry.get("SubList")
-                if sublist: 
-                    parse_nutrition(sublist)
-        
-        parse_nutrition(nutritional_tree)
-        nutrition_info.save()
+    for leftovers in existing.values():
+        for menu_item in leftovers:
+            menu_item.delete()
+
+
+def load_hall_day(hall_name: str, day: date, location: dict, menus: dict) -> dict:
+    """Store one hall's menus for one date.
+
+    ``location`` is the site's getLocation answer and ``menus`` maps meal
+    period id to its getLocationRecipes answer. Running this again with the
+    same data changes nothing: rows are matched and updated in place (so menu
+    item ids stay the same), and rows that are no longer served are removed.
+    A meal period without a menu gets no Period row.
+
+    Returns a summary: ``{"hall", "date", "open_time", "close_time",
+    "schedule", "periods": [{"name", "vendor_id", "start_time", "end_time",
+    "stations", "items", "missing", "hours_known"}], "empty": [names]}``.
+    """
+    if hall_name not in HALLS:
+        raise ValueError("Invalid dining hall name")
+
+    commerce = location.get("commerceAttributes") or {}
+    station_names = {str(c.get("id")): c.get("name") for c in commerce.get("children") or []}
+    station_order = {str(c.get("id")): c.get("position") or 0 for c in commerce.get("children") or []}
+    hours = hours_for_day(location, day)
+    summary = {
+        "hall": hall_name,
+        "date": day,
+        "schedule": hours["schedule"],
+        "open_time": hours["open_time"],
+        "close_time": hours["close_time"],
+        "periods": [],
+        "empty": [],
+    }
+
+    with transaction.atomic():
+        hall, _ = DiningHall.objects.update_or_create(
+            name=hall_name,
+            defaults={"scrape_url": f"{SITE_URL}/locations/{HALLS[hall_name]}"},
+        )
+        # Lock the hall row so two imports of the same hall wait for each other.
+        DiningHall.objects.select_for_update().get(pk=hall.pk)
+
+        day_obj = Day.objects.filter(dining_hall=hall, date=day).order_by("id").first()
+        if day_obj is None:
+            day_obj = Day(dining_hall=hall, date=day)
+        else:
+            Day.objects.filter(dining_hall=hall, date=day).exclude(pk=day_obj.pk).delete()
+        day_obj.day_name = day.strftime("%A")
+        day_obj.open_time = hours["open_time"]
+        day_obj.close_time = hours["close_time"]
+        day_obj.save()
+
+        allergen_cache = {}
+        kept_periods = []
+        for period in meal_periods(location):
+            period_id, period_name = period.get("id"), period.get("name") or ""
+            menu = parse_menu(menus.get(period_id), day)
+            if not menu["stations"]:
+                summary["empty"].append(period_name)
+                continue
+
+            span = hours["periods"].get(period_name)
+            start_time, end_time = span or (CLOSED, CLOSED)
+            period_obj = (
+                Period.objects.filter(day=day_obj, vendor_id=str(period_id)).order_by("id").first()
+                or Period(day=day_obj, vendor_id=str(period_id))
+            )
+            period_obj.name = period_name
+            period_obj.start_time = start_time
+            period_obj.end_time = end_time
+            period_obj.save()
+            kept_periods.append(period_obj.pk)
+
+            kept_stations, item_count = [], 0
+            stations = sorted(menu["stations"], key=lambda s: station_order.get(s[0], 0))
+            for station_id, items in stations:
+                station_obj = (
+                    Station.objects.filter(period=period_obj, number=station_id).order_by("id").first()
+                    or Station(period=period_obj, number=station_id)
+                )
+                station_obj.name = (station_names.get(station_id) or f"Station {station_id}")[:100]
+                station_obj.save()
+                kept_stations.append(station_obj.pk)
+                _save_items(station_obj, items, allergen_cache)
+                item_count += len(items)
+            period_obj.stations.exclude(pk__in=kept_stations).delete()
+
+            summary["periods"].append({
+                "name": period_name,
+                "vendor_id": str(period_id),
+                "start_time": start_time,
+                "end_time": end_time,
+                "hours_known": span is not None,
+                "stations": len(stations),
+                "items": item_count,
+                "missing": menu["missing"],
+            })
+        day_obj.periods.exclude(pk__in=kept_periods).delete()
+
+    return summary
