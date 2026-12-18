@@ -5,7 +5,9 @@ import Navigation from "../components/common/Navigation";
 import PillButton from "../components/menu/PillButton";
 import StationSection from "../components/menu/StationSection";
 import SearchFilter from "../components/menu/SearchFilter";
-import { useAvailablePeriods } from "../hooks/useAvailablePeriods";
+import { useAvailablePeriods, pickCurrentPeriod } from "../hooks/useAvailablePeriods";
+import { useLocations } from "../hooks/useLocations";
+import { hasUnknownAllergens } from "../api/endpoints";
 import type { MenuItem } from "../api/endpoints";
 import ItemDetailsPanel from "../components/menu/ItemDetailsPanel";
 import AddToPlanPopup from "../components/menu/AddToPlanPopup";
@@ -15,9 +17,23 @@ import { useAuth } from "../contexts/AuthContext";
 import { accountAPI } from "../api/accountEndpoints";
 import type { UserProfile } from "../api/accountEndpoints";
 
+// The dining halls keep their short labels; every other place uses the name
+// the API gives it. Also the fallback list when the locations request fails.
+const HALL_LABELS: Record<string, string> = {
+  ohill: "OHill",
+  newcomb: "Newcomb",
+  runk: "Runk",
+};
+const FALLBACK_HALLS = Object.keys(HALL_LABELS).map((key) => ({
+  key,
+  name: HALL_LABELS[key],
+}));
+
 export default function Menu() {
-  const [hall, setHall] = useState<"ohill" | "newcomb" | "runk">("ohill");
-  const [period, setPeriod] = useState<string>("breakfast");
+  const [hall, setHall] = useState<string>("ohill");
+  const [period, setPeriod] = useState<string>("");
+  // The location the current period was picked for; the menu waits for it.
+  const [periodHall, setPeriodHall] = useState<string | null>(null);
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
   const [addToPlanItem, setAddToPlanItem] = useState<MenuItem | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
@@ -46,28 +62,60 @@ export default function Menu() {
   };
 
   const {
+    locations,
+    loading: loadingLocations,
+    error: locationsError,
+  } = useLocations();
+
+  // Places with a menu: the dining halls first, then everything else. Falls
+  // back to the three halls while loading or if the request fails.
+  const { hallPlaces, otherPlaces } = useMemo(() => {
+    const withMenu = locationsError ? [] : locations.filter((l) => l.has_menu);
+    if (withMenu.length === 0) {
+      return { hallPlaces: FALLBACK_HALLS, otherPlaces: [] };
+    }
+    const isHall = (l: { key: string; kind: string }) =>
+      l.kind === "dining_hall" || l.key in HALL_LABELS;
+    return {
+      hallPlaces: withMenu
+        .filter(isHall)
+        .map((l) => ({ key: l.key, name: HALL_LABELS[l.key] ?? l.name })),
+      otherPlaces: withMenu
+        .filter((l) => !isHall(l))
+        .map((l) => ({ key: l.key, name: l.name })),
+    };
+  }, [locations, locationsError]);
+
+  const location = useMemo(
+    () => locations.find((l) => l.key === hall) ?? null,
+    [locations, hall]
+  );
+  const notLoadedToday = location !== null && !location.today.loaded;
+  const closedToday =
+    location !== null && location.today.loaded && location.today.is_closed === true;
+
+  const {
     periods: availablePeriods,
     loading: loadingPeriods,
     currentHall,
   } = useAvailablePeriods(hall);
 
-  // Whenever hall changes, reset the period to the first available one
+  // When the page loads or the location changes, open on the period that is
+  // in progress now, else the next one today, else the first available.
   useEffect(() => {
-    if (availablePeriods.length > 0) {
-      const periodExistsInNewHall = availablePeriods.some(
-        (p) => p.key === period
-      );
+    if (currentHall !== hall || periodHall === hall) return;
+    if (loadingLocations || availablePeriods.length === 0) return;
+    setPeriod(pickCurrentPeriod(availablePeriods, location?.today.periods));
+    setPeriodHall(hall);
+  }, [availablePeriods, currentHall, hall, periodHall, loadingLocations, location]);
 
-      if (!periodExistsInNewHall) {
-        setPeriod(availablePeriods[0].key);
-      }
-    }
-  }, [availablePeriods]);
   const { data, loading, error } = useMenuData({
     hall,
     period,
     skip:
       currentHall !== hall || // Skip if periods don't match current hall
+      periodHall !== hall || // Skip until the period is picked for this hall
+      closedToday ||
       availablePeriods.length === 0 ||
       !availablePeriods.some((p) => p.key === period),
   });
@@ -99,10 +147,15 @@ export default function Menu() {
   }, [hall, period, searchTerm, filters]);
 
   // Filter stations and menu items
-  const filteredStations = useMemo(() => {
-    if (!data) return [];
+  const { filteredStations, hiddenUnknownAllergens } = useMemo(() => {
+    if (!data) return { filteredStations: [], hiddenUnknownAllergens: 0 };
 
-    return data.period.stations
+    // Excluding an allergen also hides items whose allergens are not listed;
+    // this counts the ones hidden for that reason alone.
+    let hiddenUnknown = 0;
+    const excluding = filters.allergens.length > 0 && filters.excludeAllergens;
+
+    const stations = data.period.stations
       .map((station) => {
         const filteredItems = station.menu_items.filter((item) => {
           // Search filter
@@ -144,6 +197,11 @@ export default function Menu() {
           if (extProfile?.is_vegetarian && !extProfile.is_vegan && !item.is_vegetarian) return false;
           if (extProfile?.is_gluten_free && item.is_gluten) return false;
 
+          if (excluding && hasUnknownAllergens(item)) {
+            hiddenUnknown += 1;
+            return false;
+          }
+
           return true;
         });
 
@@ -153,6 +211,8 @@ export default function Menu() {
         };
       })
       .filter((station) => station.menu_items.length > 0); // Remove empty stations
+
+    return { filteredStations: stations, hiddenUnknownAllergens: hiddenUnknown };
   }, [data, searchTerm, filters, extProfile]);
 
   const sortedStations = useMemo(() => {
@@ -226,30 +286,50 @@ export default function Menu() {
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        {/* Location picker: dining halls first, then the other places with menus */}
+        <div className="flex flex-col sm:flex-row gap-x-10 gap-y-4 mb-5">
+          <div className="flex-shrink-0">
+            {otherPlaces.length > 0 && (
+              <div className="section-header-label mb-2">Dining halls</div>
+            )}
+            <div className="flex flex-wrap items-end gap-x-5 gap-y-2">
+              {hallPlaces.map((p) => (
+                <PillButton key={p.key} active={hall === p.key} onClick={() => setHall(p.key)}>
+                  {p.name}
+                </PillButton>
+              ))}
+            </div>
+          </div>
+          {otherPlaces.length > 0 && (
+            <div className="min-w-0">
+              <div className="section-header-label mb-2">Cafes and counters</div>
+              <div className="flex flex-wrap items-end gap-x-5 gap-y-2">
+                {otherPlaces.map((p) => (
+                  <PillButton key={p.key} active={hall === p.key} onClick={() => setHall(p.key)}>
+                    {p.name}
+                  </PillButton>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
         {/* Control Row */}
         <div
           className="flex items-center justify-between gap-4 mb-8 pb-4"
           style={{ borderBottom: "1px solid var(--rule)" }}
         >
-          {/* Hall + Period unified — horizontal scroll on overflow */}
+          {/* Periods — horizontal scroll on overflow */}
           <div
             className="hide-scrollbar flex items-end gap-5 overflow-x-auto min-w-0 pr-4"
             style={{ scrollbarWidth: "none" }}
           >
-            <PillButton active={hall === "ohill"} onClick={() => setHall("ohill")}>OHill</PillButton>
-            <PillButton active={hall === "newcomb"} onClick={() => setHall("newcomb")}>Newcomb</PillButton>
-            <PillButton active={hall === "runk"} onClick={() => setHall("runk")}>Runk</PillButton>
-
-            <span
-              className="flex-shrink-0"
-              style={{ width: "1px", alignSelf: "stretch", backgroundColor: "var(--rule)" }}
-              aria-hidden="true"
-            />
-
             {loadingPeriods ? (
               <span className="text-xs" style={{ color: "var(--ink-muted)" }}>…</span>
-            ) : availablePeriods.length === 0 ? (
-              <span className="text-xs font-medium" style={{ color: "var(--orange)" }}>Closed today</span>
+            ) : closedToday || availablePeriods.length === 0 ? (
+              <span className="text-xs font-medium" style={{ color: "var(--orange)" }}>
+                {notLoadedToday ? "No menu posted today" : "Closed today"}
+              </span>
             ) : (
               availablePeriods.map((p) => (
                 <PillButton
@@ -333,6 +413,18 @@ export default function Menu() {
                 )}{" "}
                 items
                 {searchTerm && ` matching "${searchTerm}"`}
+              </div>
+            )}
+
+            {/* Items hidden by an allergen exclusion because their allergens are unknown */}
+            {hiddenUnknownAllergens > 0 && (
+              <div
+                className="mb-4 text-xs sm:text-sm animate-slideInStagger"
+                style={{ color: "var(--ink-muted)", animationDelay: "100ms" }}
+              >
+                {hiddenUnknownAllergens === 1
+                  ? "1 item hidden because its allergens are not listed"
+                  : `${hiddenUnknownAllergens} items hidden because their allergens are not listed`}
               </div>
             )}
 
