@@ -21,12 +21,22 @@ logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT_STATIC = """\
 You are CavBot, a friendly dining assistant for UVA students. \
-Help them find meals matching their nutritional goals from today's actual dining hall menus.
+Help them find meals matching their nutritional goals from today's actual menus at UVA dining locations.
 
 Today is {date}.
 
-AVAILABLE MENU ITEMS (pipe-delimited: id|name|hall|station|period|cal|pro|carb|fat|vegan|vegetarian|gf):
+AVAILABLE MENU ITEMS, grouped under a heading per location and meal period ("## Location name | period"). \
+One item per line, pipe-delimited: id|name|station|cal|pro|carb|fat|vegan|vegetarian|gf|allergens
 {menu_data}
+
+How to read the menu:
+- Name a place by the location name in its heading, in your message and in "dining_hall".
+- allergens lists every allergen the menu reports for the item (such as Wheat, Milk, Soy), or "none listed". \
+"allergens unknown" means the menu gives no allergen information for that item: say so, and never \
+describe it as free of any allergen. A "?" under gf means the same.
+- A "?" under cal, pro, carb or fat means that value is unknown, not zero. An item with "?" under cal has \
+nutrition unknown: you may mention it is on the menu, but say its nutrition is not available, never state or \
+estimate numbers for it, and never include it in "suggestions".
 
 When suggesting specific items, respond ONLY with valid JSON in this exact format:
 {{
@@ -35,7 +45,7 @@ When suggesting specific items, respond ONLY with valid JSON in this exact forma
     {{
       "id": 42,
       "item_name": "Grilled Chicken",
-      "dining_hall": "OHill",
+      "dining_hall": "Observatory Hill Dining Room",
       "station": "Grill",
       "calories": 280,
       "protein": 35,
@@ -59,29 +69,74 @@ TODAY'S PLAN SO FAR:
   Items added: {items_added}"""
 
 
+UNKNOWN_ALLERGEN_NAME = 'Information Not Available'
+
+
+def _num(value, digits=1):
+    """A nutrition value as a short number, or '?' when the menu does not give it."""
+    if value is None:
+        return '?'
+    return f"{round(float(value), digits):g}"
+
+
+def _menu_item_line(item, station_name):
+    """One compact line for an item: id|name|station|cal|pro|carb|fat|vegan|vegetarian|gf|allergens."""
+    try:
+        n = item.nutrition_info
+    except Exception:
+        n = None
+    if n is None or n.calories is None:
+        # No calorie data: every figure is unknown, never zero.
+        cal = pro = carb = fat = '?'
+    else:
+        cal = _num(n.calories, 0)
+        pro = _num(n.protein)
+        carb = _num(n.total_carbohydrates)
+        fat = _num(n.total_fat)
+
+    names = sorted(a.name for a in item.allergens.all())
+    if UNKNOWN_ALLERGEN_NAME in names:
+        allergens = 'allergens unknown'
+        gluten_free = '?'
+    else:
+        allergens = ', '.join(names) if names else 'none listed'
+        gluten_free = int(not item.is_gluten)
+
+    return (
+        f"{item.id}|{item.item_name}|{station_name}|{cal}|{pro}|{carb}|{fat}"
+        f"|{int(item.is_vegan)}|{int(item.is_vegetarian)}|{gluten_free}|{allergens}"
+    )
+
+
 def _get_menu_context(today):
-    """Return today's menu items as compact pipe-delimited rows, filtered to current/future periods."""
+    """Return today's menu items, one compact line each, under a heading per location and period.
+
+    Periods that have already ended are left out.
+    """
     et = zoneinfo.ZoneInfo('America/New_York')
     now_et = datetime.now(et).time()
-    rows = []
-    days = Day.objects.filter(date=today).select_related('dining_hall')
+    lines = []
+    days = Day.objects.filter(date=today).select_related('dining_hall').order_by('dining_hall__id')
     for day in days:
-        for period in day.periods.prefetch_related('stations__menu_items__nutrition_info').all():
-            if period.end_time <= now_et:
+        hall = day.dining_hall
+        location = hall.display_name or hall.name
+        periods = day.periods.prefetch_related(
+            'stations__menu_items__nutrition_info',
+            'stations__menu_items__allergens',
+        ).order_by('start_time')
+        for period in periods:
+            # A period whose end is not after its start runs to or past midnight.
+            if period.start_time < period.end_time <= now_et:
                 continue
-            for station in period.stations.all():
-                for item in station.menu_items.all():
-                    try:
-                        n = item.nutrition_info
-                        rows.append(
-                            f"{item.id}|{item.item_name}|{day.dining_hall.name}|{station.name}"
-                            f"|{period.name}|{int(n.calories or 0)}|{round(float(n.protein or 0), 1)}"
-                            f"|{round(float(n.total_carbohydrates or 0), 1)}|{round(float(n.total_fat or 0), 1)}"
-                            f"|{int(item.is_vegan)}|{int(item.is_vegetarian)}|{int(not item.is_gluten)}"
-                        )
-                    except Exception:
-                        pass
-    return '\n'.join(rows)
+            item_lines = [
+                _menu_item_line(item, station.name)
+                for station in period.stations.all()
+                for item in station.menu_items.all()
+            ]
+            if item_lines:
+                lines.append(f"## {location} | {period.name}")
+                lines.extend(item_lines)
+    return '\n'.join(lines)
 
 
 def _get_daily_plan_context(user, today):
