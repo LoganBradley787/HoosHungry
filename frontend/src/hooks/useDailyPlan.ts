@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { planAPI, type DailyPlanResponse, type MealItem, type DayMeals } from "../api/planEndpoints";
+import { apiErrorMessage } from "../api/client";
 import { toLocalDateString } from "../utils/dateUtils";
 
 function recalcTotals(meals: DayMeals): Pick<DailyPlanResponse, "total_calories" | "total_protein" | "total_carbs" | "total_fat"> {
@@ -35,8 +36,8 @@ export function useDailyPlan(selectedDate: Date) {
       const dailyData = await planAPI.getDailyPlan(dateStr);
       cache.current.set(dateStr, dailyData);
       setData(dailyData);
-    } catch (err: any) {
-      setError(err.response?.data?.error || "Failed to fetch daily plan");
+    } catch (err) {
+      setError(apiErrorMessage(err) || "Failed to fetch daily plan");
       console.error("Error fetching daily plan:", err);
     } finally {
       setLoading(false);

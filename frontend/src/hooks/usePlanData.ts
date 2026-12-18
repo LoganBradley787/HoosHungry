@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { planAPI, type WeekPlanResponse } from "../api/planEndpoints";
+import { apiErrorMessage } from "../api/client";
 import { toLocalDateString } from "../utils/dateUtils";
 
 export function useWeekPlan(selectedDate: Date) {
@@ -24,8 +25,8 @@ export function useWeekPlan(selectedDate: Date) {
       const weekData = await planAPI.getWeekPlan(dateStr);
       cache.current.set(dateStr, weekData);
       setData(weekData);
-    } catch (err: any) {
-      setError(err.response?.data?.error || "Failed to fetch week plan");
+    } catch (err) {
+      setError(apiErrorMessage(err) || "Failed to fetch week plan");
       console.error("Error fetching week plan:", err);
     } finally {
       setLoading(false);

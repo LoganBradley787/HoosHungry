@@ -21,8 +21,8 @@ export default function Login() {
     try {
       await login(username, password);
       navigate("/");
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
     }
   };
 

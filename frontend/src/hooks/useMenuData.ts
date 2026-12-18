@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { menuAPI } from "../api/endpoints";
+import { apiErrorMessage } from "../api/client";
 import type { MenuInfoResponse, MenuInfoParams } from "../api/endpoints";
 
 export function useMenuData(params: MenuInfoParams & { skip?: boolean }) {
@@ -23,8 +24,8 @@ export function useMenuData(params: MenuInfoParams & { skip?: boolean }) {
         setLoading(true);
         const menuData = await menuAPI.getMenuInfo(params);
         setData(menuData);
-      } catch (err: any) {
-        setError(err.response?.data?.error || "Failed to fetch menu data");
+      } catch (err) {
+        setError(apiErrorMessage(err) || "Failed to fetch menu data");
         console.error("Error fetching menu:", err);
       } finally {
         setLoading(false);

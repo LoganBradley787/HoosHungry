@@ -79,4 +79,13 @@ apiClient.interceptors.response.use(
   }
 );
 
+/** The `error` string from an API error response body, if there is one. */
+export function apiErrorMessage(err: unknown): string | undefined {
+  if (axios.isAxiosError(err)) {
+    const data = err.response?.data as { error?: string } | undefined;
+    return data?.error;
+  }
+  return undefined;
+}
+
 export default apiClient;

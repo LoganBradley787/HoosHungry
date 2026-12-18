@@ -22,8 +22,8 @@ export default function Register() {
     try {
       await register(username, password, email);
       navigate("/");
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
     }
   };
 
