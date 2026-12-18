@@ -122,18 +122,24 @@ class PlanHistoryEndpointTest(TestCase):
         token, _ = Token.objects.get_or_create(user=self.user)
         self.client.credentials(HTTP_AUTHORIZATION=f'Token {token.key}')
 
+        # The endpoint returns a rolling window ending today, so the fixture
+        # dates must be relative to today.
+        today = datetime.date.today()
+        self.first_day = today - datetime.timedelta(days=2)
+        self.second_day = today - datetime.timedelta(days=1)
+
         plan = Plan.objects.create(
             user=self.user,
-            week_start_date=datetime.date(2026, 3, 1),
+            week_start_date=self.first_day,
         )
         DailyMealPlan.objects.create(
             plan=plan,
-            date=datetime.date(2026, 3, 3),
+            date=self.first_day,
             total_calories=1800,
         )
         DailyMealPlan.objects.create(
             plan=plan,
-            date=datetime.date(2026, 3, 4),
+            date=self.second_day,
             total_calories=2100,
         )
 
@@ -142,8 +148,8 @@ class PlanHistoryEndpointTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn('history', response.data)
         dates = [entry['date'] for entry in response.data['history']]
-        self.assertIn('2026-03-03', dates)
-        self.assertIn('2026-03-04', dates)
+        self.assertIn(self.first_day.isoformat(), dates)
+        self.assertIn(self.second_day.isoformat(), dates)
 
     def test_history_requires_authentication(self):
         self.client.credentials()  # Remove auth
