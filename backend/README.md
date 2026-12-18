@@ -33,11 +33,27 @@ uv run python manage.py scrape_menus
 uv run python manage.py runserver 127.0.0.1:8765
 ```
 
-- `scrape_menus` loads today's menus for all three halls (`ohill`, `newcomb`,
-  `runk`). Menus are stored per day, so run it again each day. Options:
-  `--hall ohill`, `--date YYYY-MM-DD`, `--days N`.
+- `scrape_menus` loads today's hours and menus for the three dining halls
+  (`ohill`, `newcomb`, `runk`). Data is stored per day, so run it again each
+  day. "Today" is the date in Charlottesville.
 - The API is then at `http://127.0.0.1:8765`, the port the frontend expects
-  in development. Try `http://127.0.0.1:8765/api/available_periods/?hall=ohill`.
+  in development. Try `http://127.0.0.1:8765/api/locations/` or
+  `http://127.0.0.1:8765/api/available_periods/?hall=ohill`.
+
+`scrape_menus` options:
+
+| Option | What it does |
+| --- | --- |
+| `--all-locations` | Load the hours of every location on the dining site (one request for all of them) and the menus of every location that publishes one. Cannot be combined with `--hall`. |
+| `--hall <key>` | Load one location: `ohill`, `newcomb`, `runk`, or the site's url key of any other location (the `key` values that `/api/locations/` returns). |
+| `--hours-only` | Load hours only. Menus already stored are left alone. |
+| `--date YYYY-MM-DD` | First date to load (default: today). |
+| `--days N` | Number of consecutive dates to load, starting at `--date` (default: 1). |
+| `--max-requests N` | Stop sending requests to the dining site after N. The command prints how many it made. |
+| `--pause SECONDS` | Wait between requests to the dining site (default: 1). |
+
+Locations that publish no menu on the site get hours only. A location that is
+closed on the date is stored as closed, with no menu.
 - If HTTPS is intercepted on your machine (some antivirus products do this)
   and `uv sync` fails with a certificate error, use `uv sync --system-certs`.
 
