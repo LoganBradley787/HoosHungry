@@ -1,0 +1,12 @@
+{
+  "name": "hooshungry-local",
+  "private": true,
+  "description": "Runs the HoosHungry backend and frontend together on your own machine",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "load-menus": "cd backend && uv run python manage.py scrape_menus --all-locations"
+  }
+}

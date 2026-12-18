@@ -7,8 +7,11 @@ Tailwind CSS 4. It talks to the Django API in `../backend`.
 
 ## Requirements
 
-- Node.js 20.19 or newer (22.12+ or 24 recommended; required by Vite 7)
+- Node.js 20.19+ or 22.12+ (required by Vite 7)
 - The backend running locally (see `../backend/README.md`)
+
+`npm start` in the repository root installs and starts the backend and this
+frontend together; the commands below are for working on the frontend alone.
 
 ## Commands
 
@@ -38,4 +41,5 @@ The app reads one variable:
   edit it. `.env.local` is not committed.
 
 The dev server uses port 5899 and fails rather than picking another port if it
-is taken, because the backend only allows requests from known origins.
+is taken. `npm start` in the repository root runs it on `FRONTEND_PORT` instead
+when that is set, and points `VITE_API_BASE` at `BACKEND_PORT`.

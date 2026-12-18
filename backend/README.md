@@ -23,19 +23,22 @@ reads.
 
 ## Install, load menus, run
 
-The commands are the same on Windows (PowerShell), macOS and Linux. Run them
+`npm start` in the repository root does all of this and starts the frontend
+too (see the root `README.md`). To run the backend on its own, use these
+commands; they are the same on Windows (PowerShell), macOS and Linux. Run them
 from this `backend` folder.
 
 ```
 uv sync
 uv run python manage.py migrate
-uv run python manage.py scrape_menus
+uv run python manage.py scrape_menus --all-locations
 uv run python manage.py runserver 127.0.0.1:8765
 ```
 
-- `scrape_menus` loads today's hours and menus for the three dining halls
-  (`ohill`, `newcomb`, `runk`). Data is stored per day, so run it again each
-  day. "Today" is the date in Charlottesville.
+- `scrape_menus --all-locations` loads today's hours for every location and
+  the menus of those that have one; plain `scrape_menus` loads only the three
+  dining halls (`ohill`, `newcomb`, `runk`). Data is stored per day, so run it
+  again each day. "Today" is the date in Charlottesville.
 - The API is then at `http://127.0.0.1:8765`, the port the frontend expects
   in development. Try `http://127.0.0.1:8765/api/locations/` or
   `http://127.0.0.1:8765/api/available_periods/?hall=ohill`.
@@ -72,7 +75,10 @@ last load, any new or missing locations, and the number of requests (about
 Locations without a menu get hours only. A location that is closed on the
 date is stored as closed, with no menu.
 - If HTTPS is intercepted on your machine (some antivirus products do this)
-  and `uv sync` fails with a certificate error, use `uv sync --system-certs`.
+  and `uv` fails with a certificate error, set `UV_SYSTEM_CERTS=1`.
+- In local development the API accepts requests from a frontend on any
+  `localhost` or `127.0.0.1` port. Production mode allows only the origins
+  listed in `config/settings.py` and `CORS_ALLOWED_ORIGINS`.
 
 ## Tests
 
@@ -85,7 +91,8 @@ Tests use a temporary database and make no network requests.
 ## CavBot
 
 The chat endpoint calls the Anthropic API. Set `ANTHROPIC_API_KEY` (in the
-environment or in a `.env` file in this folder) to enable it; without a key
+environment, or in a `.env` file in this folder: copy `.env.example` to `.env`
+and fill in the key) to enable it; without a key
 the endpoint answers `503` with an explanatory error and the rest of the app
 works. `CAVBOT_MODEL` selects the model (default `claude-haiku-5-5`).
 
