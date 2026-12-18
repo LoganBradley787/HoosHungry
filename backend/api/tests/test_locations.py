@@ -392,6 +392,12 @@ def without_active_menus(key):
     return answer
 
 
+def without_meal_periods(key):
+    answer = copy.deepcopy(location(key))
+    answer["commerceAttributes"]["meal_periods"] = []
+    return answer
+
+
 class SiteChangesClient(FakeSiteClient):
     """FakeSiteClient with the site changed: other details, added or removed locations."""
 
@@ -431,7 +437,8 @@ class SiteHasMenuTests(SimpleTestCase):
 
     def test_meal_periods_without_active_menus(self):
         # Seen on the site between terms: periods listed, no menus published.
-        self.assertFalse(site_has_menu(without_active_menus(COMMERCE)))
+        # The location keeps its place on the Menu page.
+        self.assertTrue(site_has_menu(without_active_menus(COMMERCE)))
 
     def test_active_menus_flag_missing(self):
         answer = location(COMMERCE)
@@ -472,11 +479,19 @@ class MenuDetectionCommandTests(AllLocationsCommandTests.__base__):
         self.run_command("--all-locations", "--date", "2027-01-26")
         self.assertTrue(self.has_menu(COMMERCE))
         output = self.run_command("--all-locations", "--date", "2027-01-26",
-                                  client=site(details={COMMERCE: without_active_menus(COMMERCE)}))
+                                  client=site(details={COMMERCE: without_meal_periods(COMMERCE)}))
         self.assertFalse(self.has_menu(COMMERCE))
         self.assertIn("Lost its menu since the last load: commerce-cafe\n", output)
         self.assertIn("commerce-cafe 2027-01-26: open 08:00-14:00 (hours only)", output)
         self.assertNotIn(("getLocationRecipes", COMMERCE), self.client_used.calls)
+
+    def test_inactive_location_with_meal_periods_keeps_its_menu(self):
+        self.run_command("--all-locations", "--date", "2027-01-26")
+        output = self.run_command("--all-locations", "--date", "2027-01-26",
+                                  client=site(details={COMMERCE: without_active_menus(COMMERCE)}))
+        self.assertTrue(self.has_menu(COMMERCE))
+        self.assertIn("Lost its menu since the last load: none\n", output)
+        self.assertIn(("getLocationRecipes", COMMERCE), self.client_used.calls)
 
     def test_failed_check_keeps_the_stored_value(self):
         self.run_command("--all-locations", "--date", "2027-01-26",
@@ -539,7 +554,7 @@ class MenuDetectionCommandTests(AllLocationsCommandTests.__base__):
         self.run_command("--all-locations", "--date", "2027-01-26",
                          client=site(details={DEN: with_menu_like_commerce(DEN)}))
         output = self.run_command("--all-locations", "--hours-only", "--date", "2027-01-27",
-                                  client=site(details={COMMERCE: without_active_menus(COMMERCE)}))
+                                  client=site(details={COMMERCE: without_meal_periods(COMMERCE)}))
         self.assertEqual(self.client_used.calls, [("getLocations",)])
         self.assertIn("Requests made: 1", output)
         self.assertTrue(self.has_menu(DEN))       # stored values stay

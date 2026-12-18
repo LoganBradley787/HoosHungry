@@ -280,11 +280,12 @@ def _summary(key: str, day: date, hours: dict) -> dict:
 def site_has_menu(location: dict) -> bool:
     """Whether the site publishes a menu for a location, from its getLocation answer.
 
-    A location has a menu when it lists at least one meal period and the site
-    does not say ``hasActiveMenus: false``.
+    A location has a menu when it lists at least one meal period, even when
+    the site says ``hasActiveMenus: false`` (as it does between terms): such a
+    location stays on the Menu page, which then shows that no menu is posted.
     """
     commerce = (location or {}).get("commerceAttributes") or {}
-    return bool(commerce.get("meal_periods")) and commerce.get("hasActiveMenus") is not False
+    return bool(commerce.get("meal_periods"))
 
 
 def _site_address(commerce: dict) -> str:

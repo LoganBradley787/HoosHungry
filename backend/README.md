@@ -53,9 +53,11 @@ uv run python manage.py runserver 127.0.0.1:8765
 | `--pause SECONDS` | Wait between requests to the dining site (default: 1). |
 
 Whether a location has a menu comes from the site: its own details must list
-at least one meal period and not say `hasActiveMenus: false`. The result is
-stored as the location's `has_menu`, which decides whether the Menu page lists
-it. The `has_menu` values in `api/locations.json` are only defaults, used for a
+at least one meal period. A location the site marks inactive
+(`hasActiveMenus: false`, as between terms) still counts, so it stays on the
+Menu page, which shows "No menu posted today" on days without one. The result
+is stored as the location's `has_menu`, which decides whether the Menu page
+lists it. The `has_menu` values in `api/locations.json` are only defaults, used for a
 location whose check failed or was skipped before it was ever stored; a failed
 check otherwise keeps the stored value. The other values in that file (kind,
 display name, order, 24-hour flag, menu links) stay as written.
