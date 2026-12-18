@@ -3,26 +3,25 @@ FROM python:3.11-slim
 # Prevent Python from writing .pyc files and buffering stdout
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
-ENV POETRY_VERSION=1.8.3
+# Install dependencies into the image's Python instead of a virtualenv
+ENV UV_PROJECT_ENVIRONMENT=/usr/local
 
 WORKDIR /app
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    curl build-essential \
+    build-essential \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Poetry
-RUN curl -sSL https://install.python-poetry.org | python3 - && \
-    ln -s /root/.local/bin/poetry /usr/local/bin/poetry
+# Install uv
+RUN pip install --no-cache-dir uv
 
-# Copy only poetry files first (better caching)
-COPY pyproject.toml poetry.lock* /app/
+# Copy only dependency files first (better caching)
+COPY pyproject.toml uv.lock /app/
 
-# Install deps WITHOUT virtualenv (inside container)
-RUN poetry config virtualenvs.create false \
-    && poetry install --no-interaction --no-ansi --no-root
+# Install locked dependencies, with the Postgres driver, without dev tools
+RUN uv sync --frozen --no-dev --extra postgres
 
 # Now copy the rest of the project
 COPY . .
