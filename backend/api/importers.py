@@ -71,11 +71,13 @@ def _text(value) -> str:
     return value.strip() if isinstance(value, str) else ""
 
 
+def _attributes(product: dict) -> dict:
+    return {a.get("name"): a.get("value") for a in product.get("attributes") or [] if a}
+
+
 def parse_product(product: dict) -> dict:
     """Pick the fields we store out of one product of the site."""
-    attributes = {
-        a.get("name"): a.get("value") for a in product.get("attributes") or [] if a
-    }
+    attributes = _attributes(product)
     tags = id_list(attributes.get("recipe_attributes"))
     statement = _text(attributes.get("allergen_statement"))
 
@@ -120,6 +122,59 @@ def parse_product(product: dict) -> dict:
     }
 
 
+# Serving sizes that are reference weights or whole batches, not a portion.
+_REFERENCE_SERVINGS = {"1 pound", "1 lb", "1 ozw", "1 oz"}
+_BULK_UNITS = {"pound", "lb", "sheet", "pan", "gallon", "quart", "batch", "loaf", "case", "whole"}
+
+
+def pick_variant(variants: list):
+    """Choose the serving size whose nutrition we store for a configurable product.
+
+    The site offers several (for example "1 pound", "1 ozw" and "1/4 cup") and
+    we keep one row per item. Reference weights and whole batches are set
+    aside when a portion-like serving exists; of what is left, the smallest
+    (fewest calories) is taken. The chosen serving is stored with the numbers.
+    """
+    if not variants:
+        return None
+
+    def serving(variant):
+        return _text(_attributes(variant).get("serving_combined")).lower()
+
+    def calories(variant):
+        number = _decimal(_attributes(variant).get("calories"))
+        return number if number is not None else Decimal("Infinity")
+
+    pool = list(variants)
+    for unwanted in (
+        lambda text: text in _REFERENCE_SERVINGS,
+        lambda text: bool(_BULK_UNITS.intersection(text.split())),
+    ):
+        kept = [v for v in pool if not unwanted(serving(v))]
+        if kept:
+            pool = kept
+    return min(pool, key=calories)
+
+
+def merge_variant(parent, variant):
+    """One product from a configurable parent and its chosen variant.
+
+    The parent carries the name and tags, the variant the nutrition and
+    serving size. Either may be absent.
+    """
+    if parent is None or variant is None:
+        return parent or variant
+    merged = _attributes(parent)
+    for name, value in _attributes(variant).items():
+        if merged.get(name) in (None, "", []):  # the parent wins where it has a value
+            merged[name] = value
+    return {
+        "sku": parent.get("sku"),
+        "name": parent.get("name") or variant.get("name"),
+        "attributes": [{"name": n, "value": v} for n, v in merged.items()],
+    }
+
+
 def parse_menu(recipes: dict, day: date) -> dict:
     """Turn one getLocationRecipes answer into ``{"stations", "missing"}``.
 
@@ -134,6 +189,7 @@ def parse_menu(recipes: dict, day: date) -> dict:
         for p in (recipes.get("products") or {}).get("items") or []
         if p and p.get("sku")
     }
+    variants = {p["sku"]: p for p in recipes.get("variantProducts") or [] if p and p.get("sku")}
     entries = recipes_map.get("dateSkuMap") or []
     entry = next((e for e in entries if e.get("date") == day.isoformat()), None)
 
@@ -142,14 +198,17 @@ def parse_menu(recipes: dict, day: date) -> dict:
         skus = station.get("skus") or {}
         # Simple products, then "configurable" ones (build-your-own items and
         # items offered in several serving sizes), listed under a parent SKU.
-        wanted = list(skus.get("simple") or [])
-        wanted += [c.get("sku") for c in skus.get("configurable") or [] if c]
+        wanted = [(sku, None) for sku in skus.get("simple") or []]
+        wanted += [(c.get("sku"), c.get("variants") or []) for c in skus.get("configurable") or [] if c]
         items, seen = [], set()
-        for sku in wanted:
+        for sku, variant_list in wanted:
             if not sku or sku in seen:
                 continue
             seen.add(sku)
             product = products.get(sku)
+            if variant_list is not None:
+                chosen = pick_variant([variants[v] for v in variant_list if v in variants])
+                product = merge_variant(product, chosen)
             if product is None:
                 missing += 1
                 continue

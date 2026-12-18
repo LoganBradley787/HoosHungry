@@ -88,6 +88,14 @@ GET_LOCATION_RECIPES_QUERY = (
     "__typename}__typename}__typename}__typename}__typename}__typename}__typename}__typename}__typename}__typename}__typename}}"
 )
 
+# Details of products by SKU. Used for the serving sizes ("variants") of
+# configurable products, which the menu query lists but does not describe.
+GET_PRODUCTS_QUERY = (
+    "query getProducts($skus:[String]){Catalog_products(skus:$skus){"
+    "__typename name sku attributes{name value}}}"
+)
+PRODUCTS_PER_REQUEST = 50  # keeps the request URL short
+
 
 class DiningHubError(Exception):
     """The dining site could not be reached or answered with an error."""
@@ -198,6 +206,16 @@ class DiningHubClient:
         )
         return data.get("getLocationRecipes") or {}
 
+    def get_products(self, skus: list) -> list:
+        """Details (name and attributes) of products, asked for by SKU."""
+        skus = list(dict.fromkeys(skus))
+        products = []
+        for start in range(0, len(skus), PRODUCTS_PER_REQUEST):
+            batch = skus[start:start + PRODUCTS_PER_REQUEST]
+            data = self.query(GET_PRODUCTS_QUERY, "getProducts", {"skus": batch})
+            products.extend(p for p in data.get("Catalog_products") or [] if p)
+        return products
+
 
 def location_url_key(hall_name: str) -> str:
     try:
@@ -214,14 +232,39 @@ def meal_periods(location: dict) -> list[dict]:
     return sorted(periods, key=lambda p: p.get("position") or 0)
 
 
+def variant_skus(recipes: dict, day: date) -> list:
+    """SKUs of the serving sizes of the configurable products on a menu."""
+    entries = ((recipes or {}).get("locationRecipesMap") or {}).get("dateSkuMap") or []
+    skus = []
+    for entry in entries:
+        if entry.get("date") != day.isoformat():
+            continue
+        for station in entry.get("stations") or []:
+            for product in (station.get("skus") or {}).get("configurable") or []:
+                skus.extend(product.get("variants") or [])
+    return list(dict.fromkeys(skus))
+
+
 def fetch_menus(client: DiningHubClient, hall_name: str, day: date, location: dict) -> dict:
     """Fetch the menu of every meal period of a hall for one date.
 
     Returns ``{meal period id: getLocationRecipes answer}``. Each period has to
     be asked for by its own id; there is no "all periods" request.
+
+    Configurable products (build-your-own items and items with several serving
+    sizes) come without nutrition; that is only on their variants. Those are
+    fetched too and added to each answer under the key ``variantProducts``.
     """
     key = location_url_key(hall_name)
-    return {
-        period["id"]: client.get_location_recipes(key, day, period["id"])
-        for period in meal_periods(location)
-    }
+    menus = {}
+    fetched = {}  # variants are shared between meal periods; ask once
+    for period in meal_periods(location):
+        recipes = client.get_location_recipes(key, day, period["id"])
+        wanted = variant_skus(recipes, day)
+        new = [sku for sku in wanted if sku not in fetched]
+        if new:
+            fetched.update(dict.fromkeys(new))
+            fetched.update({p["sku"]: p for p in client.get_products(new) if p.get("sku")})
+        recipes["variantProducts"] = [fetched[sku] for sku in wanted if fetched.get(sku)]
+        menus[period["id"]] = recipes
+    return menus

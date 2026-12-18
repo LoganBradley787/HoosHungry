@@ -17,7 +17,7 @@ from django.test import SimpleTestCase, TestCase
 
 from api import scrapers
 from api.hours import hours_for_day, parse_opening_hours, pick_schedule
-from api.importers import id_list, load_hall_day, parse_menu, parse_product
+from api.importers import id_list, load_hall_day, parse_menu, parse_product, pick_variant
 from api.models import Allergen, Day, DiningHall, MenuItem, NutritionInfo, Period, Station
 
 FIXTURES = Path(__file__).parent / "fixtures" / "dininghub"
@@ -40,6 +40,24 @@ def lunch():
 
 def null_menu():
     return fixture("recipes-null.json")["data"]["getLocationRecipes"]
+
+
+def variant_products():
+    """Answer of the product query for the serving sizes of two toppings."""
+    return fixture("products-variants.json")["data"]["Catalog_products"]
+
+
+def lunch_with_variants():
+    menu = lunch()
+    menu["variantProducts"] = variant_products()
+    return menu
+
+
+def serving_variant(serving, calories, sku="v"):
+    return {"sku": sku, "name": "Thing", "attributes": [
+        {"name": "serving_combined", "value": serving},
+        {"name": "calories", "value": calories},
+    ]}
 
 
 def product(name):
@@ -164,6 +182,64 @@ class ParseMenuTests(SimpleTestCase):
         self.assertEqual([i["position"] for i in items], sorted(i["position"] for i in items))
 
 
+class VariantTests(SimpleTestCase):
+    def chosen(self, *variants):
+        picked = pick_variant([serving_variant(s, c) for s, c in variants])
+        return attribute(picked, "serving_combined")
+
+    def test_portion_is_preferred_to_reference_weights(self):
+        self.assertEqual(
+            self.chosen(("1/4 cup", "91.7"), ("1 pound", "733.2"), ("1 ozw", "45.8")), "1/4 cup"
+        )
+
+    def test_batch_sizes_are_set_aside(self):
+        self.assertEqual(self.chosen(("1 sheet", "9000"), ("1 serving", "300")), "1 serving")
+
+    def test_only_reference_weights(self):
+        self.assertEqual(self.chosen(("1 pound", "733.2"), ("1 ozw", "45.8")), "1 ozw")
+
+    def test_single_and_no_variant(self):
+        self.assertEqual(self.chosen(("1 pound", "733.2")), "1 pound")
+        self.assertIsNone(pick_variant([]))
+
+    def test_configurable_product_takes_nutrition_from_its_variant(self):
+        items = {i["name"]: i for i in dict(parse_menu(lunch_with_variants(), DAY)["stations"])["227484"]}
+        onions = items["Caramelized Onions"]
+        self.assertEqual(onions["serving_size"], "1/4 cup")
+        self.assertEqual(onions["nutrition"]["calories"], Decimal("91.74"))
+        self.assertEqual(onions["nutrition"]["total_sugars"], Decimal("3.25"))
+        self.assertTrue(onions["is_vegan"])
+        self.assertFalse(onions["is_gluten"])
+        red = items["Sliced Red Onions"]
+        self.assertEqual(red["serving_size"], "2 tablespoon")
+        self.assertEqual(red["nutrition"]["calories"], Decimal("5.65"))
+        # No variant was fetched for this one: it stays without nutrition.
+        self.assertIsNone(items["Sliced Tomatoes"]["nutrition"]["calories"])
+
+    def test_variant_stands_in_for_a_missing_parent(self):
+        menu = lunch()
+        configurable = [
+            c
+            for s in menu["locationRecipesMap"]["dateSkuMap"][0]["stations"]
+            for c in s["skus"]["configurable"]
+            if c["sku"] == MISSING_SKU
+        ][0]
+        variant = serving_variant("1 slice", "50", sku=configurable["variants"][0])
+        variant["name"] = "Cheddar Cheese"
+        menu["variantProducts"] = [variant]
+        parsed = parse_menu(menu, DAY)
+        self.assertEqual(parsed["missing"], 0)
+        names = [i["name"] for i in dict(parsed["stations"])["227484"]]
+        self.assertIn("Cheddar Cheese", names)
+
+    def test_variant_skus(self):
+        skus = scrapers.variant_skus(lunch(), DAY)
+        self.assertIn("217918_100536_M9920_1_236349", skus)
+        self.assertEqual(len(skus), len(set(skus)))
+        self.assertEqual(scrapers.variant_skus(null_menu(), DAY), [])
+        self.assertEqual(scrapers.variant_skus(lunch(), date(2026, 12, 17)), [])
+
+
 class HoursTests(SimpleTestCase):
     def test_ranges_of_days(self):
         hours = parse_opening_hours("Mo-Fr 07:00-10:30; Sa-Su 08:00-10:30")
@@ -277,6 +353,13 @@ class LoadHallDayTests(TestCase):
         # The site sends no nutrition for these; the row exists with empty values.
         self.assertIsNone(blondie.nutrition_info.calories)
         self.assertIsNone(blondie.nutrition_info.serving_size)
+
+    def test_configurable_product_with_variants(self):
+        self.load({LUNCH: lunch_with_variants()})
+        onions = MenuItem.objects.get(item_name="Caramelized Onions")
+        self.assertEqual(onions.nutrition_info.serving_size, "1/4 cup")
+        self.assertEqual(onions.nutrition_info.calories, Decimal("91.74"))
+        self.assertEqual(MenuItem.objects.count(), 19)
 
     def test_null_menu(self):
         summary = self.load({10: null_menu(), LUNCH: null_menu(), 16: null_menu(), 22: null_menu()})
@@ -408,6 +491,34 @@ class ClientTests(SimpleTestCase):
             [10, 25, 16, 22],
         )
         self.assertEqual(client.request_count, 4)
+        self.assertEqual(menus[25]["variantProducts"], [])
+
+    def test_variants_are_fetched_once(self):
+        null = fixture("recipes-null.json")
+        menu = fixture("recipes-ohill-2026-12-18-lunch.json")
+        products = fixture("products-variants.json")
+        # Lunch and dinner serve the same configurable products.
+        client, session = self.make_client(
+            FakeResponse(null), FakeResponse(menu), FakeResponse(products),
+            FakeResponse(copy.deepcopy(menu)), FakeResponse(null),
+        )
+        menus = scrapers.fetch_menus(client, "ohill", DAY, location())
+        operations = [c["params"]["operationName"] for c in session.calls]
+        self.assertEqual(operations.count("getProducts"), 1)
+        self.assertEqual(len(session.calls), 5)
+        asked = json.loads(session.calls[2]["params"]["variables"])["skus"]
+        self.assertEqual(asked, scrapers.variant_skus(menu["data"]["getLocationRecipes"], DAY))
+        self.assertEqual(len(menus[25]["variantProducts"]), 6)
+        self.assertEqual(len(menus[16]["variantProducts"]), 6)
+
+    def test_products_are_asked_for_in_batches(self):
+        skus = [f"sku{n}" for n in range(scrapers.PRODUCTS_PER_REQUEST + 1)]
+        client, session = self.make_client(
+            FakeResponse({"data": {"Catalog_products": [{"sku": "sku0"}]}}),
+            FakeResponse({"data": {"Catalog_products": None}}),
+        )
+        self.assertEqual(client.get_products(skus), [{"sku": "sku0"}])
+        self.assertEqual(len(session.calls), 2)
 
 
 class FakeClient:
@@ -422,6 +533,10 @@ class FakeClient:
         if self.fail:
             raise scrapers.DiningHubError("getLocation: HTTP 500")
         return location()
+
+    def get_products(self, skus):
+        self.request_count += 1
+        return [p for p in variant_products() if p["sku"] in skus]
 
     def get_location_recipes(self, key, day, meal_period_id):
         self.request_count += 1
