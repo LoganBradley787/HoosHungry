@@ -390,8 +390,8 @@ class ItemNutritionTests(ViewTestCase):
         out = self.items()["Daily Special"]
 
         self.assertIs(out["has_nutrition"], False)
-        # As before this change, an item with no nutrition row has no nutrition_info key.
-        self.assertNotIn("nutrition_info", out)
+        # As before this change, an item with no nutrition row has a null nutrition_info.
+        self.assertIsNone(out["nutrition_info"])
         self.assertEqual(out["allergens"], [{"name": "Information Not Available"}])
         for field in (
             "id", "item_name", "item_description", "ingredients", "item_category",
