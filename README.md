@@ -36,7 +36,7 @@ On the first run this takes a minute or two. It:
    `frontend/node_modules` is missing, the frontend's (`npm install`);
 3. creates or updates the local database (`manage.py migrate`);
 4. loads today's hours and menus for every location from the dining site,
-   unless today's are already loaded (about 65 requests, about a minute);
+   unless today's are already loaded (about 70 requests, about a minute);
 5. starts the backend and the frontend and prints the address to open,
    http://127.0.0.1:5899 by default.
 

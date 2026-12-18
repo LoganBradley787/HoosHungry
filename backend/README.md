@@ -70,7 +70,7 @@ the file does not know is added (key = its url key, kind `other`, name,
 address and description from the site), and one that left the site keeps its
 row. The command ends with which locations gained or lost a menu since the
 last load, any new or missing locations, and the number of requests (about
-65 for one day in December 2026).
+70 for one day in December 2026).
 
 Locations without a menu get hours only. A location that is closed on the
 date is stored as closed, with no menu.
