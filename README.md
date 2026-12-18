@@ -114,7 +114,3 @@ Tests and builds:
 cd backend && uv run python manage.py test
 cd frontend && npx tsc -b && npm run build
 ```
-
-## Credits
-
-TODO(Logan): credit sentence. Draft: "I made this with Ishan Ajwani (https://github.com/IshanA2007). It stopped working, and I fixed it over winter break 2026."
