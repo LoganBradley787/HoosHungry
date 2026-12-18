@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 import os
 import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -21,16 +22,36 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
+# Local development is the default. The app runs in production mode as soon
+# as any of SECRET_KEY, DATABASE_URL or ALLOWED_HOSTS is set, and in that mode
+# nothing insecure is defaulted: SECRET_KEY is required and DEBUG is off unless
+# DEBUG=True is set explicitly.
+PRODUCTION = any(
+    os.environ.get(name) for name in ('SECRET_KEY', 'DATABASE_URL', 'ALLOWED_HOSTS')
+)
+
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = os.environ.get('DEBUG', 'False' if PRODUCTION else 'True') == 'True'
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get('SECRET_KEY')
+if not SECRET_KEY:
+    if PRODUCTION or not DEBUG:
+        raise ImproperlyConfigured(
+            'SECRET_KEY must be set when DEBUG is off or when DATABASE_URL or '
+            'ALLOWED_HOSTS is configured.'
+        )
+    # Development-only key. Never used once any production variable is set.
+    SECRET_KEY = 'django-insecure-local-development-only-do-not-use-in-production'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '').split(',')
+def _env_list(name):
+    return [item.strip() for item in os.environ.get(name, '').split(',') if item.strip()]
+
+
+ALLOWED_HOSTS = _env_list('ALLOWED_HOSTS')
+if not PRODUCTION and not ALLOWED_HOSTS:
+    ALLOWED_HOSTS = ['localhost', '127.0.0.1', '[::1]']
 
 
 # Application definition
@@ -68,6 +89,19 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "https://hooshungry.vercel.app",
 ]
+
+# Frontend dev servers, allowed only in local development.
+if not PRODUCTION:
+    CORS_ALLOWED_ORIGINS += [
+        "http://127.0.0.1:5173",
+        "http://localhost:5899",
+        "http://127.0.0.1:5899",
+    ]
+
+# Extra origins, comma separated, e.g. the deployed frontend URL.
+for _origin in _env_list('CORS_ALLOWED_ORIGINS'):
+    if _origin not in CORS_ALLOWED_ORIGINS:
+        CORS_ALLOWED_ORIGINS.append(_origin)
 
 CORS_ALLOW_CREDENTIALS = True
 
@@ -173,3 +207,9 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 ANTHROPIC_API_KEY = os.environ.get('ANTHROPIC_API_KEY', '')
+
+# The daily menu scrape runs in production only, unless ENABLE_SCHEDULER says
+# otherwise. It never starts under `manage.py test`.
+ENABLE_SCHEDULER = (
+    os.environ.get('ENABLE_SCHEDULER', 'True' if PRODUCTION else 'False') == 'True'
+)
