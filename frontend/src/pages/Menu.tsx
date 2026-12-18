@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useMenuData } from "../hooks/useMenuData";
 import Navigation from "../components/common/Navigation";
 import PillButton from "../components/menu/PillButton";
@@ -7,6 +7,7 @@ import StationSection from "../components/menu/StationSection";
 import SearchFilter from "../components/menu/SearchFilter";
 import { useAvailablePeriods, pickCurrentPeriod } from "../hooks/useAvailablePeriods";
 import { useLocations } from "../hooks/useLocations";
+import { formatRange } from "../components/locations/locationFormat";
 import { hasUnknownAllergens } from "../api/endpoints";
 import type { MenuItem } from "../api/endpoints";
 import ItemDetailsPanel from "../components/menu/ItemDetailsPanel";
@@ -30,7 +31,11 @@ const FALLBACK_HALLS = Object.keys(HALL_LABELS).map((key) => ({
 }));
 
 export default function Menu() {
-  const [hall, setHall] = useState<string>("ohill");
+  // "View menu" on the Open Now page links here with ?hall=<key>.
+  const [searchParams] = useSearchParams();
+  const [hall, setHall] = useState<string>(
+    () => searchParams.get("hall") || "ohill"
+  );
   const [period, setPeriod] = useState<string>("");
   // The location the current period was picked for; the menu waits for it.
   const [periodHall, setPeriodHall] = useState<string | null>(null);
@@ -119,6 +124,12 @@ export default function Menu() {
       availablePeriods.length === 0 ||
       !availablePeriods.some((p) => p.key === period),
   });
+
+  // Header times as "7:00 AM to 8:00 PM"; empty when the times are not set.
+  const hallHours = location?.today.is_24_hours
+    ? "Open 24 hours"
+    : formatRange(data?.hall_hours.open_time, data?.hall_hours.close_time);
+  const periodHours = formatRange(data?.period.start_time, data?.period.end_time);
 
   // Trigger animation when data changes
   useEffect(() => {
@@ -275,10 +286,14 @@ export default function Menu() {
               }}
             >
               {data.day_name}, {data.date}
+              {hallHours && (
+                <>
+                  <span style={{ margin: "0 0.5em", opacity: 0.5 }}>·</span>
+                  {location?.today.is_24_hours ? hallHours : `Hours ${hallHours}`}
+                </>
+              )}
               <span style={{ margin: "0 0.5em", opacity: 0.5 }}>·</span>
-              Hours {data.hall_hours.open_time}–{data.hall_hours.close_time}
-              <span style={{ margin: "0 0.5em", opacity: 0.5 }}>·</span>
-              {data.period.name} {data.period.start_time}–{data.period.end_time}
+              {data.period.name} {periodHours}
             </p>
           )}
         </div>
