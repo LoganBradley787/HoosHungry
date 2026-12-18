@@ -7,7 +7,7 @@ from django.db import transaction
 
 from .hours import CLOSED, hours_for_day
 from .models import Allergen, Day, DiningHall, MenuItem, NutritionInfo, Period, Station
-from .scrapers import SITE_URL, find_location, meal_periods
+from .scrapers import LOCATIONS, SITE_URL, find_location, meal_periods
 
 # The site's allergen ids (from its store configuration).
 ALLERGEN_NAMES = {
@@ -277,24 +277,100 @@ def _summary(key: str, day: date, hours: dict) -> dict:
     }
 
 
-def _save_day(entry: dict, day: date, hours: dict) -> Day:
-    """Store the location (from the registry) and its hours for one date.
+def site_has_menu(location: dict) -> bool:
+    """Whether the site publishes a menu for a location, from its getLocation answer.
+
+    A location has a menu when it lists at least one meal period and the site
+    does not say ``hasActiveMenus: false``.
+    """
+    commerce = (location or {}).get("commerceAttributes") or {}
+    return bool(commerce.get("meal_periods")) and commerce.get("hasActiveMenus") is not False
+
+
+def _site_address(commerce: dict) -> str:
+    street = ", ".join(_text(commerce.get(f)) for f in ("address_line_1", "address_line_2") if _text(commerce.get(f)))
+    region = " ".join(_text(commerce.get(f)) for f in ("state_province", "postal_code") if _text(commerce.get(f)))
+    return ", ".join(part for part in (street, _text(commerce.get("city_locality")), region) if part)
+
+
+def add_site_location(url_key: str, listed: dict, detail: dict = None) -> dict:
+    """Store a location that the site lists but the registry does not know.
+
+    ``listed`` is its entry in the getLocations answer, ``detail`` its
+    getLocation answer when there is one (the only place with a description).
+    Everything comes from the site. ``has_menu`` is not set here: loading the
+    location's day does that. Returns the location in the registry's shape.
+    """
+    commerce = {**((listed or {}).get("commerceAttributes") or {}), **((detail or {}).get("commerceAttributes") or {})}
+    aem = {**((listed or {}).get("aemAttributes") or {}), **((detail or {}).get("aemAttributes") or {})}
+    description = aem.get("description") or {}
+    hall = DiningHall.objects.filter(name=url_key).first()
+    values = {
+        "scrape_url": f"{SITE_URL}/locations/{url_key}",
+        "display_name": (_text(aem.get("name")) or (hall.display_name if hall else "") or url_key)[:200],
+        "url_key": url_key,
+        "kind": "other",
+        "address": _site_address(commerce)[:300] or (hall.address if hall else ""),
+        "description": _text(description.get("plaintext") if isinstance(description, dict) else None)
+        or (hall.description if hall else ""),
+        "menu_links": [],
+        "sort_order": len(LOCATIONS),
+    }
+    DiningHall.objects.update_or_create(name=url_key, defaults=values)
+    return location_entry(url_key)
+
+
+def location_entry(name: str) -> dict:
+    """The location's entry: from the registry, else from a row the site added."""
+    try:
+        return find_location(name)
+    except ValueError:
+        hall = (
+            DiningHall.objects.filter(name=name).order_by("id").first()
+            or DiningHall.objects.filter(url_key=name).order_by("id").first()
+        )
+        if hall is None:
+            raise
+    return {
+        "key": hall.name,
+        "url_key": hall.url_key or hall.name,
+        "display_name": hall.display_name or hall.name,
+        "kind": hall.kind,
+        "address": hall.address,
+        "description": hall.description,
+        "has_menu": hall.has_menu,
+        "open_24_hours": False,
+        "menu_links": hall.menu_links,
+        "sort_order": hall.sort_order,
+    }
+
+
+def _save_day(entry: dict, day: date, hours: dict, has_menu=None) -> Day:
+    """Store the location and its hours for one date.
+
+    For a registry location the registry's values are written; for one the
+    site added, its stored values are kept. ``has_menu`` is what the site
+    says today; ``None`` (the check failed or was skipped) keeps the stored
+    value, or the registry's default for a new row.
 
     Must run inside a transaction. Returns the Day row.
     """
+    defaults = {
+        "scrape_url": f"{SITE_URL}/locations/{entry['url_key']}",
+        "display_name": entry["display_name"][:200],
+        "url_key": entry["url_key"],
+        "kind": entry["kind"],
+        "address": entry["address"][:300],
+        "description": entry["description"],
+        "menu_links": entry["menu_links"],
+        "sort_order": entry["sort_order"],
+    }
+    if has_menu is not None:
+        defaults["has_menu"] = has_menu
     hall, _ = DiningHall.objects.update_or_create(
         name=entry["key"],
-        defaults={
-            "scrape_url": f"{SITE_URL}/locations/{entry['url_key']}",
-            "display_name": entry["display_name"][:200],
-            "url_key": entry["url_key"],
-            "kind": entry["kind"],
-            "address": entry["address"][:300],
-            "description": entry["description"],
-            "has_menu": entry["has_menu"],
-            "menu_links": entry["menu_links"],
-            "sort_order": entry["sort_order"],
-        },
+        defaults=defaults,
+        create_defaults={**defaults, "has_menu": entry["has_menu"] if has_menu is None else has_menu},
     )
     # Lock the row so two imports of the same location wait for each other.
     DiningHall.objects.select_for_update().get(pk=hall.pk)
@@ -313,7 +389,7 @@ def _save_day(entry: dict, day: date, hours: dict) -> Day:
     return day_obj
 
 
-def load_location_hours(name: str, day: date, location: dict) -> dict:
+def load_location_hours(name: str, day: date, location: dict, has_menu=None) -> dict:
     """Store only the hours of one location for one date.
 
     ``location`` is the location's entry of the site's getLocations (or
@@ -321,13 +397,16 @@ def load_location_hours(name: str, day: date, location: dict) -> dict:
     stored for that day are left alone, and the hours of their Period rows
     are refreshed where the schedule names them.
 
+    ``has_menu`` is what the site says about the location's menu (see
+    ``site_has_menu``), or ``None`` to keep the stored value.
+
     Returns the same summary as ``load_hall_day``, with no periods.
     """
-    entry = find_location(name)
+    entry = location_entry(name)
     hours = hours_for_day(location, day, entry["open_24_hours"])
     summary = _summary(entry["key"], day, hours)
     with transaction.atomic():
-        day_obj = _save_day(entry, day, hours)
+        day_obj = _save_day(entry, day, hours, has_menu)
         for period_obj in day_obj.periods.all():
             span = hours["periods"].get(period_obj.name)
             if span and (period_obj.start_time, period_obj.end_time) != span:
@@ -336,21 +415,22 @@ def load_location_hours(name: str, day: date, location: dict) -> dict:
     return summary
 
 
-def load_hall_day(hall_name: str, day: date, location: dict, menus: dict) -> dict:
+def load_hall_day(hall_name: str, day: date, location: dict, menus: dict, has_menu=None) -> dict:
     """Store one hall's menus for one date.
 
     ``location`` is the site's getLocation answer and ``menus`` maps meal
     period id to its getLocationRecipes answer. Running this again with the
     same data changes nothing: rows are matched and updated in place (so menu
     item ids stay the same), and rows that are no longer served are removed.
-    A meal period without a menu gets no Period row.
+    A meal period without a menu gets no Period row. ``has_menu`` is stored
+    on the location as in ``load_location_hours``.
 
     Returns a summary: ``{"hall", "date", "open_time", "close_time",
     "schedule", "periods": [{"name", "vendor_id", "start_time", "end_time",
     "stations", "items", "missing", "hours_known"}], "empty": [names]}``.
     """
     try:
-        entry = find_location(hall_name)
+        entry = location_entry(hall_name)
     except ValueError:
         raise ValueError("Invalid dining hall name") from None
     hall_name = entry["key"]
@@ -362,7 +442,7 @@ def load_hall_day(hall_name: str, day: date, location: dict, menus: dict) -> dic
     summary = _summary(hall_name, day, hours)
 
     with transaction.atomic():
-        day_obj = _save_day(entry, day, hours)
+        day_obj = _save_day(entry, day, hours, has_menu)
 
         allergen_cache = {}
         kept_periods = []

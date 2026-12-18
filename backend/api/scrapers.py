@@ -311,7 +311,10 @@ def fetch_menus(client: DiningHubClient, hall_name: str, day: date, location: di
     sizes) come without nutrition; that is only on their variants. Those are
     fetched too and added to each answer under the key ``variantProducts``.
     """
-    key = location_url_key(hall_name)
+    try:
+        key = location_url_key(hall_name)
+    except ValueError:  # a location the site added: its key is its url key
+        key = hall_name
     menus = {}
     fetched = {}  # variants are shared between meal periods; ask once
     for period in meal_periods(location):
