@@ -1,69 +1,41 @@
-# React + TypeScript + Vite
+# HoosHungry frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The web client for HoosHungry, a UVA dining app: browse dining hall menus,
+build a daily meal plan with nutrition totals, save favorites, rate items and
+chat with the CavBot assistant. Built with React 19, TypeScript, Vite and
+Tailwind CSS 4. It talks to the Django API in `../backend`.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Node.js 20.19 or newer (22.12+ or 24 recommended; required by Vite 7)
+- The backend running locally (see `../backend/README.md`)
 
-## Expanding the ESLint configuration
+## Commands
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Run these from the `frontend/` directory.
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Command | What it does |
+| --- | --- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Start the dev server at http://127.0.0.1:5899 |
+| `npm run build` | Type-check and build for production into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## Environment
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+The app reads one variable:
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+| Variable | Meaning |
+| --- | --- |
+| `VITE_API_BASE` | Base URL of the backend, with no trailing slash and no `/api` suffix |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `.env.development` sets it to `http://127.0.0.1:8765` for `npm run dev`, so
+  local development needs no setup.
+- `.env.production` holds a placeholder. Set the real backend URL there (or in
+  the host's environment settings) before building for deployment.
+- To use a different address locally, copy `.env.example` to `.env.local` and
+  edit it. `.env.local` is not committed.
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+The dev server uses port 5899 and fails rather than picking another port if it
+is taken, because the backend only allows requests from known origins.
