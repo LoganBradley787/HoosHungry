@@ -88,10 +88,10 @@ if ((loadedCheck.stdout ?? "").trim().split(/\r?\n/).pop() === "loaded") {
 } else {
   step("Loading today's hours and menus from the UVA dining site (about a minute)");
   if (manage("scrape_menus", "--all-locations") !== 0) {
-    console.warn(
+    console.log(
       "\nWarning: today's menus could not be fully loaded (see the errors above)." +
-      "\nThe app starts anyway with whatever is stored; locations without today's data show no menu." +
-      "\nTo retry later, run: npm run load-menus"
+      "\nThe app starts anyway and shows only what was loaded before (nothing, on a first run)." +
+      "\nTo retry, run in another terminal: npm run load-menus"
     );
   }
 }

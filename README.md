@@ -10,7 +10,8 @@ menus. It runs locally on your own machine. It is not hosted anywhere.
 | | |
 | --- | --- |
 | ![Open Now page](docs/screenshots/open-now.png) | ![Menu page with the location picker](docs/screenshots/menu-picker.png) |
-| ![Daily meal plan](docs/screenshots/plan.png) | ![CavBot reply](docs/screenshots/cavbot.png) |
+| ![Item details](docs/screenshots/item-details.png) | ![Daily meal plan](docs/screenshots/plan.png) |
+| ![CavBot reply](docs/screenshots/cavbot.png) | |
 
 ## Prerequisites
 
@@ -67,7 +68,9 @@ date, hours only).
 ## The chat assistant (optional)
 
 CavBot calls the Anthropic API and needs your own API key. Without one the
-chat page says CavBot is not configured and everything else works. To enable
+chat page answers every message with "Sorry, I encountered an error. Please
+try again." (the backend's log says `ANTHROPIC_API_KEY` is not set) and
+everything else works. To enable
 it, copy `backend/.env.example` to `backend/.env` and set the key there:
 
 ```
@@ -91,8 +94,9 @@ contractor.
   Stop what uses it, or pick other ports with `BACKEND_PORT` and
   `FRONTEND_PORT` as above.
 - **Menu load failed.** If the dining site cannot be reached, `npm start`
-  says so and starts the app anyway with whatever is stored; locations without
-  today's data show no menu. Run `npm run load-menus` once you are online.
+  says so and starts the app anyway with only what was loaded before (on a
+  first run, nothing: Open Now says "No locations to show yet"). Run
+  `npm run load-menus` once you are online.
 - **Certificate errors from `uv`.** Some antivirus products intercept HTTPS;
   set `UV_SYSTEM_CERTS=1` (uv then trusts the system's certificate store) and
   run `npm start` again.
