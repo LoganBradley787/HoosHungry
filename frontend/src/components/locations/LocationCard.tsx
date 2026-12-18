@@ -25,13 +25,15 @@ export default function LocationCard({ location }: LocationCardProps) {
   const periods = location.today.periods ?? [];
   const menuLinks = location.menu_links ?? [];
   const hasLinks = location.has_menu || menuLinks.length > 0;
+  const hasDetails =
+    Boolean(hours) || periods.length > 0 || Boolean(location.address) || hasLinks;
 
   return (
     <article
       className="p-4 sm:p-5 min-w-0"
       style={{ backgroundColor: "var(--warm-white)" }}
     >
-      <div className="flex justify-between items-start gap-4 mb-2">
+      <div className={`flex justify-between items-start gap-4 ${hasDetails ? "mb-2" : ""}`}>
         <h3
           className="font-display italic text-lg leading-tight min-w-0 break-words"
           style={{ color: "var(--ink)", fontWeight: 500 }}
@@ -53,7 +55,7 @@ export default function LocationCard({ location }: LocationCardProps) {
         </span>
       </div>
 
-      <hr className="editorial-rule mb-3" />
+      {hasDetails && <hr className="editorial-rule mb-3" />}
 
       {hours && (
         <p className="font-mono-data text-sm" style={{ color: "var(--ink)" }}>
