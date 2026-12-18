@@ -29,6 +29,7 @@ def parse_opening_hours(text: str) -> dict[int, tuple[time, time]]:
     skipped rather than raising, so one odd entry does not lose a whole menu.
     """
     hours: dict[int, tuple[time, time]] = {}
+    off = set()
     for rule in (text or "").split(";"):
         match = _RULE.match(rule)
         if not match:
@@ -53,8 +54,14 @@ def parse_opening_hours(text: str) -> dict[int, tuple[time, time]]:
         for day in days:
             if not ranges:  # "off" or unreadable
                 hours.pop(day, None)
+                if "off" in rest.lower():
+                    off.add(day)
                 continue
             hours[day] = (_time(*ranges[0][:2]), _time(*ranges[-1][2:]))
+    # Some schedules contradict themselves ("Sa off; Sa 08:00-14:00"): the
+    # leftover hours of a day that is marked off do not count.
+    for day in off:
+        hours.pop(day, None)
     return hours
 
 

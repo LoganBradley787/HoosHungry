@@ -1,0 +1,4120 @@
+{
+ "data": {
+  "getLocations": [
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTE4",
+     "url_key": "observatory-hill-dining-room",
+     "address_line_1": "525 McCormick Road",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.5177251",
+     "latitude": "38.03482",
+     "location_category_ids": [
+      "residential"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Observatory Hill Dining Room",
+     "wayfindingInstructions": null,
+     "featuredLocation": true,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-observatory-hill-dining-room",
+      "schedule": [
+       {
+        "id": "3eb7mei",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Fr 07:00-10:30; Sa-Su 08:00-10:30"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Su 11:00-14:00"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Mo-Su 14:00-17:00"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Su 17:00-20:00"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Mo-Su 20:40-23:00"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 07:00-23:00; Sa-Su 08:00-23:00"
+         }
+        ]
+       },
+       {
+        "id": "cbfpb81",
+        "name": "12/12 - 12/18 ",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Fr 07:00-10:30; Sa-Su 08:00-10:30"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Su 11:00-14:00"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Mo-Su 14:00-17:00"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Su 17:00-20:00"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Mo-Th 20:40-23:00; Sa-Su 20:40-23:00"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 07:00-23:00; Fr 07:00-20:00; Sa-Su 08:00-23:00"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/observatory-hill-dining-room",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTIx",
+     "url_key": "fresh-food-company",
+     "address_line_1": "180 Mccormick Road",
+     "address_line_2": "#2865",
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.50565",
+     "latitude": "38.03479",
+     "location_category_ids": [
+      "residential"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Fresh Food Company",
+     "wayfindingInstructions": null,
+     "featuredLocation": true,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-fresh-food-company",
+      "schedule": [
+       {
+        "id": "9fo38z1",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Fr 08:30-10:30; Sa off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Th 11:00-14:00; Fr 11:00-14:15; Sa off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa off; Su 10:00-14:00"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Mo-Th 14:00-17:00; Sa off; Su 14:00-17:00"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Th 17:00-20:00; Sa off; Su 17:00-20:00"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 08:30-20:00; Fr 08:30-14:15; Sa off; Su 10:00-20:00"
+         }
+        ]
+       },
+       {
+        "id": "cc8mtkv",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Sa off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Mo-Sa off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Mo-Sa off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Mo-Sa off; Su 10:00-14:00"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Sa off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Mo-Sa off; Su 14:00-17:00"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Mo-Sa off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Sa off; Su 17:00-20:00"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Mo-Sa off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Mo-Sa off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Sa off; Su 10:00-20:00"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/fresh-food-company",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTI0",
+     "url_key": "runk",
+     "address_line_1": "265 Hereford Drive",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.51928",
+     "latitude": "38.02912",
+     "location_category_ids": [
+      "residential"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Runk",
+     "wayfindingInstructions": null,
+     "featuredLocation": true,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-runk",
+      "schedule": [
+       {
+        "id": "5codqm9",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su 10:00-14:00"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su 14:00-17:00"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Su 17:00-21:00"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 17:00-21:00; Sa-Su 10:00-21:00"
+         }
+        ]
+       },
+       {
+        "id": "8x11kja",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Fr off; Sa-Su 10:00-14:00"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Fr off; Sa-Su 14:00-17:00"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Th 17:00-21:00; Fr off; Sa-Su 17:00-21:00"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Fr off; Sa-Su 10:00-21:00"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/runk",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTMw",
+     "url_key": "greenberry-s-at-wilsdorf",
+     "address_line_1": "395 McCormick Road",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.51074",
+     "latitude": "38.03392",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Greenberry's at Wilsdorf",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-greenberry-s-at-wilsdorf",
+      "schedule": [
+       {
+        "id": "d2cqt6h",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 07:30-14:00; Sa-Su off"
+         }
+        ]
+       },
+       {
+        "id": "vzx8p48",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 07:30-14:00; Sa-Su off"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/greenberry-s-at-wilsdorf",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTMz",
+     "url_key": "cafe-mcleod-daily-dose",
+     "address_line_1": null,
+     "address_line_2": "202 Jeanette Lancaster Way",
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.5042596",
+     "latitude": "38.0307661",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Daily Dose",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-cafe-mcleod-daily-dose",
+      "schedule": [
+       {
+        "id": "cjipvbg",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 08:00-14:00; Sa-Su off"
+         }
+        ]
+       },
+       {
+        "id": "oldztyj",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 08:00-14:00; Sa-Su off"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/cafe-mcleod-daily-dose",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTM5",
+     "url_key": "rookie-s-cafe",
+     "address_line_1": null,
+     "address_line_2": "291 McCormick Road",
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22904",
+     "timezone": "America/New_York",
+     "longitude": "-78.5104243",
+     "latitude": "38.0330428",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Rookie's Cafe",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-rookie-s-cafe",
+      "schedule": [
+       {
+        "id": "ckuil2w",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 09:00-18:00; Fr 09:00-15:00; Sa-Su off"
+         }
+        ]
+       },
+       {
+        "id": "qxqd1vz",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Tu 09:00-18:00; We-Su off"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/rookie-s-cafe",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTQy",
+     "url_key": "saxbys-at-shannon-library",
+     "address_line_1": "160 McCormick Road",
+     "address_line_2": "Second Floor",
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.50579",
+     "latitude": "38.03612",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Saxbys @ Shannon Library",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-saxbys-at-shannon-library",
+      "schedule": [
+       {
+        "id": "c0p97jb",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 08:00-19:00; Sa 09:00-18:00; Su 10:00-19:00"
+         }
+        ]
+       },
+       {
+        "id": "ai0ug3g",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 08:00-19:00; Sa 09:00-18:00; Su 10:00-19:00"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/saxbys-at-shannon-library",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTQ4",
+     "url_key": "1819-supply-at-crossroads",
+     "address_line_1": "525 McCormick Road",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22904",
+     "timezone": "America/New_York",
+     "longitude": "-78.51683",
+     "latitude": "38.03501",
+     "location_category_ids": [
+      "convenience",
+      "crossroads"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "1819 Supply at Crossroads",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-1819-supply-at-crossroads",
+      "schedule": [
+       {
+        "id": "zz5fida",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su 08:00-23:00"
+         }
+        ]
+       },
+       {
+        "id": "szb2l2a",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 08:00-23:00; Fr 08:00-18:00; Sa-Su 08:00-23:00"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/1819-supply-at-crossroads",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTU3",
+     "url_key": "einstein-bros-bagels-at-rice-hall",
+     "address_line_1": "85 Engineer's Way",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.50565",
+     "latitude": "38.03479",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Einstein Bros. Bagels at Rice Hall",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-einstein-bros-bagels-at-rice-hall",
+      "schedule": [
+       {
+        "id": "xi8jntn",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 08:00-17:00; Fr 08:00-14:00; Sa-Su off"
+         }
+        ]
+       },
+       {
+        "id": "kuq3t5h",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Tu 08:00-17:00; We-Su off"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/einstein-bros-bagels-at-rice-hall",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTYz",
+     "url_key": "bento-sushi-at-the-pavilion-xi",
+     "address_line_1": "180 McCormick Road",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.50565",
+     "latitude": "38.03479",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Bento Sushi @ The Pavilion XI",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-bento-sushi-at-the-pavilion-xi",
+      "schedule": [
+       {
+        "id": "br1iuuy",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 11:00-20:00; Fr 11:00-17:00; Sa-Su off"
+         }
+        ]
+       },
+       {
+        "end_date": "2026-12-18",
+        "id": "aanph6r",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su off"
+         }
+        ],
+        "name": "12/12 - 12/18",
+        "start_date": "2026-12-12",
+        "type": "special"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/bento-sushi-at-the-pavilion-xi",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTY2",
+     "url_key": "chick-fil-a-at-the-pavilion-xi",
+     "address_line_1": "180 McCormick Road",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.50565",
+     "latitude": "38.03479",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Chick-fil-A @ The Pavilion XI",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-chick-fil-a-at-the-pavilion-xi",
+      "schedule": [
+       {
+        "id": "sum1jes",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 11:00-20:00; Fr 11:00-17:00; Sa-Su off"
+         }
+        ],
+        "name": "Standard",
+        "type": "standard"
+       },
+       {
+        "id": "14vbq14",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su off"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/chick-fil-a-at-the-pavilion-xi",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTcy",
+     "url_key": "subway-at-the-pavilion-xi",
+     "address_line_1": "180 McCormick Road",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.50565",
+     "latitude": "38.03479",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Subway @ The Pavilion XI",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-subway-at-the-pavilion-xi",
+      "schedule": [
+       {
+        "id": "smjxrhi",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 11:00-20:00; Fr 11:00-17:00; Sa-Su off"
+         }
+        ],
+        "name": "Standard",
+        "type": "standard"
+       },
+       {
+        "end_date": "2026-12-18",
+        "id": "kwoevu7",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su off"
+         }
+        ],
+        "name": "12/12 - 12/18",
+        "start_date": "2026-12-12",
+        "type": "special"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/subway-at-the-pavilion-xi",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTkw",
+     "url_key": "rising-roll",
+     "address_line_1": "1605 Jefferson Park Avenue",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.5078095",
+     "latitude": "38.0326411",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Rising Roll",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-rising-roll",
+      "schedule": [
+       {
+        "id": "won5zla",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 08:00-16:00; Fr 08:00-15:00; Sa-Su off"
+         }
+        ]
+       },
+       {
+        "id": "0ol7hpe",
+        "name": "12//09 - 01/17",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su off"
+         }
+        ],
+        "start_date": "2026-12-09",
+        "end_date": "2027-01-17"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/rising-roll",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTc1",
+     "url_key": "sidley-austin-cafe",
+     "address_line_1": "580 Massie Road",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.50937",
+     "latitude": "38.05306",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Sidley Austin Café",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-sidley-austin-cafe",
+      "schedule": [
+       {
+        "id": "a040w7n",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Fr 08:00-11:00; Sa-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Fr 11:00-14:00; Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Sa off; Sa 00:00-00:00; Su off; Su 00:00-00:00"
+         }
+        ]
+       },
+       {
+        "id": "7griflv",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Fr 08:00-11:00; Sa-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Fr 11:00-14:00; Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 08:00-14:00; Sa-Su off"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/sidley-austin-cafe",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTg0",
+     "url_key": "grit-coffee-roasting-co-at-nau-gibson-hall",
+     "address_line_1": "1540 Jefferson Park Avenue",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": " 22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.5075225",
+     "latitude": "38.0316561",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Grit Coffee Roasting Co. at Nau/Gibson Hall",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-grit-coffee-roasting-co-at-nau-gibson-hall",
+      "schedule": [
+       {
+        "id": "218mkm5",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 07:00-17:00; Sa-Su off"
+         }
+        ]
+       },
+       {
+        "id": "58krx8s",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Tu 07:00-17:00; We-Su off"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/grit-coffee-roasting-co-at-nau-gibson-hall",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTg3",
+     "url_key": "starbucks-at-newcomb-hall",
+     "address_line_1": "180 McCormick Road",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.5066389",
+     "latitude": "38.0358516",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Starbucks at Newcomb Hall",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-starbucks-at-newcomb-hall",
+      "schedule": [
+       {
+        "id": "3v3qcms",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 08:00-19:00; Fr 08:00-17:00; Sa-Su off"
+         }
+        ]
+       },
+       {
+        "id": "1bmi7d3",
+        "name": "12/12 - 01/17",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su off"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/starbucks-at-newcomb-hall",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTkz",
+     "url_key": "street-eats",
+     "address_line_1": null,
+     "address_line_2": "180 McCormick Road",
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.5092138",
+     "latitude": "38.0358558",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Street Eats",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-street-eats",
+      "schedule": [
+       {
+        "id": "f1999oc",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 11:00-15:00; Sa-Su off"
+         }
+        ]
+       },
+       {
+        "id": "czvnt4r",
+        "name": "12/09 - 01/17",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su off"
+         }
+        ],
+        "start_date": "2026-12-09",
+        "end_date": "2027-01-17"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/street-eats",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTc4",
+     "url_key": "west-range-cafe",
+     "address_line_1": "211 McCormick Road",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.50549",
+     "latitude": "38.03432",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "West Range Café",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-west-range-cafe",
+      "schedule": [
+       {
+        "id": "g4bmy2f",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Th 11:00-14:00; Fr 09:00-12:00; Sa-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Th 14:00-16:00; Fr 00:00-14:00; Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Th 16:00-19:00; Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Sa-Su off"
+         }
+        ]
+       },
+       {
+        "id": "97bqkqf",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Th 11:00-14:00; Fr 09:00-14:00; Sa-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Th 14:00-16:00; Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Th 16:00-19:00; Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 11:00-19:00; Fr 09:00-14:00; Sa-Su off"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/west-range-cafe",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTgx",
+     "url_key": "1819-supply-newcomb-convenience-store",
+     "address_line_1": "180 McCormick Road",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.5091863",
+     "latitude": "38.0359236",
+     "location_category_ids": [
+      "convenience"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "1819 Supply Newcomb Convenience Store",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-1819-supply-newcomb-convenience-store",
+      "schedule": [
+       {
+        "id": "7pvlh10",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 10:00-20:00; Fr 10:00-17:00; Sa-Su off"
+         }
+        ]
+       },
+       {
+        "id": "e81kvne",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su off"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/1819-supply-newcomb-convenience-store",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE3OTk5",
+     "url_key": "the-den",
+     "address_line_1": "551 Brandon Avenue",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.50425",
+     "latitude": "38.03004",
+     "location_category_ids": [
+      "retail",
+      "gaston"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "The Den",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-the-den",
+      "schedule": [
+       {
+        "id": "t4kqi64",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su 08:00-23:00"
+         }
+        ]
+       },
+       {
+        "id": "lbrgg2w",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 08:00-23:00; Fr 08:00-20:00; Sa-Su 08:00-23:00"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/the-den",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE4MDAy",
+     "url_key": "gaston-s-market",
+     "address_line_1": "551 Brandon Avenue",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.50425",
+     "latitude": "38.03004",
+     "location_category_ids": [
+      "convenience",
+      "gaston"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Gaston's Market",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-gaston-s-market",
+      "schedule": [
+       {
+        "id": "jv7aiow",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su 00:00-00:00"
+         }
+        ]
+       },
+       {
+        "id": "1er8ryk",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 00:00-00:00; Fr 00:00-20:00; Sa-Su 00:00-00:00"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/gaston-s-market",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE4MDA1",
+     "url_key": "whisk-by-peet-s-coffee",
+     "address_line_1": "551 Brandon Avenue",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.50425",
+     "latitude": "38.03004",
+     "location_category_ids": [
+      "retail",
+      "gaston"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Whisk Coffee and Pastry Shop at Gaston's Hub",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-whisk-by-peet-s-coffee",
+      "schedule": [
+       {
+        "id": "z0zkl18",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su 07:00-20:00"
+         }
+        ]
+       },
+       {
+        "id": "01bejnr",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su 07:00-20:00"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/whisk-by-peet-s-coffee",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE4MDA4",
+     "url_key": "bodega",
+     "address_line_1": "551 Brandon Avenue",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.50425",
+     "latitude": "38.03004",
+     "location_category_ids": [
+      "retail",
+      "gaston"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Bodega",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-bodega",
+      "schedule": [
+       {
+        "id": "zg9vbwm",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Su 11:00-15:00"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Su 15:00-20:00"
+         }
+        ]
+       },
+       {
+        "id": "4kgg1ra",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Tu 11:00-15:00; We-Fr off; Sa-Su 11:00-15:00"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Tu 15:00-20:00; We-Fr off; Sa-Su 15:00-20:00"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Tu 11:00-20:00; We-Fr off; Sa-Su 11:00-20:00"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/bodega",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE4MDEx",
+     "url_key": "launch-kitchen",
+     "address_line_1": "551 Brandon Avenue",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.50425",
+     "latitude": "38.03004",
+     "location_category_ids": [
+      "retail",
+      "gaston"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Launch Kitchen",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-launch-kitchen",
+      "schedule": [
+       {
+        "id": "x39u88o",
+        "meal_periods": [
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Su 11:00-15:00"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Su 15:00-20:00"
+         }
+        ],
+        "name": "Standard",
+        "type": "standard"
+       },
+       {
+        "id": "97y5z9c",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Tu 11:00-15:00; We-Fr off; Sa-Su 11:00-15:00"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Tu 15:00-20:00; We-Fr off; Sa-Su 15:00-20:00"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "We-Fr off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Tu 11:00-20:00; We-Fr off; Sa-Su 11:00-20:00"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/launch-kitchen",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE4MDE0",
+     "url_key": "supply-1819-at-runk",
+     "address_line_1": "265 Hereford Drive",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.51928",
+     "latitude": "38.02912",
+     "location_category_ids": [
+      "residential",
+      "convenience"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "1819 Supply at Runk",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-supply-1819-at-runk",
+      "schedule": [
+       {
+        "id": "4eh6mvk",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su 08:00-21:00"
+         }
+        ]
+       },
+       {
+        "id": "q6mt63w",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Fr off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 08:00-21:00; Fr off; Sa-Su 08:00-21:00"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/supply-1819-at-runk",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjE4MDIw",
+     "url_key": "commerce-cafe",
+     "address_line_1": "111 Breeden Way",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.50234",
+     "latitude": "38.03237",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Commerce Cafe",
+     "wayfindingInstructions": null,
+     "featuredLocation": null,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-commerce-cafe",
+      "schedule": [
+       {
+        "id": "5lswvrj",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 08:00-14:00; Sa off; Sa 08:00-14:00; Su off; Su 08:00-14:00"
+         }
+        ],
+        "name": "Standard",
+        "type": "standard"
+       },
+       {
+        "id": "orp4az8",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 08:00-14:00; Sa-Su off"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/commerce-cafe",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjMzODc2",
+     "url_key": "blenz-bowls",
+     "address_line_1": "680 Alderman Rd",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22904",
+     "timezone": "America/New_York",
+     "longitude": "-78.5085",
+     "latitude": "38.0335",
+     "location_category_ids": [
+      "retail"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Blenz Bowls",
+     "wayfindingInstructions": null,
+     "featuredLocation": false,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-blenz-bowls",
+      "schedule": [
+       {
+        "id": "kzrmddn",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 08:00-19:00; Fr 08:00-17:00; Sa off; Sa 08:00-19:00; Su off; Su 08:00-19:00"
+         }
+        ]
+       },
+       {
+        "id": "a0ndb8q",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Tu 08:00-19:00; We-Su off"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/blenz-bowls",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjYwNjQ1",
+     "url_key": "sidley-austin-cafe-self-service-market",
+     "address_line_1": "580 Massie Road",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.507980",
+     "latitude": "38.033554",
+     "location_category_ids": [
+      "convenience"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Sidley Austin Café Self-Service Market",
+     "wayfindingInstructions": null,
+     "featuredLocation": false,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-sidley-austin-cafe-self-service-market",
+      "schedule": [
+       {
+        "id": "tuxw2m0",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su 00:00-00:00"
+         }
+        ]
+       },
+       {
+        "end_date": "2027-01-18",
+        "id": "c12avim",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su 00:00-00:00"
+         }
+        ],
+        "name": "12/12 - 01/17",
+        "start_date": "2026-12-12",
+        "type": "special"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/sidley-austin-cafe-self-service-market",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjYwNjUx",
+     "url_key": "commerce-cafe-self-service-market",
+     "address_line_1": "111 Breeden Way, ",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.4767",
+     "latitude": "38.0293",
+     "location_category_ids": [
+      "retail",
+      "convenience"
+     ],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Commerce Café Self-Service Market",
+     "wayfindingInstructions": null,
+     "featuredLocation": false,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-commerce-cafe-self-service-market",
+      "schedule": [
+       {
+        "id": "cakcr13",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su 00:00-00:00"
+         }
+        ],
+        "name": "Standard",
+        "type": "standard"
+       },
+       {
+        "id": "c12avim",
+        "name": "12/12 - 01/17",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su 00:00-00:00"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2027-01-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/commerce-cafe-self-service-market",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjkxMDc2",
+     "url_key": "twisted-tortilla-at-the-castle",
+     "address_line_1": "10 Bonnycastle Drive",
+     "address_line_2": "Lower Level\t",
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.5085",
+     "latitude": "38.0345",
+     "location_category_ids": [],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Twisted Tortilla at the Castle",
+     "wayfindingInstructions": null,
+     "featuredLocation": false,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-twisted-tortilla-at-the-castle",
+      "schedule": [
+       {
+        "id": "nfyngxu",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 11:00-21:00; Sa off; Su 11:00-21:00"
+         }
+        ]
+       },
+       {
+        "id": "7pwl5px",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 11:00-21:00; Fr 11:00-16:00; Sa off; Su 11:00-21:00"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/twisted-tortilla-at-the-castle",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjkxMDc5",
+     "url_key": "d-amor-chai-cafe",
+     "address_line_1": "525 McCormick Road",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22904",
+     "timezone": "America/New_York",
+     "longitude": "-78.51505",
+     "latitude": "38.03486",
+     "location_category_ids": [],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Damor Chai Café",
+     "wayfindingInstructions": null,
+     "featuredLocation": false,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-d-amor-chai-cafe",
+      "schedule": [
+       {
+        "id": "f1thc9l",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 08:00-18:00; Sa off; Su 13:00-23:00"
+         }
+        ]
+       },
+       {
+        "id": "73rmoye",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Fr 08:00-18:00; Sa off; Su 13:00-23:00"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/d-amor-chai-cafe",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjkxMDgy",
+     "url_key": "jamal-s-chicken",
+     "address_line_1": "525 McCormick Road",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22904",
+     "timezone": "America/New_York",
+     "longitude": "-78.51505",
+     "latitude": "38.03486",
+     "location_category_ids": [],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Jamal's Chicken",
+     "wayfindingInstructions": null,
+     "featuredLocation": false,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-jamal-s-chicken",
+      "schedule": [
+       {
+        "id": "4k12z5w",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 11:00-23:00; Fr 11:00-18:00; Sa off; Su 13:00-23:00"
+         }
+        ]
+       },
+       {
+        "id": "wme21z7",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 11:00-23:00; Fr 11:00-18:00; Sa off; Su 13:00-23:00"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/jamal-s-chicken",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjkxMDg1",
+     "url_key": "the-halal-shack",
+     "address_line_1": "525 McCormick Road",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22904",
+     "timezone": "America/New_York",
+     "longitude": "-78.51505",
+     "latitude": "38.03486",
+     "location_category_ids": [],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "The Halal Shack",
+     "wayfindingInstructions": null,
+     "featuredLocation": false,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-the-halal-shack",
+      "schedule": [
+       {
+        "id": "5b7tksp",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 11:00-23:00; Fr 11:00-18:00; Sa off; Su 13:00-23:00"
+         }
+        ],
+        "name": "Standard",
+        "type": "standard"
+       },
+       {
+        "end_date": "2026-12-18",
+        "id": "dqjzp23",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 11:00-23:00; Fr 11:00-18:00; Sa off; Su 13:00-23:00"
+         }
+        ],
+        "name": "12/12 - 12/18",
+        "start_date": "2026-12-12",
+        "type": "special"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/the-halal-shack",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjkxMDg4",
+     "url_key": "beacon-s-outpost",
+     "address_line_1": "180 McCormick Road",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.5059",
+     "latitude": "38.03488",
+     "location_category_ids": [],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "BEACON Outpost",
+     "wayfindingInstructions": null,
+     "featuredLocation": false,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-beacon-s-outpost",
+      "schedule": [
+       {
+        "id": "tiumpri",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Fr 11:00-14:00; Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Sa-Su off"
+         }
+        ]
+       },
+       {
+        "end_date": "2026-12-18",
+        "id": "0ufssqz",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Mo-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su off"
+         }
+        ],
+        "name": "12/12 - 12/18",
+        "start_date": "2026-12-12",
+        "type": "special"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/beacon-s-outpost",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjkxMDkx",
+     "url_key": "sombrero-s-at-fine-arts-cafe",
+     "address_line_1": "110 Bayly Drive",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.5043",
+     "latitude": " 38.0388",
+     "location_category_ids": [],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Sombrero's at Fine Arts Café",
+     "wayfindingInstructions": null,
+     "featuredLocation": false,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-sombrero-s-at-fine-arts-cafe",
+      "schedule": [
+       {
+        "id": "84l3bpf",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "Sa-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Th 09:00-17:00; Fr 09:00-14:00; Sa-Su off"
+         }
+        ]
+       },
+       {
+        "id": "hj239sq",
+        "name": "12/12 - 12/18",
+        "type": "special",
+        "meal_periods": [
+         {
+          "meal_period": "Breakfast",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Break",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Morning Snack",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Brunch",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Lunch",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Afternoon Snack",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Limited Dinner",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Dinner",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Evening Snack",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "Overnight",
+          "opening_hours": "We-Su off"
+         },
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Tu 09:00-17:00; We-Su off"
+         }
+        ],
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/sombrero-s-at-fine-arts-cafe",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   },
+   {
+    "commerceAttributes": {
+     "uid": "MjkxMDk0",
+     "url_key": "daily-dose-self-service-market",
+     "address_line_1": "202 Jeanette Lancaster Way",
+     "address_line_2": null,
+     "city_locality": "Charlottesville",
+     "state_province": "VA",
+     "postal_code": "22903",
+     "timezone": "America/New_York",
+     "longitude": "-78.4913",
+     "latitude": "38.0315",
+     "location_category_ids": [],
+     "building_name": null,
+     "__typename": "Commerce_CategoryTree"
+    },
+    "aemAttributes": {
+     "name": "Daily Dose Self Service Market",
+     "wayfindingInstructions": null,
+     "featuredLocation": false,
+     "hideOnMap": null,
+     "teaserAssetRef": null,
+     "hoursOfOperation": {
+      "_path": "/content/dam/cf/ch/virginia/en/hop/campus-daily-dose-self-service-market",
+      "schedule": [
+       {
+        "id": "ha0p1a2",
+        "name": "Standard",
+        "type": "standard",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su 00:00-00:00"
+         }
+        ]
+       },
+       {
+        "end_date": "2027-01-18",
+        "id": "c12avim",
+        "meal_periods": [
+         {
+          "meal_period": "All Day",
+          "opening_hours": "Mo-Su 00:00-00:00"
+         }
+        ],
+        "name": "12/12 - 01/17",
+        "start_date": "2026-12-12",
+        "type": "special"
+       }
+      ],
+      "__typename": "AEM_HoursOfOperationModel"
+     },
+     "_path": "/content/dam/cf/ch/virginia/en/locations/campus/daily-dose-self-service-market",
+     "__typename": "AEM_LocationModel"
+    },
+    "__typename": "Location"
+   }
+  ]
+ }
+}

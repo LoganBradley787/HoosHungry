@@ -1,0 +1,1076 @@
+{
+ "data": {
+  "getLocationRecipes": {
+   "locationRecipesMap": {
+    "skus": [
+     "218020_ApricotCardamomScone-5287667",
+     "218020_BlackandWhiteCupcake-5287673",
+     "218020_AvocadoToast-4104975",
+     "218020_BaconEggCheese-4103916"
+    ],
+    "stationSkuMap": [
+     {
+      "id": 288582,
+      "skus": [
+       "218020_ApricotCardamomScone-5287667",
+       "218020_BlackandWhiteCupcake-5287673"
+      ],
+      "__typename": "Commerce_StationSkuMap"
+     },
+     {
+      "id": 288579,
+      "skus": [
+       "218020_AvocadoToast-4104975",
+       "218020_BaconEggCheese-4103916"
+      ],
+      "__typename": "Commerce_StationSkuMap"
+     }
+    ],
+    "dateSkuMap": [
+     {
+      "date": "2027-01-26",
+      "stations": [
+       {
+        "id": 288582,
+        "skus": {
+         "simple": [
+          "218020_ApricotCardamomScone-5287667",
+          "218020_BlackandWhiteCupcake-5287673"
+         ],
+         "configurable": [],
+         "__typename": "Commerce_StationProducts"
+        },
+        "__typename": "Commerce_LocationStationSkuMap"
+       },
+       {
+        "id": 288579,
+        "skus": {
+         "simple": [
+          "218020_AvocadoToast-4104975",
+          "218020_BaconEggCheese-4103916"
+         ],
+         "configurable": [],
+         "__typename": "Commerce_StationProducts"
+        },
+        "__typename": "Commerce_LocationStationSkuMap"
+       }
+      ],
+      "__typename": "Commerce_DateSkuMap"
+     }
+    ],
+    "__typename": "Commerce_LocationRecipesData"
+   },
+   "products": {
+    "items": [
+     {
+      "id": "MjE4MDIwX0JhY29uRWdnQ2hlZXNlLTQxMDM5MTYAY2hfdmlyZ2luaWFfZW4ANTVjMTg2YjYtYTY5NC00OWRlLWE1OTMtNDI3ZjJjNjc5ODIxAGNoX3ZpcmdpbmlhAGNoX3Zpcmdpbmlh",
+      "name": "Bacon, Egg & Cheese ",
+      "sku": "218020_BaconEggCheese-4103916",
+      "images": [],
+      "attributes": [
+       {
+        "name": "allergen_statement",
+        "value": "Contains: ",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "allergens_intolerances",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "allergens_intolerances_unknown",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "attribute_set_name",
+        "value": "Recipe",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calcium",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories_from_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "cholesterol",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "dietary_fiber",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "includes_added_sugars",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "ingredient_item",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "iron",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_bulk",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_featured",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_digital_signage",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_web_menu",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_integrated",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_mto",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_prima_imported",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "marketing_description",
+        "value": "Crispy bacon, fried egg, your choice of cheese on your choice of bagel ",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "master_recipe_category_description",
+        "value": "4468",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "minimized",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "payment_methods",
+        "value": "{\"converge_cctoken\":{\"method_code\":\"converge_cctoken\",\"method_title\":\"Credit Card \\/ Mobile Wallet\",\"method_status\":1,\"method_sort_order\":\"2\"}}",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "position_in_menu",
+        "value": "2999",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "protein",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_additional_data",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_attributes",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_id",
+        "value": "CCBEC1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_ingredients",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_source_type",
+        "value": "Local",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "saturated_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_salable",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_visible",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_fraction",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_size",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_unit",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sodium",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "start_showing_on",
+        "value": "2026-07-31 00:00:00",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "status",
+        "value": "1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sugars",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "taxable",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_carbohydrates",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "trans_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "visibility",
+        "value": "4",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_a",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_c",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       }
+      ],
+      "price": {
+       "final": {
+        "amount": {
+         "currency": "USD",
+         "value": 0,
+         "__typename": "Catalog_ProductViewMoney"
+        },
+        "__typename": "Catalog_Price"
+       },
+       "__typename": "Catalog_ProductViewPrice"
+      },
+      "__typename": "Catalog_SimpleProductView"
+     },
+     {
+      "id": "MjE4MDIwX0F2b2NhZG9Ub2FzdC00MTA0OTc1AGNoX3ZpcmdpbmlhX2VuADU1YzE4NmI2LWE2OTQtNDlkZS1hNTkzLTQyN2YyYzY3OTgyMQBjaF92aXJnaW5pYQBjaF92aXJnaW5pYQ",
+      "name": "Avocado Toast ",
+      "sku": "218020_AvocadoToast-4104975",
+      "images": [],
+      "attributes": [
+       {
+        "name": "allergen_statement",
+        "value": "Contains: ",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "allergens_intolerances",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "allergens_intolerances_unknown",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "attribute_set_name",
+        "value": "Recipe",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calcium",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories_from_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "cholesterol",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "dietary_fiber",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "includes_added_sugars",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "ingredient_item",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "iron",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_bulk",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_featured",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_digital_signage",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_web_menu",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_integrated",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_mto",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_prima_imported",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "marketing_description",
+        "value": "Everything Bagel with melted Provolone, Guacamole and Diced Tomatoes",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "master_recipe_category_description",
+        "value": "4468",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "minimized",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "payment_methods",
+        "value": "{\"converge_cctoken\":{\"method_code\":\"converge_cctoken\",\"method_title\":\"Credit Card \\/ Mobile Wallet\",\"method_status\":1,\"method_sort_order\":\"2\"}}",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "position_in_menu",
+        "value": "2999",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "protein",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_additional_data",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_attributes",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_id",
+        "value": "CCAT1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_ingredients",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_source_type",
+        "value": "Local",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "saturated_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_salable",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_visible",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_fraction",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_size",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_unit",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sodium",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "start_selling_on",
+        "value": "2026-07-31 00:00:00",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "start_showing_on",
+        "value": "2026-07-31 00:00:00",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "status",
+        "value": "1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sugars",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "taxable",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_carbohydrates",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "trans_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "visibility",
+        "value": "4",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_a",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_c",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       }
+      ],
+      "price": {
+       "final": {
+        "amount": {
+         "currency": "USD",
+         "value": 0,
+         "__typename": "Catalog_ProductViewMoney"
+        },
+        "__typename": "Catalog_Price"
+       },
+       "__typename": "Catalog_ProductViewPrice"
+      },
+      "__typename": "Catalog_SimpleProductView"
+     },
+     {
+      "id": "MjE4MDIwX0Fwcmljb3RDYXJkYW1vbVNjb25lLTUyODc2NjcAY2hfdmlyZ2luaWFfZW4ANTVjMTg2YjYtYTY5NC00OWRlLWE1OTMtNDI3ZjJjNjc5ODIxAGNoX3ZpcmdpbmlhAGNoX3Zpcmdpbmlh",
+      "name": "Apricot Cardamom Scone",
+      "sku": "218020_ApricotCardamomScone-5287667",
+      "images": [],
+      "attributes": [
+       {
+        "name": "allergen_statement",
+        "value": "Contains: ",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "allergens_intolerances",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "allergens_intolerances_unknown",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "attribute_set_name",
+        "value": "Recipe",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calcium",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories_from_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "cholesterol",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "dietary_fiber",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "includes_added_sugars",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "ingredient_item",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "iron",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_bulk",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_featured",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_digital_signage",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_web_menu",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_integrated",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_mto",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_prima_imported",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "master_recipe_category_description",
+        "value": "4450",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "minimized",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "payment_methods",
+        "value": "{\"converge_cctoken\":{\"method_code\":\"converge_cctoken\",\"method_title\":\"Credit Card \\/ Mobile Wallet\",\"method_status\":1,\"method_sort_order\":\"2\"}}",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "position_in_menu",
+        "value": "2999",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "protein",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_additional_data",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_attributes",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_id",
+        "value": "CCACS1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_ingredients",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_source_type",
+        "value": "Local",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "saturated_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_salable",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_visible",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_fraction",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_size",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_unit",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sodium",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "status",
+        "value": "1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sugars",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "taxable",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_carbohydrates",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "trans_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "visibility",
+        "value": "4",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_a",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_c",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       }
+      ],
+      "price": {
+       "final": {
+        "amount": {
+         "currency": "USD",
+         "value": 0,
+         "__typename": "Catalog_ProductViewMoney"
+        },
+        "__typename": "Catalog_Price"
+       },
+       "__typename": "Catalog_ProductViewPrice"
+      },
+      "__typename": "Catalog_SimpleProductView"
+     },
+     {
+      "id": "MjE4MDIwX0JsYWNrYW5kV2hpdGVDdXBjYWtlLTUyODc2NzMAY2hfdmlyZ2luaWFfZW4ANTVjMTg2YjYtYTY5NC00OWRlLWE1OTMtNDI3ZjJjNjc5ODIxAGNoX3ZpcmdpbmlhAGNoX3Zpcmdpbmlh",
+      "name": "Black and White Cupcake",
+      "sku": "218020_BlackandWhiteCupcake-5287673",
+      "images": [],
+      "attributes": [
+       {
+        "name": "allergen_statement",
+        "value": "Contains: ",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "allergens_intolerances",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "allergens_intolerances_unknown",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "attribute_set_name",
+        "value": "Recipe",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calcium",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories_from_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "cholesterol",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "dietary_fiber",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "includes_added_sugars",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "ingredient_item",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "iron",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_bulk",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_featured",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_digital_signage",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_web_menu",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_integrated",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_mto",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_prima_imported",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "master_recipe_category_description",
+        "value": "4450",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "minimized",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "payment_methods",
+        "value": "{\"converge_cctoken\":{\"method_code\":\"converge_cctoken\",\"method_title\":\"Credit Card \\/ Mobile Wallet\",\"method_status\":1,\"method_sort_order\":\"2\"}}",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "position_in_menu",
+        "value": "2999",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "protein",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_additional_data",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_attributes",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_id",
+        "value": "CCBWC1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_ingredients",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_source_type",
+        "value": "Local",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "saturated_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_salable",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_visible",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_fraction",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_size",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_unit",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sodium",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "status",
+        "value": "1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sugars",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "taxable",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_carbohydrates",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "trans_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "visibility",
+        "value": "4",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_a",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_c",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       }
+      ],
+      "price": {
+       "final": {
+        "amount": {
+         "currency": "USD",
+         "value": 0,
+         "__typename": "Catalog_ProductViewMoney"
+        },
+        "__typename": "Catalog_Price"
+       },
+       "__typename": "Catalog_ProductViewPrice"
+      },
+      "__typename": "Catalog_SimpleProductView"
+     }
+    ],
+    "__typename": "LocationRecipesProducts"
+   },
+   "__typename": "LocationRecipes"
+  }
+ }
+}

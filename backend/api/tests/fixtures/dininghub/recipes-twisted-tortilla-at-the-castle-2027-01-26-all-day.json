@@ -1,0 +1,1241 @@
+{
+ "data": {
+  "getLocationRecipes": {
+   "locationRecipesMap": {
+    "skus": [
+     "291076_AdoboBeef-4692968",
+     "291076_AdoboChicken-4692962",
+     "291076_CornSalsa-5120849",
+     "291076_FajitaVeggies-5120861"
+    ],
+    "stationSkuMap": [
+     {
+      "id": 293402,
+      "skus": [
+       "291076_AdoboBeef-4692968",
+       "291076_AdoboChicken-4692962"
+      ],
+      "__typename": "Commerce_StationSkuMap"
+     },
+     {
+      "id": 293408,
+      "skus": [
+       "291076_CornSalsa-5120849",
+       "291076_FajitaVeggies-5120861"
+      ],
+      "__typename": "Commerce_StationSkuMap"
+     }
+    ],
+    "dateSkuMap": [
+     {
+      "date": "2027-01-26",
+      "stations": [
+       {
+        "id": 293402,
+        "skus": {
+         "simple": [
+          "291076_AdoboBeef-4692968",
+          "291076_AdoboChicken-4692962"
+         ],
+         "configurable": [],
+         "__typename": "Commerce_StationProducts"
+        },
+        "__typename": "Commerce_LocationStationSkuMap"
+       },
+       {
+        "id": 293408,
+        "skus": {
+         "simple": [
+          "291076_CornSalsa-5120849",
+          "291076_FajitaVeggies-5120861"
+         ],
+         "configurable": [],
+         "__typename": "Commerce_StationProducts"
+        },
+        "__typename": "Commerce_LocationStationSkuMap"
+       }
+      ],
+      "__typename": "Commerce_DateSkuMap"
+     }
+    ],
+    "__typename": "Commerce_LocationRecipesData"
+   },
+   "products": {
+    "items": [
+     {
+      "id": "MjkxMDc2X0Fkb2JvQ2hpY2tlbi00NjkyOTYyAGNoX3ZpcmdpbmlhX2VuADU1YzE4NmI2LWE2OTQtNDlkZS1hNTkzLTQyN2YyYzY3OTgyMQBjaF92aXJnaW5pYQBjaF92aXJnaW5pYQ",
+      "name": "Adobo Chicken ",
+      "sku": "291076_AdoboChicken-4692962",
+      "images": [],
+      "attributes": [
+       {
+        "name": "allergen_statement",
+        "value": "Contains: ",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "allergens_intolerances",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "attribute_set_name",
+        "value": "Recipe",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calcium",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories",
+        "value": "260.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories_from_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "cholesterol",
+        "value": "105.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "concept",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "convenience",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "cost",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "dietary_fiber",
+        "value": "0.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "ethnicity_regional",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "includes_added_sugars",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "ingredient_item",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "iron",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_bulk",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_featured",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_digital_signage",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_web_menu",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_integrated",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_mto",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_prima_imported",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "marketing_description",
+        "value": "Halal chicken marinated with chipotle peppers in adobo.",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "marketing_name",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "master_recipe_category_description",
+        "value": "4453",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "minimized",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "payment_methods",
+        "value": "{\"converge_cctoken\":{\"method_code\":\"converge_cctoken\",\"method_title\":\"Credit Card \\/ Mobile Wallet\",\"method_status\":1,\"method_sort_order\":\"2\"}}",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "pos_id",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "position_in_menu",
+        "value": "2999",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "promotions_themes",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "protein",
+        "value": "23.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "protein_category",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_attributes",
+        "value": "133",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_category",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_cost",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_id",
+        "value": "LTTAC1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_ingredients",
+        "value": "Halal boneless skinless chicken thighs; blended chipotle peppers in adobo; canola oil; garlic powder; oregano; chili powder; salt; cumin; black pepper.",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_master_system",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_source_type",
+        "value": "Local",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "saturated_fat",
+        "value": "4.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_salable",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_visible",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "seasonality",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_combined",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_fraction",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_size",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_unit",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sodium",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "start_selling_on",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "start_showing_on",
+        "value": "2026-09-07 00:00:00",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "status",
+        "value": "1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "stop_selling_on",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "stop_showing_on",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sugars",
+        "value": "0.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "tax_rate_override",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "taxable",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_carbohydrates",
+        "value": "2.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_fat",
+        "value": "18.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "trans_fat",
+        "value": "0.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "visibility",
+        "value": "4",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_a",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_c",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       }
+      ],
+      "price": {
+       "final": {
+        "amount": {
+         "currency": "USD",
+         "value": 0,
+         "__typename": "Catalog_ProductViewMoney"
+        },
+        "__typename": "Catalog_Price"
+       },
+       "__typename": "Catalog_ProductViewPrice"
+      },
+      "__typename": "Catalog_SimpleProductView"
+     },
+     {
+      "id": "MjkxMDc2X0Fkb2JvQmVlZi00NjkyOTY4AGNoX3ZpcmdpbmlhX2VuADU1YzE4NmI2LWE2OTQtNDlkZS1hNTkzLTQyN2YyYzY3OTgyMQBjaF92aXJnaW5pYQBjaF92aXJnaW5pYQ",
+      "name": "Adobo Beef",
+      "sku": "291076_AdoboBeef-4692968",
+      "images": [],
+      "attributes": [
+       {
+        "name": "allergen_statement",
+        "value": "Contains: ",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "allergens_intolerances",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "attribute_set_name",
+        "value": "Recipe",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calcium",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories",
+        "value": "330.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories_from_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "cholesterol",
+        "value": "80.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "concept",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "convenience",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "cost",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "dietary_fiber",
+        "value": "0.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "ethnicity_regional",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "includes_added_sugars",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "ingredient_item",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "iron",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_bulk",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_featured",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_digital_signage",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_web_menu",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_integrated",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_mto",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_prima_imported",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "marketing_description",
+        "value": "Flavorful halal beef marinated in chipotle peppers in adobo.",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "marketing_name",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "master_recipe_category_description",
+        "value": "4453",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "minimized",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "news_to_date",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "payment_methods",
+        "value": "{\"converge_cctoken\":{\"method_code\":\"converge_cctoken\",\"method_title\":\"Credit Card \\/ Mobile Wallet\",\"method_status\":1,\"method_sort_order\":\"2\"}}",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "pos_id",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "position_in_menu",
+        "value": "2999",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "promotions_themes",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "protein",
+        "value": "20.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "protein_category",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_attributes",
+        "value": "133",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_category",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_cost",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_id",
+        "value": "LTTAB1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_ingredients",
+        "value": "Halal 73/27 ground beef; Classic taco seasoning; water.",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_master_system",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_source_type",
+        "value": "Local",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "saturated_fat",
+        "value": "10.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_salable",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_visible",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "seasonality",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_combined",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_fraction",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_size",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_unit",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sodium",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "start_selling_on",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "start_showing_on",
+        "value": "2026-09-07 00:00:00",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "status",
+        "value": "1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "stop_selling_on",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "stop_showing_on",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sugars",
+        "value": "0.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "tax_rate_override",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "taxable",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_carbohydrates",
+        "value": "2.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_fat",
+        "value": "27.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "trans_fat",
+        "value": "0.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "visibility",
+        "value": "4",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_a",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_c",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       }
+      ],
+      "price": {
+       "final": {
+        "amount": {
+         "currency": "USD",
+         "value": 0,
+         "__typename": "Catalog_ProductViewMoney"
+        },
+        "__typename": "Catalog_Price"
+       },
+       "__typename": "Catalog_ProductViewPrice"
+      },
+      "__typename": "Catalog_SimpleProductView"
+     },
+     {
+      "id": "MjkxMDc2X0Nvcm5TYWxzYS01MTIwODQ5AGNoX3ZpcmdpbmlhX2VuADU1YzE4NmI2LWE2OTQtNDlkZS1hNTkzLTQyN2YyYzY3OTgyMQBjaF92aXJnaW5pYQBjaF92aXJnaW5pYQ",
+      "name": "Corn Salsa",
+      "sku": "291076_CornSalsa-5120849",
+      "images": [],
+      "attributes": [
+       {
+        "name": "allergen_statement",
+        "value": "Contains: ",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "allergens_intolerances",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "allergens_intolerances_unknown",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "attribute_set_name",
+        "value": "Recipe",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calcium",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories",
+        "value": "90.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories_from_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "cholesterol",
+        "value": "0.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "dietary_fiber",
+        "value": "2.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "includes_added_sugars",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "ingredient_item",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "iron",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_bulk",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_featured",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_digital_signage",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_web_menu",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_integrated",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_mto",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_prima_imported",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "master_recipe_category_description",
+        "value": "4450",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "minimized",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "payment_methods",
+        "value": "{\"converge_cctoken\":{\"method_code\":\"converge_cctoken\",\"method_title\":\"Credit Card \\/ Mobile Wallet\",\"method_status\":1,\"method_sort_order\":\"2\"}}",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "position_in_menu",
+        "value": "2999",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "protein",
+        "value": "3.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_additional_data",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_attributes",
+        "value": "96",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_id",
+        "value": "LTTCS1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_ingredients",
+        "value": "Whole-kernel sweet corn; poblano pepper; red onion; cilantro; jalapeño; lime juice; lemon juice; salt.",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_source_type",
+        "value": "Local",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "saturated_fat",
+        "value": "0.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_salable",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_visible",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_fraction",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_size",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_unit",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sodium",
+        "value": "200.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "start_showing_on",
+        "value": "2026-09-07 00:00:00",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "status",
+        "value": "1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sugars",
+        "value": "5.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "taxable",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_carbohydrates",
+        "value": "20.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_fat",
+        "value": "1.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "trans_fat",
+        "value": "0.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "visibility",
+        "value": "4",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_a",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_c",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       }
+      ],
+      "price": {
+       "final": {
+        "amount": {
+         "currency": "USD",
+         "value": 0,
+         "__typename": "Catalog_ProductViewMoney"
+        },
+        "__typename": "Catalog_Price"
+       },
+       "__typename": "Catalog_ProductViewPrice"
+      },
+      "__typename": "Catalog_SimpleProductView"
+     },
+     {
+      "id": "MjkxMDc2X0Zhaml0YVZlZ2dpZXMtNTEyMDg2MQBjaF92aXJnaW5pYV9lbgA1NWMxODZiNi1hNjk0LTQ5ZGUtYTU5My00MjdmMmM2Nzk4MjEAY2hfdmlyZ2luaWEAY2hfdmlyZ2luaWE",
+      "name": "Fajita Veggies",
+      "sku": "291076_FajitaVeggies-5120861",
+      "images": [],
+      "attributes": [
+       {
+        "name": "allergen_statement",
+        "value": "Contains: ",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "allergens_intolerances",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "allergens_intolerances_unknown",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "attribute_set_name",
+        "value": "Recipe",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calcium",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories",
+        "value": "20.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "calories_from_fat",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "cholesterol",
+        "value": "0.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "dietary_fiber",
+        "value": "1.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "includes_added_sugars",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "ingredient_item",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "iron",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_bulk",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_featured",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_digital_signage",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_hide_from_web_menu",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_integrated",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_mto",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "is_prima_imported",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "marketing_description",
+        "value": "Peppers and onions seasoned with oregano.",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "master_recipe_category_description",
+        "value": "4450",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "minimized",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "payment_methods",
+        "value": "{\"converge_cctoken\":{\"method_code\":\"converge_cctoken\",\"method_title\":\"Credit Card \\/ Mobile Wallet\",\"method_status\":1,\"method_sort_order\":\"2\"}}",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "position_in_menu",
+        "value": "2999",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "protein",
+        "value": "1.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_additional_data",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_attributes",
+        "value": "96",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_id",
+        "value": "LTTFV1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_ingredients",
+        "value": "Bell peppers (50%); onions (50%); oregano.",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "recipe_source_type",
+        "value": "Local",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "saturated_fat",
+        "value": "0.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_salable",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "scheduled_visible",
+        "value": "0",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_fraction",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_size",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "serving_unit",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sodium",
+        "value": "5.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "start_showing_on",
+        "value": "2026-09-07 00:00:00",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "status",
+        "value": "1",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "sugars",
+        "value": "2.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "taxable",
+        "value": "no",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_carbohydrates",
+        "value": "5.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "total_fat",
+        "value": "0.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "trans_fat",
+        "value": "0.000000",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "visibility",
+        "value": "4",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_a",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       },
+       {
+        "name": "vitamin_c",
+        "value": "",
+        "__typename": "Catalog_ProductViewAttribute"
+       }
+      ],
+      "price": {
+       "final": {
+        "amount": {
+         "currency": "USD",
+         "value": 0,
+         "__typename": "Catalog_ProductViewMoney"
+        },
+        "__typename": "Catalog_Price"
+       },
+       "__typename": "Catalog_ProductViewPrice"
+      },
+      "__typename": "Catalog_SimpleProductView"
+     }
+    ],
+    "__typename": "LocationRecipesProducts"
+   },
+   "__typename": "LocationRecipes"
+  }
+ }
+}

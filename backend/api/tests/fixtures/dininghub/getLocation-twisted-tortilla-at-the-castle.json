@@ -1,0 +1,236 @@
+{
+ "data": {
+  "getLocation": {
+   "commerceAttributes": {
+    "uid": "MjkxMDc2",
+    "url_key": "twisted-tortilla-at-the-castle",
+    "address_line_1": "10 Bonnycastle Drive",
+    "address_line_2": "Lower Level\t",
+    "city_locality": "Charlottesville",
+    "state_province": "VA",
+    "postal_code": "22903",
+    "timezone": "America/New_York",
+    "display_menu_type": 2,
+    "display_in_menu_highlights": null,
+    "display_favorite_recipes": 1,
+    "display_meal_calculator": 1,
+    "display_nutrition_information": 1,
+    "display_nml_oml": 1,
+    "display_minimized_recipes": 3,
+    "display_ingredients": 1,
+    "stations": null,
+    "longitude": "-78.5085",
+    "latitude": "38.0345",
+    "menu_preferences": "172,606,72,612,96,99,133,609,90,78,75,84,6144,6147",
+    "maxMenusDate": "2027-02-01",
+    "is_display_price_on_the_menu": 1,
+    "is_display_price_zero": 0,
+    "is_display_product_images_on_the_menu": 1,
+    "hasActiveMenus": true,
+    "children": [
+     {
+      "id": 293402,
+      "name": "Proteins",
+      "description": null,
+      "image": null,
+      "position": 1,
+      "meal_period_overrides": null,
+      "__typename": "Commerce_CategoryTree"
+     },
+     {
+      "id": 293405,
+      "name": "Starch",
+      "description": null,
+      "image": null,
+      "position": 2,
+      "meal_period_overrides": null,
+      "__typename": "Commerce_CategoryTree"
+     },
+     {
+      "id": 293408,
+      "name": "Toppings & Salsas",
+      "description": null,
+      "image": null,
+      "position": 3,
+      "meal_period_overrides": null,
+      "__typename": "Commerce_CategoryTree"
+     },
+     {
+      "id": 293411,
+      "name": "Tortillas & Chips",
+      "description": null,
+      "image": null,
+      "position": 4,
+      "meal_period_overrides": null,
+      "__typename": "Commerce_CategoryTree"
+     }
+    ],
+    "allergens_intolerances": "39,42,45,48,51,54,57,60,63",
+    "meal_periods": [
+     {
+      "id": 4,
+      "name": "All Day",
+      "position": 180,
+      "__typename": "Commerce_MealPeriod"
+     }
+    ],
+    "__typename": "Commerce_CategoryTree"
+   },
+   "aemAttributes": {
+    "name": "Twisted Tortilla at the Castle",
+    "featuredLocation": false,
+    "teaserAssetRef": null,
+    "mainAssetRef": null,
+    "logoAssetRef": null,
+    "globalPaymentMethods": null,
+    "globalMobileOrderingMethods": null,
+    "additionalMobileOrderingMethods": null,
+    "additionalPaymentMethods": null,
+    "mobileOrderingLink": null,
+    "additionalInfo": {
+     "html": null,
+     "__typename": "AEM_MultiFormatString"
+    },
+    "goodToKnow": [],
+    "wayfindingInstructions": null,
+    "voc": null,
+    "contacts": [
+     {
+      "firstName": "Derrick",
+      "lastName": "Trussell",
+      "email": "trussell-derrick@aramark.com",
+      "jobTitle": "Retail Director",
+      "phone": null,
+      "__typename": "AEM_ContactModel"
+     }
+    ],
+    "description": {
+     "html": "<p>Twisted Tortilla is now at The Castle! This fully halal menu features favorites you know and love, such as flavorful tacos, quesadillas, burrito bowls, and more.</p><ul class=\"unstyled\" style=\"box-sizing: border-box; margin: 0px; list-style: none; padding: 0px;\"><li style=\"box-sizing: border-box; overflow: hidden; padding-top: 0.125em;\"> For full nutritional and allergen information, please contact the on-site manager.</li></ul>",
+     "plaintext": "Twisted Tortilla is now at The Castle! This fully halal menu features favorites you know and love, such as flavorful tacos, quesadillas, burrito bowls, and more.\n\n For full nutritional and allergen information, please contact the on-site manager.\n\n",
+     "__typename": "AEM_MultiFormatString"
+    },
+    "announcement": {
+     "html": null,
+     "__typename": "AEM_MultiFormatString"
+    },
+    "downloadHeading": null,
+    "downloadDescription": null,
+    "downloadAssets": [],
+    "hoursOfOperation": {
+     "_path": "/content/dam/cf/ch/virginia/en/hop/campus-twisted-tortilla-at-the-castle",
+     "schedule": [
+      {
+       "id": "nfyngxu",
+       "name": "Standard",
+       "type": "standard",
+       "meal_periods": [
+        {
+         "meal_period": "Morning Snack",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Breakfast",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Break",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Brunch",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Lunch",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Afternoon Snack",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Limited Dinner",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Dinner",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Evening Snack",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Overnight",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "All Day",
+         "opening_hours": "Mo-Fr 11:00-21:00; Sa off; Su 11:00-21:00"
+        }
+       ]
+      },
+      {
+       "id": "7pwl5px",
+       "name": "12/12 - 12/18",
+       "type": "special",
+       "meal_periods": [
+        {
+         "meal_period": "Breakfast",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Break",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Morning Snack",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Brunch",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Lunch",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Afternoon Snack",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Limited Dinner",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Dinner",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Evening Snack",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "Overnight",
+         "opening_hours": "Sa off"
+        },
+        {
+         "meal_period": "All Day",
+         "opening_hours": "Mo-Th 11:00-21:00; Fr 11:00-16:00; Sa off; Su 11:00-21:00"
+        }
+       ],
+       "start_date": "2026-12-12",
+       "end_date": "2026-12-18"
+      }
+     ],
+     "__typename": "AEM_HoursOfOperationModel"
+    },
+    "mealPricing": null,
+    "_path": "/content/dam/cf/ch/virginia/en/locations/campus/twisted-tortilla-at-the-castle",
+    "__typename": "AEM_LocationModel"
+   },
+   "__typename": "Location"
+  }
+ }
+}

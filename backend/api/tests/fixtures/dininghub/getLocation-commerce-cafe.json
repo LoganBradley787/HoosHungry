@@ -1,0 +1,321 @@
+{
+ "data": {
+  "getLocation": {
+   "commerceAttributes": {
+    "uid": "MjE4MDIw",
+    "url_key": "commerce-cafe",
+    "address_line_1": "111 Breeden Way",
+    "address_line_2": null,
+    "city_locality": "Charlottesville",
+    "state_province": "VA",
+    "postal_code": "22903",
+    "timezone": "America/New_York",
+    "display_menu_type": 2,
+    "display_in_menu_highlights": "96,99,133,609,90,78,75,84,6144,6147,6150",
+    "display_favorite_recipes": 1,
+    "display_meal_calculator": 1,
+    "display_nutrition_information": 1,
+    "display_nml_oml": 1,
+    "display_minimized_recipes": 3,
+    "display_ingredients": 1,
+    "stations": null,
+    "longitude": "-78.50234",
+    "latitude": "38.03237",
+    "menu_preferences": "172,606,72,612,96,99,609,90,78,75,84,6144,6147",
+    "maxMenusDate": "2027-02-01",
+    "is_display_price_on_the_menu": 1,
+    "is_display_price_zero": 0,
+    "is_display_product_images_on_the_menu": 1,
+    "hasActiveMenus": true,
+    "children": [
+     {
+      "id": 288579,
+      "name": "Made to Order Bagels",
+      "description": null,
+      "image": null,
+      "position": 1,
+      "meal_period_overrides": [
+       {
+        "meal_period_id": 10,
+        "name": null,
+        "description": null,
+        "__typename": "Commerce_MealPeriodStationOverrides"
+       },
+       {
+        "meal_period_id": 25,
+        "name": null,
+        "description": null,
+        "__typename": "Commerce_MealPeriodStationOverrides"
+       }
+      ],
+      "__typename": "Commerce_CategoryTree"
+     },
+     {
+      "id": 288582,
+      "name": "Cavalier Bakery",
+      "description": "<p>Baked From Scratch at the Cavalier Bakery!</p>",
+      "image": null,
+      "position": 2,
+      "meal_period_overrides": null,
+      "__typename": "Commerce_CategoryTree"
+     },
+     {
+      "id": 288585,
+      "name": "Soup",
+      "description": null,
+      "image": null,
+      "position": 3,
+      "meal_period_overrides": null,
+      "__typename": "Commerce_CategoryTree"
+     },
+     {
+      "id": 288588,
+      "name": "Fresh Made Salads",
+      "description": "<p>Made Fresh On Grounds Everyday! </p>",
+      "image": null,
+      "position": 4,
+      "meal_period_overrides": null,
+      "__typename": "Commerce_CategoryTree"
+     },
+     {
+      "id": 288591,
+      "name": "Fresh Made Wraps",
+      "description": "<p>Made Fresh on Grounds Everyday!</p>",
+      "image": null,
+      "position": 5,
+      "meal_period_overrides": null,
+      "__typename": "Commerce_CategoryTree"
+     },
+     {
+      "id": 288594,
+      "name": "Open Face Bagel Melts",
+      "description": "<p>Bagels locally-sourced from \"The Bagel &amp; I\" in Lynchburg, Virginia!</p>",
+      "image": null,
+      "position": 6,
+      "meal_period_overrides": null,
+      "__typename": "Commerce_CategoryTree"
+     },
+     {
+      "id": 288597,
+      "name": "Fresh Made Quesadillas",
+      "description": "<p>Served with Salsa, Sour Cream &amp; Tortilla Chips</p>",
+      "image": null,
+      "position": 7,
+      "meal_period_overrides": null,
+      "__typename": "Commerce_CategoryTree"
+     },
+     {
+      "id": 292997,
+      "name": "Soups & Salads",
+      "description": null,
+      "image": null,
+      "position": 8,
+      "meal_period_overrides": null,
+      "__typename": "Commerce_CategoryTree"
+     },
+     {
+      "id": 293000,
+      "name": "Sandwiches",
+      "description": null,
+      "image": null,
+      "position": 9,
+      "meal_period_overrides": null,
+      "__typename": "Commerce_CategoryTree"
+     },
+     {
+      "id": 293930,
+      "name": "Made to Order Bagels",
+      "description": null,
+      "image": null,
+      "position": 10,
+      "meal_period_overrides": null,
+      "__typename": "Commerce_CategoryTree"
+     }
+    ],
+    "allergens_intolerances": "39,42,45,48,51,54,57,60,63",
+    "meal_periods": [
+     {
+      "id": 4,
+      "name": "All Day",
+      "position": 180,
+      "__typename": "Commerce_MealPeriod"
+     }
+    ],
+    "__typename": "Commerce_CategoryTree"
+   },
+   "aemAttributes": {
+    "name": "Commerce Cafe",
+    "featuredLocation": null,
+    "teaserAssetRef": null,
+    "mainAssetRef": null,
+    "logoAssetRef": null,
+    "globalPaymentMethods": null,
+    "globalMobileOrderingMethods": [
+     "grubhub"
+    ],
+    "additionalMobileOrderingMethods": null,
+    "additionalPaymentMethods": null,
+    "mobileOrderingLink": null,
+    "additionalInfo": {
+     "html": null,
+     "__typename": "AEM_MultiFormatString"
+    },
+    "goodToKnow": [],
+    "wayfindingInstructions": null,
+    "voc": null,
+    "contacts": [
+     {
+      "firstName": "Kristin",
+      "lastName": "Saul",
+      "email": "saul-kristin@aramark.com",
+      "jobTitle": "Location Manager",
+      "phone": null,
+      "__typename": "AEM_ContactModel"
+     },
+     {
+      "firstName": "Derrick",
+      "lastName": "Trussell",
+      "email": "trussell-derrick@aramark.com",
+      "jobTitle": "Retail Food Service Director",
+      "phone": null,
+      "__typename": "AEM_ContactModel"
+     },
+     {
+      "firstName": "UVA",
+      "lastName": "Dine",
+      "email": "dining@virginia.edu",
+      "jobTitle": null,
+      "phone": "434-982-5140",
+      "__typename": "AEM_ContactModel"
+     }
+    ],
+    "description": {
+     "html": "<p>Commerce Café is open Monday-Friday 8am-2pm for anyone to visit and grab a bite to eat. The café features a variety of delicious breakfast sandwiches and bagel melts supplied with bagels from our local partner, The Bagel and I! It also features grab-and-go items including wraps, salads, and sandwiches, all prepared in-house daily as a part of our Wahoo Fresh Program!</p><p>Outside of regular hours, Commerce Café operates as a <strong>24-hour self-checkout location</strong> accessible via ID card for <strong>Commerce School faculty, staff, and students</strong>. This allows authorized individuals to scan their ID to enter and select from a range of grab-and-go meals, snacks, and beverages at their convenience.</p><ul class=\"unstyled\" style=\"box-sizing: border-box; margin: 0px; list-style: none; padding: 0px;\"><li style=\"box-sizing: border-box; overflow: hidden; padding-top: 0.125em;\"> For full nutritional and allergen information, please contact the on-site manager.</li></ul>",
+     "plaintext": "Commerce Café is open Monday-Friday 8am-2pm for anyone to visit and grab a bite to eat. The café features a variety of delicious breakfast sandwiches and bagel melts supplied with bagels from our local partner, The Bagel and I! It also features grab-and-go items including wraps, salads, and sandwiches, all prepared in-house daily as a part of our Wahoo Fresh Program!\n\nOutside of regular hours, Commerce Café operates as a 24-hour self-checkout location accessible via ID card for Commerce School faculty, staff, and students. This allows authorized individuals to scan their ID to enter and select from a range of grab-and-go meals, snacks, and beverages at their convenience.\n\n For full nutritional and allergen information, please contact the on-site manager.\n\n",
+     "__typename": "AEM_MultiFormatString"
+    },
+    "announcement": {
+     "html": null,
+     "__typename": "AEM_MultiFormatString"
+    },
+    "downloadHeading": null,
+    "downloadDescription": null,
+    "downloadAssets": [],
+    "hoursOfOperation": {
+     "_path": "/content/dam/cf/ch/virginia/en/hop/campus-commerce-cafe",
+     "schedule": [
+      {
+       "id": "5lswvrj",
+       "meal_periods": [
+        {
+         "meal_period": "Morning Snack",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Breakfast",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Break",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Brunch",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Lunch",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Afternoon Snack",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Limited Dinner",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Dinner",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Evening Snack",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Overnight",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "All Day",
+         "opening_hours": "Mo-Fr 08:00-14:00; Sa off; Sa 08:00-14:00; Su off; Su 08:00-14:00"
+        }
+       ],
+       "name": "Standard",
+       "type": "standard"
+      },
+      {
+       "id": "orp4az8",
+       "name": "12/12 - 12/18",
+       "type": "special",
+       "meal_periods": [
+        {
+         "meal_period": "Breakfast",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Break",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Morning Snack",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Brunch",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Lunch",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Afternoon Snack",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Limited Dinner",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Dinner",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Evening Snack",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "Overnight",
+         "opening_hours": "Sa-Su off"
+        },
+        {
+         "meal_period": "All Day",
+         "opening_hours": "Mo-Fr 08:00-14:00; Sa-Su off"
+        }
+       ],
+       "start_date": "2026-12-12",
+       "end_date": "2026-12-18"
+      }
+     ],
+     "__typename": "AEM_HoursOfOperationModel"
+    },
+    "mealPricing": null,
+    "_path": "/content/dam/cf/ch/virginia/en/locations/campus/commerce-cafe",
+    "__typename": "AEM_LocationModel"
+   },
+   "__typename": "Location"
+  }
+ }
+}
