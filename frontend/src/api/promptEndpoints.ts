@@ -78,7 +78,10 @@ function inferMealType(): string {
 
 export const promptAPI = {
   sendMessage: async (request: ChatRequest): Promise<ChatResponse> => {
-    const response = await apiClient.post("/prompt/chat/", request);
+    // A reply takes around ten seconds, longer than the client's default timeout.
+    const response = await apiClient.post("/prompt/chat/", request, {
+      timeout: 60000,
+    });
     const data = response.data as ChatResponse;
     // Defensively parse in case the backend returned raw JSON as the message
     const { message, suggestions } = tryExtractFromJson(data.message, data.suggestions);
