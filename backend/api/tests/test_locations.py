@@ -3,6 +3,7 @@
 They run against trimmed copies of real answers from the site, stored in
 ``fixtures/dininghub``. No test touches the network.
 """
+import copy
 import json
 from datetime import date, time
 from decimal import Decimal
@@ -16,7 +17,7 @@ from django.test import SimpleTestCase, TestCase
 
 from api import scrapers
 from api.hours import hours_for_day, parse_opening_hours
-from api.importers import UNKNOWN_ALLERGENS, load_hall_day, load_location_hours, parse_menu
+from api.importers import UNKNOWN_ALLERGENS, load_hall_day, load_location_hours, parse_menu, site_has_menu
 from api.models import Day, DiningHall, MenuItem, NutritionInfo, Period, Station
 
 FIXTURES = Path(__file__).parent / "fixtures" / "dininghub"
@@ -322,9 +323,11 @@ class AllLocationsCommandTests(TestCase):
         self.assertIn("commerce-cafe 2027-01-26: open 08:00-14:00", output)
         calls = self.client_used.calls
         self.assertEqual(calls.count(("getLocations",)), 1)
-        # Only the locations that publish a menu are asked for their details.
-        asked = {call[1] for call in calls if call[0] == "getLocation"}
-        self.assertEqual(asked, {e["url_key"] for e in scrapers.LOCATIONS if e["has_menu"]})
+        # Every location is asked for its details, to check for a menu.
+        asked = [call[1] for call in calls if call[0] == "getLocation"]
+        self.assertEqual(sorted(asked), sorted(e["url_key"] for e in scrapers.LOCATIONS))
+        # Only the ones whose answer lists meal periods are asked for menus.
+        self.assertEqual({call[1] for call in calls if call[0] == "getLocationRecipes"}, MENU_FIXTURES)
 
     def test_all_locations_twice_changes_nothing(self):
         self.run_command("--all-locations", "--date", "2027-01-26")
@@ -367,3 +370,179 @@ class AllLocationsCommandTests(TestCase):
         self.assertEqual(Day.objects.count(), 36)  # its hours still came from the list
         self.assertEqual(MenuItem.objects.filter(station__period__day__dining_hall__name=TORTILLA).count(), 4)
         self.assertEqual(MenuItem.objects.filter(station__period__day__dining_hall__name=COMMERCE).count(), 0)
+
+
+NEW_SPOT = "the-new-spot"
+
+
+def with_menu_like_commerce(url_key, name=None):
+    """A getLocation answer for ``url_key`` that lists Commerce Cafe's "All Day" menu."""
+    answer = copy.deepcopy(location(COMMERCE))
+    answer["commerceAttributes"]["url_key"] = url_key
+    if name:
+        answer["aemAttributes"]["name"] = name
+        answer["aemAttributes"]["description"] = {"html": "<p>Fresh.</p>", "plaintext": "Fresh."}
+        answer["commerceAttributes"].update({"address_line_1": "1 New Road", "address_line_2": None})
+    return answer
+
+
+def without_active_menus(key):
+    answer = copy.deepcopy(location(key))
+    answer["commerceAttributes"]["hasActiveMenus"] = False
+    return answer
+
+
+class SiteChangesClient(FakeSiteClient):
+    """FakeSiteClient with the site changed: other details, added or removed locations."""
+
+    details = {}   # url key -> getLocation answer
+    added = {}     # url key -> getLocations entry
+    removed = ()   # url keys no longer listed
+
+    def get_locations(self):
+        found = super().get_locations()
+        for key in self.removed:
+            found.pop(key, None)
+        found.update(copy.deepcopy(self.added))
+        return found
+
+    def get_location(self, key):
+        if key in self.details and key not in self.broken:
+            self.request_count += 1
+            self.calls.append(("getLocation", key))
+            return copy.deepcopy(self.details[key])
+        return super().get_location(key)
+
+    def get_location_recipes(self, key, day, meal_period_id):
+        if key in self.details and day == TERM_DAY:
+            self.request_count += 1
+            self.calls.append(("getLocationRecipes", key))
+            return all_day_menu(COMMERCE)
+        return super().get_location_recipes(key, day, meal_period_id)
+
+
+def site(**changes):
+    return type("ChangedSite", (SiteChangesClient,), changes)
+
+
+class SiteHasMenuTests(SimpleTestCase):
+    def test_meal_periods_and_active_menus(self):
+        self.assertTrue(site_has_menu(location(COMMERCE)))
+
+    def test_meal_periods_without_active_menus(self):
+        # Seen on the site between terms: periods listed, no menus published.
+        self.assertFalse(site_has_menu(without_active_menus(COMMERCE)))
+
+    def test_active_menus_flag_missing(self):
+        answer = location(COMMERCE)
+        del answer["commerceAttributes"]["hasActiveMenus"]
+        self.assertTrue(site_has_menu(answer))
+
+    def test_no_meal_periods(self):
+        self.assertFalse(site_has_menu(listing()[DEN]))
+        self.assertFalse(site_has_menu({}))
+        self.assertFalse(site_has_menu(None))
+
+
+class MenuDetectionCommandTests(AllLocationsCommandTests.__base__):
+    run_command = AllLocationsCommandTests.run_command
+
+    def has_menu(self, key):
+        return DiningHall.objects.get(name=key).has_menu
+
+    def den_items(self):
+        return MenuItem.objects.filter(station__period__day__dining_hall__name=DEN).count()
+
+    def test_location_that_gains_a_menu(self):
+        self.run_command("--all-locations", "--date", "2027-01-26")
+        self.assertFalse(self.has_menu(DEN))
+        output = self.run_command("--all-locations", "--date", "2027-01-26",
+                                  client=site(details={DEN: with_menu_like_commerce(DEN)}))
+        self.assertTrue(self.has_menu(DEN))
+        self.assertEqual(self.den_items(), 4)
+        self.assertIn("Gained a menu since the last load: the-den\n", output)
+        self.assertIn("Lost its menu since the last load: none\n", output)
+        differs = next(line for line in output.splitlines() if line.startswith("Different from the registry"))
+        self.assertIn("the-den (menu)", differs)
+        # Registry values that are human decisions stay.
+        hall = DiningHall.objects.get(name=DEN)
+        self.assertEqual((hall.kind, hall.display_name, len(hall.menu_links)), ("brand", "The Den", 2))
+
+    def test_location_that_loses_its_menu(self):
+        self.run_command("--all-locations", "--date", "2027-01-26")
+        self.assertTrue(self.has_menu(COMMERCE))
+        output = self.run_command("--all-locations", "--date", "2027-01-26",
+                                  client=site(details={COMMERCE: without_active_menus(COMMERCE)}))
+        self.assertFalse(self.has_menu(COMMERCE))
+        self.assertIn("Lost its menu since the last load: commerce-cafe\n", output)
+        self.assertIn("commerce-cafe 2027-01-26: open 08:00-14:00 (hours only)", output)
+        self.assertNotIn(("getLocationRecipes", COMMERCE), self.client_used.calls)
+
+    def test_failed_check_keeps_the_stored_value(self):
+        self.run_command("--all-locations", "--date", "2027-01-26",
+                         client=site(details={DEN: with_menu_like_commerce(DEN)}))
+        self.assertTrue(self.has_menu(DEN))
+        with self.assertRaises(CommandError):
+            self.run_command("--all-locations", "--date", "2027-01-27",
+                             client=site(details={DEN: with_menu_like_commerce(DEN)}, broken=(DEN,)))
+        self.assertIn("the-den: could not check for a menu", self.errors)
+        self.assertTrue(self.has_menu(DEN))
+        self.assertTrue(Day.objects.filter(dining_hall__name=DEN, date=date(2027, 1, 27)).exists())
+        self.assertIn("Lost its menu since the last load: none\n", self.output)
+
+    def test_failed_check_of_an_unstored_location_uses_the_registry(self):
+        with self.assertRaises(CommandError):
+            self.run_command("--all-locations", "--date", "2027-01-26", client=site(broken=(DEN, COMMERCE)))
+        self.assertFalse(self.has_menu(DEN))
+        self.assertTrue(self.has_menu(COMMERCE))
+
+    def test_new_location(self):
+        listed = copy.deepcopy(listing()[DEN])
+        listed["commerceAttributes"]["url_key"] = NEW_SPOT
+        listed["aemAttributes"]["name"] = "The New Spot"
+        changed = site(added={NEW_SPOT: listed},
+                       details={NEW_SPOT: with_menu_like_commerce(NEW_SPOT, "The New Spot")})
+        output = self.run_command("--all-locations", "--date", "2027-01-26", client=changed)
+        self.assertIn("New location on the dining site: the-new-spot (The New Spot)", output)
+        self.assertIn("New locations: the-new-spot\n", output)
+        self.assertEqual(DiningHall.objects.count(), 37)
+        hall = DiningHall.objects.get(name=NEW_SPOT)
+        self.assertEqual(
+            (hall.url_key, hall.display_name, hall.kind, hall.has_menu, hall.menu_links),
+            (NEW_SPOT, "The New Spot", "other", True, []),
+        )
+        self.assertEqual(hall.address, "1 New Road, Charlottesville, VA 22903")
+        self.assertEqual(hall.description, "Fresh.")
+        self.assertEqual(hall.scrape_url, "https://virginia.mydininghub.com/locations/the-new-spot")
+        self.assertEqual(MenuItem.objects.filter(station__period__day__dining_hall=hall).count(), 4)
+        # A second load finds nothing new and changes nothing.
+        ids = sorted(MenuItem.objects.values_list("id", flat=True))
+        output = self.run_command("--all-locations", "--date", "2027-01-26", client=changed)
+        self.assertIn("New locations: the-new-spot\n", output)
+        self.assertEqual(DiningHall.objects.count(), 37)
+        self.assertEqual(sorted(MenuItem.objects.values_list("id", flat=True)), ids)
+        # It can be loaded on its own by its key.
+        self.run_command("--hall", NEW_SPOT, "--date", "2027-01-26", client=changed)
+        self.assertEqual(self.client_used.calls[0], ("getLocation", NEW_SPOT))
+
+    def test_location_that_leaves_the_site(self):
+        self.run_command("--all-locations", "--date", "2027-01-26")
+        output = self.run_command("--all-locations", "--date", "2027-01-27", client=site(removed=(DEN,)))
+        self.assertIn("Missing from the site (rows kept): the-den\n", output)
+        self.assertIn("the-den: no longer in the site's list of locations; its row is kept", output)
+        self.assertEqual(DiningHall.objects.count(), 36)
+        self.assertTrue(Day.objects.filter(dining_hall__name=DEN, date=TERM_DAY).exists())
+        self.assertFalse(Day.objects.filter(dining_hall__name=DEN, date=date(2027, 1, 27)).exists())
+        self.assertNotIn(("getLocation", DEN), self.client_used.calls)
+
+    def test_hours_only_makes_no_check(self):
+        self.run_command("--all-locations", "--date", "2027-01-26",
+                         client=site(details={DEN: with_menu_like_commerce(DEN)}))
+        output = self.run_command("--all-locations", "--hours-only", "--date", "2027-01-27",
+                                  client=site(details={COMMERCE: without_active_menus(COMMERCE)}))
+        self.assertEqual(self.client_used.calls, [("getLocations",)])
+        self.assertIn("Requests made: 1", output)
+        self.assertTrue(self.has_menu(DEN))       # stored values stay
+        self.assertTrue(self.has_menu(COMMERCE))
+        self.assertIn("Menu check: 0 location(s) checked", output)
+
