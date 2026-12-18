@@ -17,9 +17,7 @@ import type { UserProfile } from "../api/accountEndpoints";
 
 export default function Menu() {
   const [hall, setHall] = useState<"ohill" | "newcomb" | "runk">("ohill");
-  const [period, setPeriod] = useState<
-    "breakfast" | "lunch" | "dinner" | "late_night"
-  >("breakfast");
+  const [period, setPeriod] = useState<string>("breakfast");
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
   const [addToPlanItem, setAddToPlanItem] = useState<MenuItem | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
@@ -61,7 +59,7 @@ export default function Menu() {
       );
 
       if (!periodExistsInNewHall) {
-        setPeriod(availablePeriods[0].key as any);
+        setPeriod(availablePeriods[0].key);
       }
     }
   }, [availablePeriods]);
@@ -257,7 +255,7 @@ export default function Menu() {
                 <PillButton
                   key={p.key}
                   active={period === p.key}
-                  onClick={() => setPeriod(p.key as any)}
+                  onClick={() => setPeriod(p.key)}
                   style={{ fontSize: "0.6rem" }}
                 >
                   {p.name}

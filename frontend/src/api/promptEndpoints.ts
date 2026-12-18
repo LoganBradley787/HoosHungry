@@ -44,7 +44,7 @@ function tryExtractFromJson(
   }
 
   // Strip markdown code fences
-  let text = trimmed
+  const text = trimmed
     .replace(/^```(?:json)?\s*/i, "")
     .replace(/\s*```$/, "");
 

@@ -1,7 +1,9 @@
 import apiClient from "./client";
 
 export interface MenuInfoParams {
-  period: "breakfast" | "lunch" | "dinner" | "late_night";
+  // A key returned by /available_periods/ (for example "breakfast", "lunch",
+  // "brunch", "dinner", "late_night"); the set depends on the hall and day.
+  period: string;
   hall: "ohill" | "newcomb" | "runk";
 }
 

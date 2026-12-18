@@ -12,7 +12,7 @@ interface WeeklyCalendarProps {
 }
 
 const WeeklyCalendar = forwardRef<HTMLDivElement, WeeklyCalendarProps>(
-  ({ weekDates, selectedDate, onDaySelect, onWeekChange, weekSummary: _weekSummary }, ref) => {
+  ({ weekDates, selectedDate, onDaySelect, onWeekChange }, ref) => {
     const selectedDayRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
