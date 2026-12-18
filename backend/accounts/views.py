@@ -7,6 +7,7 @@ from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
 from .serializers import UserSerializer, PlanSerializer, UserProfileSerializer
 from .models import Plan, FavoriteItem, ItemRating
+from api.models import DiningHall
 
 @api_view(['POST'])
 @permission_classes([AllowAny])
@@ -245,7 +246,9 @@ def suggest_goals(request):
     })
 
 
-VALID_HALLS = {'ohill', 'newcomb', 'runk'}
+def _is_known_location(dining_hall: str) -> bool:
+    """True when dining_hall is the short key of a location in the database."""
+    return bool(dining_hall) and DiningHall.objects.filter(name=dining_hall).exists()
 
 
 def _rating_aggregate(item_name: str, dining_hall: str, user) -> dict:
@@ -271,9 +274,9 @@ def ratings(request):
     """
     if request.method == 'GET':
         dining_hall = request.query_params.get('dining_hall', '').strip()
-        if dining_hall not in VALID_HALLS:
+        if not _is_known_location(dining_hall):
             return Response(
-                {'error': f'dining_hall must be one of: {", ".join(VALID_HALLS)}'},
+                {'error': 'dining_hall must be the key of a known dining location'},
                 status=status.HTTP_400_BAD_REQUEST
             )
         rated_names = (
@@ -293,9 +296,14 @@ def ratings(request):
         dining_hall = request.data.get('dining_hall', '').strip()
         is_upvote = request.data.get('is_upvote')
 
-        if not item_name or dining_hall not in VALID_HALLS or is_upvote is None:
+        if not item_name or not dining_hall or is_upvote is None:
             return Response(
                 {'error': 'item_name, dining_hall, and is_upvote are required'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        if not _is_known_location(dining_hall):
+            return Response(
+                {'error': 'dining_hall must be the key of a known dining location'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -311,9 +319,14 @@ def ratings(request):
         item_name = request.data.get('item_name', '').strip()
         dining_hall = request.data.get('dining_hall', '').strip()
 
-        if not item_name or dining_hall not in VALID_HALLS:
+        if not item_name or not dining_hall:
             return Response(
                 {'error': 'item_name and dining_hall are required'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        if not _is_known_location(dining_hall):
+            return Response(
+                {'error': 'dining_hall must be the key of a known dining location'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 

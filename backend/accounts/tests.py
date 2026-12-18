@@ -2,6 +2,7 @@ from django.test import TestCase
 from django.contrib.auth.models import User
 from django.db import IntegrityError
 from .models import UserProfile, ItemRating
+from api.models import DiningHall
 from rest_framework.test import APIClient
 from rest_framework.authtoken.models import Token
 
@@ -103,6 +104,8 @@ class RatingsEndpointTest(TestCase):
         self.client = APIClient()
         token, _ = Token.objects.get_or_create(user=self.user)
         self.client.credentials(HTTP_AUTHORIZATION=f'Token {token.key}')
+        for key in ('ohill', 'newcomb', 'runk', 'cafe-mcleod-daily-dose'):
+            DiningHall.objects.create(name=key, scrape_url='http://test.com')
 
     def test_get_ratings_requires_auth(self):
         self.client.credentials()
@@ -181,3 +184,35 @@ class RatingsEndpointTest(TestCase):
         # Bulk GET for newcomb should not include the ohill vote
         res = self.client.get('/accounts/ratings/?dining_hall=newcomb')
         self.assertEqual(res.data['ratings'], {})
+
+    def test_vote_at_a_location_that_is_not_a_dining_hall(self):
+        key = 'cafe-mcleod-daily-dose'
+        res = self.client.post('/accounts/ratings/', {
+            'item_name': 'Iced Latte', 'dining_hall': key, 'is_upvote': True
+        }, format='json')
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.data['upvotes'], 1)
+        self.assertEqual(ItemRating.objects.get(item_name='Iced Latte').dining_hall, key)
+
+        res = self.client.get(f'/accounts/ratings/?dining_hall={key}')
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.data['ratings']['Iced Latte']['user_vote'], 'up')
+
+        res = self.client.delete('/accounts/ratings/', {
+            'item_name': 'Iced Latte', 'dining_hall': key
+        }, format='json')
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.data['upvotes'], 0)
+
+    def test_vote_at_unknown_location_is_rejected(self):
+        res = self.client.post('/accounts/ratings/', {
+            'item_name': 'Iced Latte', 'dining_hall': 'not-a-place', 'is_upvote': True
+        }, format='json')
+        self.assertEqual(res.status_code, 400)
+        self.assertFalse(ItemRating.objects.exists())
+
+    def test_delete_at_unknown_location_is_rejected(self):
+        res = self.client.delete('/accounts/ratings/', {
+            'item_name': 'Iced Latte', 'dining_hall': 'not-a-place'
+        }, format='json')
+        self.assertEqual(res.status_code, 400)

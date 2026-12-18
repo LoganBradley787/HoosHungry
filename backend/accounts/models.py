@@ -76,15 +76,10 @@ class FavoriteItem(models.Model):
 
 
 class ItemRating(models.Model):
-    DINING_HALL_CHOICES = [
-        ('ohill', 'ohill'),
-        ('newcomb', 'newcomb'),
-        ('runk', 'runk'),
-    ]
-
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='ratings')
     item_name = models.CharField(max_length=200)
-    dining_hall = models.CharField(max_length=10, choices=DINING_HALL_CHOICES)
+    # A location's short key (api.models.DiningHall.name), such as 'ohill' or 'launch-kitchen'.
+    dining_hall = models.CharField(max_length=100)
     is_upvote = models.BooleanField()
     created_at = models.DateTimeField(auto_now_add=True)
 
