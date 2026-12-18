@@ -21,6 +21,11 @@ HALL_NAME_MAP = {
     "runk": "runk",
 }
 
+def _period_key(name):
+    """Period name as the key the frontend sends back: "Late Night" -> "late_night"."""
+    return name.lower().replace(" ", "_")
+
+
 @api_view(["GET"])
 def hello_world(request):
     return Response({"message": "Hello from your API!"})
@@ -38,12 +43,6 @@ def menu_info(request):
             status=status.HTTP_400_BAD_REQUEST
         )
     
-    if period_param not in PERIOD_NAME_MAP:
-        return Response(
-            {"error": f"Invalid period. Must be one of: {', '.join(PERIOD_NAME_MAP.keys())}"},
-            status=status.HTTP_400_BAD_REQUEST
-        )
-    
     if hall_param not in HALL_NAME_MAP:
         return Response(
             {"error": f"Invalid hall. Must be one of: {', '.join(HALL_NAME_MAP.keys())}"},
@@ -51,7 +50,7 @@ def menu_info(request):
         )
     
     # Get the actual names for database query
-    period_name = PERIOD_NAME_MAP[period_param]
+    period_name = PERIOD_NAME_MAP.get(period_param, period_param)
     hall_name = HALL_NAME_MAP[hall_param]
     
     # Today's date on campus (TIME_ZONE), which is how menus are stored
@@ -69,12 +68,29 @@ def menu_info(request):
                 status=status.HTTP_404_NOT_FOUND
             )
         
-        # Find the period for this day (case-insensitive match)
-        period = Period.objects.filter(
-            day=day,
-            name__icontains=period_name
-        ).first()
-        
+        # Find the period for this day. Period names come from the dining
+        # site, so first match the key exactly as available_periods builds
+        # it, then fall back to the well-known names.
+        day_periods = list(Period.objects.filter(day=day))
+        period = next(
+            (p for p in day_periods if _period_key(p.name) == period_param), None
+        )
+        if period is None and period_param in PERIOD_NAME_MAP:
+            period = Period.objects.filter(
+                day=day,
+                name__icontains=period_name
+            ).first()
+
+        if period is None and period_param not in PERIOD_NAME_MAP:
+            valid_keys = list(PERIOD_NAME_MAP.keys()) + [
+                _period_key(p.name) for p in day_periods
+                if _period_key(p.name) not in PERIOD_NAME_MAP
+            ]
+            return Response(
+                {"error": f"Invalid period. Must be one of: {', '.join(valid_keys)}"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
         if not period:
             # Show what periods are available
             available_periods = Period.objects.filter(day=day).values_list('name', flat=True)
@@ -141,7 +157,7 @@ def available_periods(request):
         # Convert period names into keys: "Breakfast" → "breakfast"
         periods_out = [
             {
-                "key": p.name.lower().replace(" ", "_"),
+                "key": _period_key(p.name),
                 "name": p.name
             }
             for p in periods
