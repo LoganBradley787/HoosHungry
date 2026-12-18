@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from api.models import DiningHall
 from .models import Plan, DailyMealPlan, MealItem
 
 class MealItemSerializer(serializers.ModelSerializer):
@@ -21,6 +22,16 @@ class MealItemSerializer(serializers.ModelSerializer):
     cholesterol_per_serving = serializers.FloatField(allow_null=True)
     saturated_fat_per_serving = serializers.FloatField(allow_null=True)
     trans_fat_per_serving = serializers.FloatField(allow_null=True)
+    dining_hall_name = serializers.SerializerMethodField()
+
+    def get_dining_hall_name(self, obj):
+        """The location's name for display; `dining_hall` holds its short key."""
+        names = getattr(self.root, '_hall_names', None)
+        if names is None:
+            # One query for the whole response, however many items it has.
+            names = {hall.name: str(hall) for hall in DiningHall.objects.all()}
+            self.root._hall_names = names
+        return names.get(obj.dining_hall, obj.dining_hall)
 
     class Meta:
         model = MealItem
@@ -33,7 +44,7 @@ class MealItemSerializer(serializers.ModelSerializer):
             'total_calories', 'total_protein', 'total_carbs', 'total_fat',
             'total_fiber', 'total_sodium', 'total_sugar',
             'total_cholesterol', 'total_saturated_fat', 'total_trans_fat',
-            'dining_hall', 'station_name', 'added_at'
+            'dining_hall', 'dining_hall_name', 'station_name', 'added_at'
         ]
         read_only_fields = [
             'total_calories', 'total_protein', 'total_carbs', 'total_fat',

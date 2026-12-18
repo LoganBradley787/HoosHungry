@@ -83,7 +83,7 @@ export default function MealItemCard({ item, onItemUpdated, onItemDeleted }: Mea
               {displayCalories} cal · {Number(servings).toFixed(2)} serving{servings !== 1 ? "s" : ""}
             </div>
             <div className="text-xs mt-0.5 truncate" style={{ color: "var(--ink-muted)", opacity: 0.7 }}>
-              {item.dining_hall} · {item.station_name}
+              {item.dining_hall_name || item.dining_hall} · {item.station_name}
             </div>
           </div>
 

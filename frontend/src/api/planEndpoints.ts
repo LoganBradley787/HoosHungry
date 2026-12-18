@@ -28,6 +28,8 @@ export interface MealItem {
   total_saturated_fat: number;
   total_trans_fat: number;
   dining_hall: string;
+  // The location's name for display; `dining_hall` is its short key.
+  dining_hall_name?: string;
   station_name: string;
   added_at: string;
 }

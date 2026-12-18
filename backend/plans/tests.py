@@ -269,6 +269,14 @@ class AddMealItemNutritionTest(TestCase):
         self.assertEqual(response.status_code, 201)
         self.assertEqual(response.data['dining_hall'], key)
 
+    def test_add_item_returns_the_location_display_name(self):
+        from api.models import DiningHall
+        DiningHall.objects.filter(name='ohill').update(display_name='Observatory Hill Dining Room')
+        response = self._add(self.menu_item)
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data['dining_hall'], 'ohill')
+        self.assertEqual(response.data['dining_hall_name'], 'Observatory Hill Dining Room')
+
 
 class MealItemTotalCaloriesTest(TestCase):
     def setUp(self):
