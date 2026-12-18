@@ -44,16 +44,31 @@ uv run python manage.py runserver 127.0.0.1:8765
 
 | Option | What it does |
 | --- | --- |
-| `--all-locations` | Load the hours of every location on the dining site (one request for all of them) and the menus of every location that publishes one. Cannot be combined with `--hall`. |
+| `--all-locations` | Load every location on the dining site: the hours of all of them (one request), a check of each for a menu (one request each), and the menus of those that have one. Locations new on the site are added. Cannot be combined with `--hall`. |
 | `--hall <key>` | Load one location: `ohill`, `newcomb`, `runk`, or the site's url key of any other location (the `key` values that `/api/locations/` returns). |
-| `--hours-only` | Load hours only. Menus already stored are left alone. |
+| `--hours-only` | Load hours only, without the menu check. Menus and menu flags already stored are left alone. |
 | `--date YYYY-MM-DD` | First date to load (default: today). |
 | `--days N` | Number of consecutive dates to load, starting at `--date` (default: 1). |
 | `--max-requests N` | Stop sending requests to the dining site after N. The command prints how many it made. |
 | `--pause SECONDS` | Wait between requests to the dining site (default: 1). |
 
-Locations that publish no menu on the site get hours only. A location that is
-closed on the date is stored as closed, with no menu.
+Whether a location has a menu comes from the site: its own details must list
+at least one meal period and not say `hasActiveMenus: false`. The result is
+stored as the location's `has_menu`, which decides whether the Menu page lists
+it. The `has_menu` values in `api/locations.json` are only defaults, used for a
+location whose check failed or was skipped before it was ever stored; a failed
+check otherwise keeps the stored value. The other values in that file (kind,
+display name, order, 24-hour flag, menu links) stay as written.
+
+With `--all-locations` the site's list of locations is the source: a location
+the file does not know is added (key = its url key, kind `other`, name,
+address and description from the site), and one that left the site keeps its
+row. The command ends with which locations gained or lost a menu since the
+last load, any new or missing locations, and the number of requests (about
+65 for one day in December 2026).
+
+Locations without a menu get hours only. A location that is closed on the
+date is stored as closed, with no menu.
 - If HTTPS is intercepted on your machine (some antivirus products do this)
   and `uv sync` fails with a certificate error, use `uv sync --system-certs`.
 
@@ -76,6 +91,6 @@ works. `CAVBOT_MODEL` selects the model (default `claude-haiku-5-5`).
 
 Setting any of `SECRET_KEY`, `DATABASE_URL` or `ALLOWED_HOSTS` switches the
 app to production mode: `SECRET_KEY` becomes required, `DEBUG` defaults to
-off, and the daily menu load at midnight Eastern starts inside the web
-process (`ENABLE_SCHEDULER`). For Postgres, install the driver with
+off, and the daily menu load (`scrape_menus --all-locations`) at midnight
+Eastern starts inside the web process (`ENABLE_SCHEDULER`). For Postgres, install the driver with
 `uv sync --extra postgres`. See `.env.example` for all variables.
