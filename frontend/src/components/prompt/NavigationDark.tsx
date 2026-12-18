@@ -18,6 +18,7 @@ export default function NavigationDark() {
   const navLinks = [
     { to: "/", label: "Home" },
     { to: "/menu", label: "Menu" },
+    { to: "/locations", label: "Open Now" },
     { to: "/plan", label: "Plan" },
     { to: "/prompt", label: "Prompt" },
   ];
