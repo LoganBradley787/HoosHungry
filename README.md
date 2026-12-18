@@ -68,9 +68,8 @@ date, hours only).
 ## The chat assistant (optional)
 
 CavBot calls the Anthropic API and needs your own API key. Without one the
-chat page answers every message with "Sorry, I encountered an error. Please
-try again." (the backend's log says `ANTHROPIC_API_KEY` is not set) and
-everything else works. To enable
+chat page answers every message with "CavBot is not configured on this
+server: ANTHROPIC_API_KEY is not set." and everything else works. To enable
 it, copy `backend/.env.example` to `backend/.env` and set the key there:
 
 ```

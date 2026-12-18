@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import { promptAPI } from "../api/promptEndpoints";
+import { apiErrorMessage } from "../api/client";
 import type { ChatMessage, MealSuggestion } from "../api/promptEndpoints";
 
 interface UseChatOptions {
@@ -151,16 +152,19 @@ export function useChat(options: UseChatOptions = {}): UseChatReturn {
         console.error("Failed to send message:", error);
         onError?.(error as Error);
 
-        // Check for usage limit error (HTTP 402)
-        const isUsageLimit =
-          typeof error === "object" &&
-          error !== null &&
-          "response" in error &&
-          (error as { response?: { status?: number } }).response?.status === 402;
+        const status =
+          typeof error === "object" && error !== null && "response" in error
+            ? (error as { response?: { status?: number } }).response?.status
+            : undefined;
 
-        const errorContent = isUsageLimit
-          ? "You've used all your CavBot messages. Upgrade to premium for unlimited access."
-          : "Sorry, I encountered an error. Please try again.";
+        // 402: usage limit. 503: CavBot is not set up on this server (for
+        // example no ANTHROPIC_API_KEY), and the server says so in `error`.
+        const notConfigured = status === 503 ? apiErrorMessage(error) : undefined;
+
+        const errorContent =
+          status === 402
+            ? "You've used all your CavBot messages. Upgrade to premium for unlimited access."
+            : notConfigured ?? "Sorry, I encountered an error. Please try again.";
 
         const errorMessage: ChatMessage = {
           id: generateId("error"),
