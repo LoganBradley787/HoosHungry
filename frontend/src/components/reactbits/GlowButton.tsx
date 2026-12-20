@@ -9,11 +9,7 @@ interface GlowButtonProps {
   variant?: "primary" | "secondary" | "ghost";
 }
 
-/**
- * GlowButton Component
- * Button with animated glow effect
- * Inspired by React Bits
- */
+// Inspired by React Bits
 export default function GlowButton({
   children,
   onClick,

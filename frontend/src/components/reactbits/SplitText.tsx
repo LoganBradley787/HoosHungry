@@ -9,11 +9,7 @@ interface SplitTextProps {
   animateOnMount?: boolean;
 }
 
-/**
- * SplitText Component
- * Text that animates in character by character with stagger
- * Inspired by React Bits
- */
+// Inspired by React Bits
 export default function SplitText({
   text,
   className = "",

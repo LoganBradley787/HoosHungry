@@ -93,11 +93,7 @@ function StaggerItem({
   );
 }
 
-/**
- * Stagger Component
- * Animates children with staggered delays
- * Inspired by React Bits
- */
+// Inspired by React Bits
 export default function Stagger({
   children,
   className = "",

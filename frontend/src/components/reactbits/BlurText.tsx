@@ -8,11 +8,7 @@ interface BlurTextProps {
   animateOnMount?: boolean;
 }
 
-/**
- * BlurText Component
- * Text that reveals with a blur-to-clear animation
- * Inspired by React Bits
- */
+// Inspired by React Bits
 export default function BlurText({
   text,
   delay = 0,

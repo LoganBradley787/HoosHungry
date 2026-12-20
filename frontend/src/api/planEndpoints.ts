@@ -1,6 +1,5 @@
 import apiClient from "./client";
 
-// Types
 export interface MealItem {
   id: number;
   menu_item_id: number;
@@ -113,7 +112,6 @@ export interface HistoryEntry {
 }
 
 export const planAPI = {
-  // Get weekly plan summary
   getWeekPlan: async (date: string): Promise<WeekPlanResponse> => {
     const response = await apiClient.get("/plan/week/", {
       params: { date },
@@ -121,7 +119,6 @@ export const planAPI = {
     return response.data;
   },
 
-  // Get detailed daily plan
   getDailyPlan: async (date: string): Promise<DailyPlanResponse> => {
     const response = await apiClient.get("/plan/daily/", {
       params: { date },
@@ -129,13 +126,11 @@ export const planAPI = {
     return response.data;
   },
 
-  // Add menu item to plan
   addMealItem: async (data: AddMealItemRequest): Promise<MealItem> => {
     const response = await apiClient.post("/plan/add-item/", data);
     return response.data;
   },
 
-  // Update servings for a meal item
   updateMealItem: async (
     itemId: number,
     servings: number
@@ -146,12 +141,10 @@ export const planAPI = {
     return response.data;
   },
 
-  // Delete meal item
   deleteMealItem: async (itemId: number): Promise<void> => {
     await apiClient.delete(`/plan/item/${itemId}/delete/`);
   },
 
-  // Update nutritional goals
   updateGoals: async (
     date: string,
     goals: UpdateGoalsRequest
@@ -162,7 +155,6 @@ export const planAPI = {
     return response.data;
   },
 
-  // Get meal history
   getHistory: async (days = 30): Promise<{ history: HistoryEntry[] }> => {
     const response = await apiClient.get("/plan/history/", { params: { days } });
     return response.data;

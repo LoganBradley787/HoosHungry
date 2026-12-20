@@ -1,6 +1,5 @@
 from django.db import models
 
-# Create your models here.
 class DiningHall(models.Model):
     KIND_CHOICES = [
         ("dining_hall", "Dining hall"),

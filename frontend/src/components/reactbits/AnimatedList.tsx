@@ -70,11 +70,7 @@ function AnimatedItem({
   );
 }
 
-/**
- * AnimatedList Component
- * List with staggered entrance animations for children
- * Inspired by React Bits
- */
+// Inspired by React Bits
 export default function AnimatedList({
   children,
   className = "",

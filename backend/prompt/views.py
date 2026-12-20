@@ -328,7 +328,6 @@ class ChatView(APIView):
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
 
-        # Parse response
         ai_message, suggestions = _parse_ai_response(response_text)
 
         # Persist both messages and decrement usage atomically

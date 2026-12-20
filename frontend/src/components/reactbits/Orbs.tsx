@@ -19,11 +19,7 @@ interface Orb {
   opacity: number;
 }
 
-/**
- * Orbs Component
- * Floating animated orbs background effect
- * Inspired by React Bits
- */
+// Inspired by React Bits
 export default function Orbs({
   count = 6,
   colors = [

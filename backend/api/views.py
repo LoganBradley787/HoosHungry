@@ -175,11 +175,9 @@ def locations(request):
 
 @api_view(["GET"])
 def menu_info(request):
-    # Get query parameters
     period_param = request.query_params.get('period', '').lower()
     hall_param = request.query_params.get('hall', '').lower()
 
-    # Validate parameters
     if not period_param or not hall_param:
         return Response(
             {"error": "Both 'period' and 'hall' parameters are required. Example: /menu_info/?period=breakfast&hall=ohill"},
@@ -249,7 +247,6 @@ def menu_info(request):
             Prefetch("stations", queryset=stations)
         ).get(pk=period.pk)
 
-        # Serialize and return the data
         serializer = PeriodSerializer(period)
 
         return Response({
@@ -295,7 +292,6 @@ def available_periods(request):
         if not day:
             return _not_loaded(hall_name, target, today)
 
-        # Get all periods for this day
         periods = day.periods.all().order_by("start_time")
 
         # Convert period names into keys: "Breakfast" → "breakfast"

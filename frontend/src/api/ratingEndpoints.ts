@@ -1,5 +1,3 @@
-// ratingEndpoints.ts — mirrors favoritesEndpoints.ts pattern
-
 const ACCOUNTS_BASE = `${import.meta.env.VITE_API_BASE}/accounts`;
 
 function authHeaders(extra: Record<string, string> = {}) {

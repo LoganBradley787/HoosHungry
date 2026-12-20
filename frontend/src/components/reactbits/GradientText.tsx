@@ -6,11 +6,7 @@ interface GradientTextProps {
   animationDuration?: number;
 }
 
-/**
- * GradientText Component
- * Text with animated gradient colors
- * Inspired by React Bits
- */
+// Inspired by React Bits
 export default function GradientText({
   children,
   className = "",

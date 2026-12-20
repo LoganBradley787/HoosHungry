@@ -7,11 +7,7 @@ interface SpotlightCardProps {
   borderColor?: string;
 }
 
-/**
- * SpotlightCard Component
- * Card with a spotlight effect that follows the mouse
- * Inspired by React Bits
- */
+// Inspired by React Bits
 export default function SpotlightCard({
   children,
   className = "",

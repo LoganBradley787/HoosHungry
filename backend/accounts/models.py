@@ -8,7 +8,6 @@ class Plan(models.Model):
     description = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    # Add any other fields you need for a Plan
     
     def __str__(self):
         return self.name
@@ -18,7 +17,6 @@ class UserProfile(models.Model):
     remaining_ai_usages = models.IntegerField(default=10)  # Or whatever default you want
     plans = models.ManyToManyField(Plan, related_name='users', blank=True)
     
-    # Add any other custom fields
     premium_member = models.BooleanField(default=False)
     is_vegan = models.BooleanField(default=False)
     is_vegetarian = models.BooleanField(default=False)

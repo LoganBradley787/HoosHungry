@@ -8,11 +8,7 @@ interface AuroraProps {
   className?: string;
 }
 
-/**
- * Aurora Background Component
- * Creates a beautiful animated aurora/northern lights effect
- * Inspired by React Bits
- */
+// Inspired by React Bits
 export default function Aurora({
   colorStops = ["#f97316", "#ea580c", "#c2410c", "#9a3412", "#7c2d12"],
   speed = 1,

@@ -16,11 +16,7 @@ interface FadeContentProps {
   triggerOnce?: boolean;
 }
 
-/**
- * FadeContent Component
- * Smooth reveal animations with various effects
- * Inspired by React Bits
- */
+// Inspired by React Bits
 export default function FadeContent({
   children,
   className = "",

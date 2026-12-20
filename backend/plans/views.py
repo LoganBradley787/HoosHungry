@@ -32,10 +32,8 @@ def get_week_plan(request):
     else:
         date = datetime.now().date()
     
-    # Get or create the plan for this week
     plan = Plan.get_or_create_for_week(request.user, date)
     
-    # Get summary for the entire week
     week_summary = plan.get_week_summary()
     
     return Response({
@@ -73,13 +71,10 @@ def get_daily_plan(request):
             status=status.HTTP_400_BAD_REQUEST
         )
     
-    # Get or create plan for the week containing this date
     plan = Plan.get_or_create_for_week(request.user, date)
     
-    # Get or create the daily plan for this specific date
     daily_plan = plan.get_or_create_daily_plan(date)
     
-    # Get meals organized by type
     meals_by_type = daily_plan.get_meals_by_type()
     
     return Response({
@@ -128,7 +123,6 @@ def add_meal_item(request):
     meal_type = request.data.get('meal_type')
     servings = request.data.get('servings', 1.0)
     
-    # Validation
     if not all([date_str, menu_item_id, meal_type]):
         return Response(
             {"error": "date, menu_item_id, and meal_type are required"},
@@ -143,7 +137,6 @@ def add_meal_item(request):
             status=status.HTTP_400_BAD_REQUEST
         )
     
-    # Get the menu item from api app
     try:
         api_menu_item = APIMenuItem.objects.select_related(
             'nutrition_info', 'station__period__day__dining_hall'
@@ -163,7 +156,6 @@ def add_meal_item(request):
             status=status.HTTP_400_BAD_REQUEST
         )
 
-    # Get or create plan and daily plan
     plan = Plan.get_or_create_for_week(request.user, date)
     daily_plan = plan.get_or_create_daily_plan(date)
 
@@ -179,7 +171,6 @@ def add_meal_item(request):
     saturated_fat = nutrition.saturated_fat
     trans_fat = nutrition.trans_fat
 
-    # Create meal item
     meal_item = MealItem.objects.create(
         daily_plan=daily_plan,
         meal_type=meal_type,
@@ -322,7 +313,6 @@ def update_plan_goals(request):
     
     plan = Plan.get_or_create_for_week(request.user, date)
     
-    # Update goals
     if 'daily_calorie_goal' in request.data:
         plan.daily_calorie_goal = request.data['daily_calorie_goal']
     if 'daily_protein_goal' in request.data:

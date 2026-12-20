@@ -10,11 +10,7 @@ interface TypingTextProps {
   cursorChar?: string;
 }
 
-/**
- * TypingText Component
- * Text that appears with typewriter effect
- * Inspired by React Bits
- */
+// Inspired by React Bits
 export default function TypingText({
   text,
   speed = 30,

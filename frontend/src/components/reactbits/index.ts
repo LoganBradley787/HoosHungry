@@ -1,5 +1,4 @@
 // React Bits Inspired Components
-// Beautiful animated UI components for React
 
 // Backgrounds
 export { default as Aurora } from "./Aurora";
